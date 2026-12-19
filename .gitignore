@@ -1,0 +1,7 @@
+# Private source evidence: never publish
+private/
+.env
+.env.*
+!.env.example
+.DS_Store
+node_modules/
