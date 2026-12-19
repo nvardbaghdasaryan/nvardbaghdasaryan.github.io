@@ -37,24 +37,29 @@ NS_ATTR='(^|[[:space:]])xmlns(:[A-Za-z][A-Za-z0-9._-]*)?[[:space:]]*=[[:space:]]
 NS_STRIP="s#${NS_ATTR}\"(${NS_EXEMPT})\"#\\1xmlns=\"\"#g; s#${NS_ATTR}'(${NS_EXEMPT})'#\\1xmlns=''#g"
 
 # Phone patterns (generic, no real number anywhere in this file):
-#  PHONE_AM        +374 or 00374 followed by a digit (spaces/dots/dashes allowed)
+# Separators allowed between digit groups: space . / _ ( ) - (P4-38 G1; NBSP
+# and its entities are turned into a space by NORMALISE first).
+#  PHONE_AM        +374 or 00374 followed by a digit
 #  PHONE_AM_BARE   374 with no + or 00, then a 2-3-3 digit subscriber number
 #  PHONE_NATIONAL  Armenian national format: 0, area/operator digits, 9 digits in all
 #  PHONE_INTL      "+" country code, then at least 7 more digits
 #  PHONE_TEL       tel: used as a URL scheme (attribute value, or followed by + / digit / "(")
-PHONE_AM='(\+|(^|[^0-9A-Za-z#])00)374[ .()-]*[0-9]'
-PHONE_AM_BARE='(^|[^0-9.#+])\(?374\)?[ .()-]*[0-9]{2}[ .()-]*[0-9]{3}[ .()-]*[0-9]{3}([^0-9]|$)'
-PHONE_NATIONAL='(^|[^0-9.#])0[1-9][0-9]([ .()-]*[0-9]){6}([^0-9]|$)'
-PHONE_INTL='\+[1-9][0-9]{0,2}[ .()-]*[0-9]([ .()-]*[0-9]){6,}'
+PHONE_AM='(\+|(^|[^0-9A-Za-z#])00)374[ ./_()-]*[0-9]'
+PHONE_AM_BARE='(^|[^0-9.#+])\(?374\)?[ ./_()-]*[0-9]{2}[ ./_()-]*[0-9]{3}[ ./_()-]*[0-9]{3}([^0-9]|$)'
+PHONE_NATIONAL='(^|[^0-9.#])0[1-9][0-9]([ ./_()-]*[0-9]){6}([^0-9]|$)'
+PHONE_INTL='\+[1-9][0-9]{0,2}[ ./_()-]*[0-9]([ ./_()-]*[0-9]){6,}'
 PHONE_TEL='(^|[^A-Za-z0-9])tel:[[:space:]]*[+0-9(]|(href|src)[[:space:]]*=[[:space:]]*["'"'"']?[[:space:]]*tel:'
 
 # Normalisation applied per line (line numbers survive) before the phone checks
 # (P4-37 AC3): decode "+" entities and fullwidth plus, delete zero-width
-# characters (U+200B, U+200C, U+200D, U+2060, U+FEFF) and their entities.
+# characters (U+200B, U+200C, U+200D, U+2060, U+FEFF) and their entities, and
+# turn the non-breaking space (U+00A0, &nbsp;, &NonBreakingSpace;, &#160;,
+# &#xa0;) into a plain space (P4-38 G1).
 # Raw bytes are built with $'..' so the script runs the same on GNU and BSD sed.
 FW_PLUS=$'\xef\xbc\x8b'
 ZW_CHARS=$'\xe2\x80\x8b|\xe2\x80\x8c|\xe2\x80\x8d|\xe2\x81\xa0|\xef\xbb\xbf'
-NORMALISE="s/&#0*43;/+/g; s/&#[xX]0*2[bB];/+/g; s/&plus;/+/g; s/${FW_PLUS}/+/g; s/${ZW_CHARS}//g; s/&#(8203|8204|8205|8288|65279|[xX]200[bBcCdD]|[xX]2060|[xX][fF][eE][fF][fF]);//g"
+NBSP=$'\xc2\xa0'
+NORMALISE="s/&#0*43;/+/g; s/&#[xX]0*2[bB];/+/g; s/&plus;/+/g; s/${FW_PLUS}/+/g; s/${ZW_CHARS}//g; s/&#(8203|8204|8205|8288|65279|[xX]200[bBcCdD]|[xX]2060|[xX][fF][eE][fF][fF]);//g; s/${NBSP}/ /g; s/&(nbsp|NonBreakingSpace);/ /g; s/&#0*160;/ /g; s/&#[xX]0*[aA]0;/ /g"
 
 # SVG geometry values look like digit runs. Blank them before the plus-less
 # patterns only (P4-37 AC11).
@@ -63,36 +68,53 @@ SVG_BLANK="s/(^|[[:space:]])(d|points|viewBox|transform)([[:space:]]*=[[:space:]
 # Opening tags, aware of quoted attribute values (a ">" inside quotes does not end the tag).
 TAG_RE='<[A-Za-z]([^>"'"'"']|"[^"]*"|'"'"'[^'"'"']*'"'"')*>'
 
-# List text files under a directory (binary files such as fonts and images skipped).
-text_files() {
-  # $1 = directory, $2 = optional ERE the file path must match (default: all files)
-  local f
-  while IFS= read -r -d '' f; do
-    if [ -n "${2:-}" ]; then
-      printf '%s' "$f" | grep -qiE "$2" || continue
-    fi
-    LC_ALL=C grep -Iq . "$f" 2>/dev/null && printf '%s\0' "$f"
-  done < <(find "$1" -type f -not -path '*/.git/*' -print0)
+# Binary assets are excluded by file extension only (P4-38 G2). Every other
+# file is text and is scanned, whatever its extension (or none), even if it
+# contains NUL bytes: content is read through read_text, which deletes NULs,
+# and grep runs with -a, so a NUL can never make a file look binary.
+BINARY_EXT='\.(woff2|woff|png|jpg|jpeg|gif|webp|avif|ico)$'
+
+# The one file exempt from the insecure-http check (verbatim SIL OFL licence,
+# which must keep its http:// URL). Compared as the full relative path. It is
+# still scanned by every other check (P4-38 L1).
+HTTP_EXEMPT_PATH="$SITE/assets/fonts/OFL.txt"
+
+# Print a file's content with NUL bytes removed.
+read_text() {
+  LC_ALL=C tr -d '\000' < "$1"
 }
 
-# Files a browser loads as markup or code. Only the insecure-http check is
-# limited to these; plain-text files (e.g. verbatim font licence OFL.txt) are
-# exempt from that check only. Every other check scans all text files.
-WEB_FILES='\.(html|htm|css|js|mjs|svg|xml|webmanifest|json)$'
-
+# List text files under a directory (NUL-separated). Paths are matched in bash
+# as whole strings ([[ =~ ]]), never line by line, so a newline in a file name
+# cannot fake an extension (P4-38 M-38.1). The body runs in a subshell so the
+# case-insensitive matching does not leak into the rest of the script.
+text_files() (
+  # $1 = directory, $2 = optional ERE the file path must match (default: all files)
+  shopt -s nocasematch
+  local f
+  while IFS= read -r -d '' f; do
+    [[ $f =~ $BINARY_EXT ]] && continue
+    if [ -n "${2:-}" ]; then
+      [[ $f =~ $2 ]] || continue
+    fi
+    printf '%s\0' "$f"
+  done < <(find "$1" -type f -not -path '*/.git/*' -print0)
+)
 
 # Run sed expression(s) over each text file, then grep the result with
-# file:line prefixes. $1 = sed script, $2 = grep flags, $3 = pattern, $4 = optional path ERE
+# file:line prefixes. $1 = sed script, $2 = grep flags, $3 = pattern,
+# $4 = optional path ERE, $5 = optional exact path to skip
 scan() {
   local f
   while IFS= read -r -d '' f; do
-    LC_ALL=C sed -E "$1" "$f" | LC_ALL=C grep -Hn "$2" --label="$f" -e "$3" || true
+    [ -n "${5:-}" ] && [ "$f" = "$5" ] && continue
+    read_text "$f" | LC_ALL=C sed -E "$1" | LC_ALL=C grep -aHn "$2" --label="$f" -e "$3" || true
   done < <(text_files "$SITE" "${4:-}")
 }
 
 # Flatten a file (newlines to spaces) and print its opening tags, one per line.
 tags_of() {
-  tr '\n\r' '  ' < "$1" | LC_ALL=C grep -oE "$TAG_RE" || true
+  read_text "$1" | tr '\n\r' '  ' | LC_ALL=C grep -aoE "$TAG_RE" || true
 }
 
 # ---------------------------------------------------------------------------
@@ -112,11 +134,8 @@ fi
 # ---------------------------------------------------------------------------
 if [ ! -d "$SITE" ]; then
   echo
-  echo "site/ does not exist yet: checks 2-8 skipped (nothing to scan)."
+  echo "site/ does not exist yet: checks 2-6 skipped (nothing to scan)."
 else
-  # -r recursive, -I skip binary files (fonts, images), -n line numbers
-  GREP_SITE=(grep -rIn --exclude-dir=.git)
-
   # -------------------------------------------------------------------------
   section "2. No phone numbers or tel: links in site/"
   HITS="$(scan "$NORMALISE" -iE "$PHONE_TEL")"
@@ -145,14 +164,14 @@ else
 
   # -------------------------------------------------------------------------
   section "3. No inline styles in site/**/*.html"
-  HITS="$("${GREP_SITE[@]}" -iE --include='*.html' '(^|[[:space:]"'"'"'])style[[:space:]]*=' "$SITE" || true)"
+  HITS="$(scan 's/^//' -iE '(^|[[:space:]"'"'"'])style[[:space:]]*=' '\.html$')"
   if [ -n "$HITS" ]; then
     echo "$HITS"
     fail "inline-style" "Inline style attributes found in HTML. Use classes and design tokens in CSS instead (CSP: style-src 'self')."
   fi
   STYLE_FAIL=0
   while IFS= read -r -d '' f; do
-    if tr '\n\r' '  ' < "$f" | LC_ALL=C grep -qiE '<style([[:space:]/>]|$)'; then
+    if read_text "$f" | tr '\n\r' '  ' | LC_ALL=C grep -aqiE '<style([[:space:]/>]|$)'; then
       echo "$f: <style> element"
       STYLE_FAIL=1
     fi
@@ -167,7 +186,7 @@ else
   SCRIPT_FAIL=0
   while IFS= read -r -d '' f; do
     # Flatten newlines so multi-line opening tags are seen whole.
-    TAGS="$(tr '\n\r' '  ' < "$f" | grep -oiE '<script([[:space:]][^>]*)?>' || true)"
+    TAGS="$(read_text "$f" | tr '\n\r' '  ' | LC_ALL=C grep -aoiE '<script([[:space:]][^>]*)?>' || true)"
     [ -z "$TAGS" ] && continue
     while IFS= read -r tag; do
       if printf '%s' "$tag" | grep -qiE '[[:space:]]src[[:space:]]*='; then
@@ -188,13 +207,13 @@ else
   fi
 
   # -------------------------------------------------------------------------
-  section "5. No http:// references in site/ (markup and code files)"
-  HITS="$(scan "$NS_STRIP" -iE 'http://' "$WEB_FILES")"
+  section "5. No http:// references in site/ (all text files)"
+  HITS="$(scan "$NS_STRIP" -iE 'http://' '' "$HTTP_EXEMPT_PATH")"
   if [ -n "$HITS" ]; then
     echo "$HITS"
-    fail "insecure-http" "site/ references http://. Use https:// (or a relative path). Only exact XML namespace URIs in xmlns attributes (SVG, sitemap) are exempt."
+    fail "insecure-http" "site/ references http://. Use https:// (or a relative path). Exempt: exact XML namespace URIs in xmlns attributes (SVG, sitemap) and the file $HTTP_EXEMPT_PATH (verbatim font licence)."
   else
-    echo "OK: no http:// references (xmlns namespace URIs exempt)"
+    echo "OK: no http:// references (xmlns namespace URIs and $HTTP_EXEMPT_PATH exempt)"
   fi
 
   # -------------------------------------------------------------------------

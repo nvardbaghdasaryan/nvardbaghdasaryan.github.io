@@ -5,6 +5,67 @@
  */
 
 /* == block:primitives (P4-05) == */
+/* Container: centered, capped at --container-max, fluid gutter (§4.4). */
+.container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Section shell: block padding; every even <section> in <main> gets the surface tone.
+   The hero is <section> #1, so About, Experience, AI and How-built alternate (§3.3). */
+.section {
+  padding-block: var(--section-pad);
+}
+
+.section:nth-of-type(even) {
+  background-color: var(--color-surface);
+}
+
+.section__header {
+  margin-block-end: var(--space-7);
+}
+
+.section__label {
+  margin-block: 0 var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+  color: var(--color-text-muted);
+}
+
+.section__num {
+  margin-inline-end: var(--space-2);
+  color: var(--color-accent);
+}
+
+.section__title {
+  margin: 0;
+}
+
+/* Grid: 1 column base; --2 is 2-up at md; --3 is 2-up at md and 3-up at lg (§7).
+   minmax(0, 1fr) lets long content shrink instead of forcing horizontal overflow. */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--grid-gap);
+}
+
+@media (min-width: 48em) {
+  .grid--2,
+  .grid--3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64em) {
+  .grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
 
 /* == /block:primitives == */
 

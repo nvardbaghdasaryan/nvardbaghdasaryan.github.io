@@ -64,3 +64,25 @@ GATE | 3 Planning | APPROVED | 2026-12-19 | Nvard | S1 per-wave reviews (per-tas
 2026-12-19 | P4-20 | IN REVIEW → DONE | program-manager | 3/3 PASS (AC4 re-check after P4-04)
 2026-12-19 | P4-35 | IN REVIEW → DONE | program-manager | 3/3 PASS (AC3–AC5 pending remote, RAID D7)
 2026-12-19 | P4-37 | IN REVIEW → DONE | program-manager | 3/3 PASS (follow-ups → P4-38)
+2026-12-19 | WAVE 1b | MERGED | cicd-integration | b739234 into main (--no-ff, no remote yet); feature/wave-1c created
+2026-12-19 | P4-38 | — → TODO | business-analyst | guard follow-ups spec, 12 ACs (G1, G2, L1 + comment fix; G3/G4 out of scope per R21)
+2026-12-20 | P4-04 | TODO → IN PROGRESS | coding-agent | wave 1c
+2026-12-20 | P4-05 | TODO → IN PROGRESS | coding-agent | wave 1c
+2026-12-20 | P4-06 | TODO → IN PROGRESS | coding-agent | wave 1c
+2026-12-20 | P4-38 | TODO → IN PROGRESS | coding-agent | wave 1c
+2026-12-20 | P4-06 | IN PROGRESS → IN REVIEW | coding-agent | .button/.card/.chip + hover motion (reduced-motion safe); 10 new pairs match §4.2; AC6 browser check deferred to first section using these classes. PM decision: accept literal 1px border and calc(--space-7 - --space-1) for 44px target for now; token cleanup (--target-min, --border-width) considered at Sprint 1 review
+2026-12-20 | P4-05 | IN PROGRESS → IN REVIEW | coding-agent | container/section/label/grid primitives; no overflow at 320–1920 (headless Chrome, iframes for <500px); no index.html changes. PM decision: keep .section:nth-of-type(even) (spec allows; section order fixed by architecture §); .grid--3 2-up at 48em → reviewers confirm vs §7
+2026-12-20 | P4-04 | IN PROGRESS → IN REVIEW | coding-agent | base.css 4,607 B: @font-face (optional), reset, type scale, focus ring, links, skip link, utilities; preload warnings gone (closes P4-03 AC4, P4-20 AC4); AC10 text-only 200% zoom → QA manual. PM decisions: no reduced-motion rule in base (AC9 forbids; motion.css is no-preference-gated by §5.1 — PM brief was wrong here); main#main focus ring kept
+2026-12-20 | P4-38 | IN PROGRESS → IN REVIEW | coding-agent | 12/12 ACs; 44/44 new fixtures + 66/66 regression identical old vs new; G2 = option A (scan with NULs stripped); binary-extension text files no longer scanned (A4a) → Security to accept knowingly; worked on feature/wave-1c per wave rule (spec said fix/ branch)
+2026-12-20 | WAVE 1c | SECURITY REVIEW | security-reviewer | PASS all 4; 44/44 + 66/66 re-run; private number 0 hits (tree, history, scratchpad); A4a trade-off accepted; low follow-ups L-1 (more separators), L-2 (magic-byte check), L-3 (symlinks under site/) → RAID R21
+2026-12-20 | WAVE 1c | CODE REVIEW | code-reviewer | PASS all 4; 44/44 + 66/66 identical; preload re-checks closed; M-38.1 (filename with newline skips scan) fix before merge; m-04.1 scroll offset double-counted (spec issue → Architect); m-38.2 `|| true` self-test, m-38.3 *.htm/.xhtml/.svg not covered by checks 4/6 → RAID R21
+2026-12-20 | P4-38 | IN REVIEW → CHANGES REQUESTED | program-manager | fix M-38.1 before merge (PM decision; reviewer verdict PASS)
+2026-12-20 | P4-38 | CHANGES REQUESTED → IN REVIEW | coding-agent | M-38.1 fixed (whole-string bash match, nocasematch in subshell); 49/49 + 66/66; PM spot-check in throwaway repo: newline-name file and &#43; form both blocked, real tree PASS
+2026-12-20 | WAVE 1c | QA REVIEW | qa-accessibility | PASS all 4; preload re-checks closed (Chrome, 3 cold loads); text-only 200% tested via font-size pref and root 200%; P4-06 demo page: contrast, 44px targets, ring outside button, reduced motion OK; requests still 16 (R22); O2 chips invisible inside cards (1.00:1 bg) → Architect before P4-11; O3 = code-review m-04.1 scroll offset
+2026-12-20 | WAVE 1c | CODE RE-CHECK | code-reviewer | P4-38 PASS after M-38.1 fix (49/49, 66/66, frozen copies). Security review predates the fix; QA ran on final script sha256 e71cb57c…810d; PM accepts (narrow change, closes a gap)
+2026-12-20 | P4-04 | IN REVIEW → DONE | program-manager | 3/3 PASS
+2026-12-20 | P4-05 | IN REVIEW → DONE | program-manager | 3/3 PASS
+2026-12-20 | P4-06 | IN REVIEW → DONE | program-manager | 3/3 PASS (AC6 rendered on QA demo page)
+2026-12-20 | P4-38 | IN REVIEW → DONE | program-manager | 3/3 PASS (+ code re-check after M-38.1)
+2026-12-20 | P4-03 | AC4 re-check | program-manager | closed in wave 1c QA
+2026-12-20 | P4-20 | AC4 re-check | program-manager | closed in wave 1c QA

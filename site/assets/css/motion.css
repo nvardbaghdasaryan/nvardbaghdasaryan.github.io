@@ -5,6 +5,22 @@
  */
 
 /* == block:hover (P4-06) == */
+@media (prefers-reduced-motion: no-preference) {
+  /* Hover/focus colour changes (§4.7 rule 2). Under reduce: no transition, states change instantly. */
+  .button {
+    transition:
+      color var(--dur-fast) var(--ease-out),
+      background-color var(--dur-fast) var(--ease-out),
+      box-shadow var(--dur-fast) var(--ease-out);
+  }
+
+  .card {
+    transition:
+      color var(--dur-fast) var(--ease-out),
+      background-color var(--dur-fast) var(--ease-out),
+      box-shadow var(--dur-fast) var(--ease-out);
+  }
+}
 
 /* == /block:hover == */
 
