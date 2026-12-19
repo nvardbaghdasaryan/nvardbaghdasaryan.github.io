@@ -1,0 +1,53 @@
+/*
+ * components.css: reusable components (architecture.md §5.1 #4).
+ * No transitions or animations here (they live in motion.css).
+ * Each task writes only inside its own block.
+ */
+
+/* == block:button-card-chip (P4-06) == */
+
+/* == /block:button-card-chip == */
+
+/* == block:nav-toggle (P4-07) == */
+
+/* == /block:nav-toggle == */
+
+/* == block:monogram (P4-09) == */
+
+/* == /block:monogram == */
+
+/* == block:facts (P4-10) == */
+
+/* == /block:facts == */
+
+/* == block:timeline (P4-12) == */
+
+/* == /block:timeline == */
+
+/* == block:project-card (P4-13) == */
+
+/* == /block:project-card == */
+
+/* == block:service-card (P4-16) == */
+
+/* == /block:service-card == */
+
+/* == block:relay (P4-17) == */
+
+/* == /block:relay == */
+
+/* == block:stats (P4-18) == */
+
+/* == /block:stats == */
+
+/* == block:contact-links (P4-19) == */
+
+/* == /block:contact-links == */
+
+/* == block:copy-email (P4-19) == */
+
+/* == /block:copy-email == */
+
+/* == block:scroll-progress (P4-26) == */
+
+/* == /block:scroll-progress == */

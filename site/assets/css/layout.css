@@ -1,0 +1,17 @@
+/*
+ * layout.css: .container, .section, .section__*, .grid, .site-header, .site-nav (layout only),
+ * .site-footer (architecture.md §5.1 #3). Tokens only, no raw colors.
+ * Each task writes only inside its own block.
+ */
+
+/* == block:primitives (P4-05) == */
+
+/* == /block:primitives == */
+
+/* == block:header-nav (P4-07) == */
+
+/* == /block:header-nav == */
+
+/* == block:footer (P4-08) == */
+
+/* == /block:footer == */
