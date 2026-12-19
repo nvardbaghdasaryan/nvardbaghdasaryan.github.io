@@ -12,7 +12,7 @@ Maintained by the Program Manager. Reviewed at every sprint boundary.
 | R5 | Target roles (E31) read as past job titles | M | M | Ownership-boundary table in brief; Code Review check | code-reviewer | Open |
 | R6 | Email in plain text attracts spam | M | L | Architect weighs light obfuscation vs no-JS readability | solution-architect | Open |
 | R7 | Changing the GitHub address after launch breaks shared links | M | M | Decide site address (gate decision D2) before release | Nvard | Open |
-| R8 | Projects section stays empty | H | M | Ship v1 without it; add in v1.1 | program-manager | Open |
+| R8 | Projects section stays empty | L | M | Resolved by D4: v1 shows Career Intelligence Platform (E32) + this site | program-manager | Closed |
 
 ## Assumptions
 | ID | Assumption | Validate by |
@@ -34,5 +34,5 @@ Maintained by the Program Manager. Reviewed at every sprint boundary.
 | D1 | Professional headshot from Nvard | About section | Open |
 | D2 | LinkedIn URL from Nvard | Contact section | Closed (received 2026-12-19) |
 | D3 | Course name, provider, date from Nvard | AI & Automation section | Open |
-| D4 | AI project descriptions from Nvard (GitHub repos are empty) | Projects section (v1.1) | Open |
-| D5 | Site address decision (new account / rename / nanchik.github.io) | Release | Open |
+| D4 | AI project descriptions from Nvard | Projects section | Closed for v1 (E32 received); more later |
+| D5 | Nvard renames GitHub account nanchik → nvardbaghdasaryan (decided D2) | Release | Open |
