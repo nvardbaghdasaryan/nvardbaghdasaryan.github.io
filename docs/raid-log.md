@@ -20,6 +20,8 @@ Maintained by the Program Manager. Reviewed at every sprint boundary.
 | R13 | Public repo makes docs/ public | H | L | Intended (proof for "How this site was built"); PII rule applies to docs/ | security-reviewer | Accepted |
 | R14 | Scroll progress bar missing in browsers without scroll-driven animations | M | L | Accepted; decorative | qa-accessibility | Accepted |
 | R15 | Signature effect grows in scope | M | M | Spec fixed in architecture §6.4; changes need ADR + Nvard | program-manager | Open |
+| R16 | ~15 tasks edit index.html and shared CSS, so parallel work could conflict | H | M | P4-01 creates a labelled skeleton with owned blocks; PM merges same-file PRs one at a time with rebase | program-manager | Open |
+| R17 | Favicon/OG PNG export may need tooling not in the no-npm stack | M | L | Use macOS built-ins or a browser screenshot; else Nvard exports | program-manager | Open |
 
 ## Assumptions
 | ID | Assumption | Validate by |
@@ -37,6 +39,7 @@ Maintained by the Program Manager. Reviewed at every sprint boundary.
 | ID | Issue | Raised | Owner | Status |
 |----|-------|--------|-------|--------|
 | I1 | Architect reported CLAUDE.md agent table still had old names | 2026-12-19 | program-manager | Closed: PM verified table already updated on 2026-12-19 (agent read a stale copy) |
+| I2 | BA found 4 architecture ambiguities (reduced-motion progress bar; Build/Verify relay node; hero evidence IDs; monogram placement) | 2026-12-19 | program-manager | Closed: PM accepted BA defaults (bar hidden under reduced motion; node 4 = 3 parallel reviews; add E6+E32; monogram in Hero) |
 
 ## Dependencies
 | ID | Dependency | Needed for | Status |

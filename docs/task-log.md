@@ -18,3 +18,6 @@ GATE | 0 Discovery | APPROVED | 2026-12-19 | Nvard | Brief approved with decisio
 2026-12-19 | P1-01 | IN REVIEW → IN REVIEW | program-manager | PM check: contrast ratios independently recomputed (all match); no phone in docs; architecture risks logged R9–R15, A7–A8, I1, D6
 2026-12-19 | P1-01 | IN REVIEW → DONE | program-manager | Architecture approved by Nvard: palette A, Agent Relay, repo rename, G4–G7 as recommended
 GATE | 1 Architecture | APPROVED | 2026-12-19 | Nvard | G1 palette A Ultraviolet Signal; G2 Agent Relay; G3 rename repo to nvardbaghdasaryan.github.io; G4–G7 approved
+2026-12-19 | P2-01 | TODO → IN PROGRESS | business-analyst | Backlog decomposition started
+2026-12-19 | P2-01 | IN PROGRESS → IN REVIEW | business-analyst | 36 build tasks (P4-01..P4-36) in 5 epics; README index
+2026-12-19 | P2-01 | IN REVIEW → IN REVIEW | program-manager | PM check: 36 files, all with Given/When/Then; dependency graph valid (no missing refs, no cycles, depth 8); no PII; RAID R16–R17, I2 logged
