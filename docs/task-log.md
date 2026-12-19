@@ -86,3 +86,22 @@ GATE | 3 Planning | APPROVED | 2026-12-19 | Nvard | S1 per-wave reviews (per-tas
 2026-12-20 | P4-38 | IN REVIEW → DONE | program-manager | 3/3 PASS (+ code re-check after M-38.1)
 2026-12-20 | P4-03 | AC4 re-check | program-manager | closed in wave 1c QA
 2026-12-20 | P4-20 | AC4 re-check | program-manager | closed in wave 1c QA
+2026-12-20 | WAVE 1c | MERGED | cicd-integration | 4ffedb5 into main (--no-ff, no remote yet); feature/wave-1d created
+2026-12-20 | P4-07 | TODO → IN PROGRESS | coding-agent | wave 1d
+2026-12-20 | P4-08 | TODO → IN PROGRESS | coding-agent | wave 1d
+2026-12-20 | P4-08 | IN PROGRESS → IN REVIEW | coding-agent | footer: ©, LinkedIn, GitHub (post-rename URL per spec/§9.3, works after D5 rename), mailto with subject, build note → #how-built; 44px targets; no new colour pairs. PM decisions: GitHub link "pending rename" not broken (RAID D5); build-note claim traces to the repo process itself (CLAUDE.md/task-log), accepted for P4-33 audit; 44px literal joins token cleanup
+2026-12-20 | P4-07 | IN PROGRESS → IN REVIEW | coding-agent | sticky header + 7-link nav, JS-off sideways row at <64em, toggle hidden until P4-21, aria-current bar, enhanced panel styles ready. PM decisions: D1 accept negative sticky offset (pinned bar = --header-h; AC3 met in intent, reviewers to confirm); D2 Contact visibility inside mobile panel → P4-21 to resolve; D3 partly-visible focused link at 320px accepted, P4-21 may improve
+2026-12-20 | WAVE 1d | SECURITY REVIEW | security-reviewer | PASS both; private number 0 hits (tree + full history); SEC-1d-01 low: username squat risk on nvardbaghdasaryan before rename / nanchik after → RAID R27; O2 P4-21 must avoid innerHTML
+2026-12-20 | WAVE 1d | CODE REVIEW | code-reviewer | P4-07 FAIL (M-07.1 brand link focus hidden above viewport below 64em when scrolled); P4-08 PASS (m-08.1 literal 44px, n-08.2 evidence comment placement); D1, toggle, GitHub URL, build note accepted
+2026-12-20 | P4-07 | IN REVIEW → CHANGES REQUESTED | program-manager | fix M-07.1
+2026-12-20 | P4-08 | IN REVIEW → IN REVIEW | program-manager | PM asks coding agent to fix m-08.1 and n-08.2 while P4-07 is reworked (minor, cheap)
+2026-12-20 | P4-08 | IN REVIEW | coding-agent | m-08.1 (token calc for 44px) and n-08.2 (evidence comment after claim) fixed; links still 44px; guard PASS
+2026-12-20 | P4-07 | CHANGES REQUESTED → IN REVIEW | coding-agent | M-07.1 fixed: header pins (top 0) below 64em only while brand has focus (:has, :focus-within fallback); brand top 10 after scrolled Shift+Tab at 320/500/1024 JS on/off; no focus obscured in full Tab/Shift+Tab pass
+2026-12-20 | WAVE 1d | CODE RE-CHECK | code-reviewer | P4-07 PASS (M-07.1 closed, narrowing sound), P4-08 PASS (m-08.1, n-08.2 fixed)
+2026-12-20 | WAVE 1d | QA REVIEW | qa-accessibility | P4-07 FAIL (D1 aria-current bar invisible on Contact pill, specificity); D2 (=M-07.1) verified fixed in v2; P4-08 PASS; CSS 23,790 B > 20 KB target (cap 30 KB) → R28; O3 no scroll cue on no-JS nav row; O6 open mobile panel can't scroll in landscape → P4-21
+2026-12-20 | P4-07 | IN REVIEW → CHANGES REQUESTED | program-manager | fix QA D1
+2026-12-20 | P4-07 | CHANGES REQUESTED → IN REVIEW | coding-agent | QA D1 fixed: Contact aria-current bar below pill (specificity 0,3,2), text colour kept on-accent (7.06:1); M-07.1 rechecked
+2026-12-20 | WAVE 1d | QA RE-CHECK | qa-accessibility | P4-07 PASS on v3 (D1 closed, M-07.1 still fixed, AC5/AC6 no regression, 0 errors); CSS 24,022 B (R28)
+2026-12-20 | WAVE 1d | NOTE | program-manager | Security review predates M-07.1/D1/m-08.1/n-08.2 fixes; all were CSS selector/value changes and a comment move with no new URLs, data or markup; PM accepts without security re-run
+2026-12-20 | P4-07 | IN REVIEW → DONE | program-manager | 3/3 PASS (after 2 fix rounds)
+2026-12-20 | P4-08 | IN REVIEW → DONE | program-manager | 3/3 PASS
