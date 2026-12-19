@@ -24,7 +24,9 @@ Maintained by the Program Manager. Reviewed at every sprint boundary.
 | R17 | Favicon/OG PNG export may need tooling not in the no-npm stack | L | L | Resolved: stdlib-only Python rasterizer kept in tools/raster.py (P4-28) | program-manager | Closed |
 | R18 | Review load (105+ runs if per-task) slows delivery and raises cost | L | M | Resolved by S1: per-wave reviews with per-task verdicts | program-manager | Closed |
 | R19 | Critical path (8 tasks) slips, delaying release | M | M | Critical-path tasks run first in each wave; P4-12 (only L task) started first in Sprint 2 | program-manager | Open |
+| R21 | Guard bypasses found in wave 1b review: G1 &nbsp;/NBSP / _ separators, G2 NUL byte makes grep skip a file (medium); G3 multi-line numbers, G4 entity/handler evasions (low); L1 .txt http exemption too broad | M | M | Follow-up P4-38 (G1, G2, L1: exempt only site/assets/fonts/OFL.txt per Code + Security review; fix "checks 2-8" comment) in wave 1c, before Sprint 2 content; G3/G4 accepted (CSP blocks handlers; regex guard is defence in depth, primary control is never putting the phone in content) | security-reviewer | Open |
 | R20 | PR guard misses local-format phone numbers (leading 0, 374 without +), loose xmlns exemption, `<style>` blocks and on* handlers | M | M | Follow-up task P4-37 guard hardening (also anchor xmlns and ld+json matching per Code Review), scheduled in wave 1b, before Sprint 2 adds contact details (CSP already blocks F2/F3 in the browser) | security-reviewer | Open |
+| R22 | First load makes 16 requests vs architecture §8 hard cap of 15 (caused by the planned 6 CSS + 6 JS file split) | H | L | Decision for Nvard at Sprint 1 review: raise cap (HTTP/2 makes small files cheap; ADR amendment) or merge CSS files | solution-architect | Open |
 
 ## Assumptions
 | ID | Assumption | Validate by |
@@ -54,5 +56,5 @@ Maintained by the Program Manager. Reviewed at every sprint boundary.
 | D3 | Course name, provider, date from Nvard | AI & Automation section | Closed: not needed (D5, skills only) |
 | D4 | AI project descriptions from Nvard | Projects section | Closed for v1 (E32 received); more later |
 | D5 | Nvard renames GitHub account nanchik → nvardbaghdasaryan (D2) and repo → nvardbaghdasaryan.github.io (G3) | Release | Open |
-| D7 | GitHub remote needed to run PR guard in Actions (P4-34 AC7) and real PRs | P4-34 AC7, P4-35 | Open |
-| D6 | Self-hosted font files from Fontsource (OFL), license committed | Sprint 1 | Open |
+| D7 | GitHub remote needed to run PR guard in Actions (P4-34 AC7) and real PRs. Then Nvard sets: Pages source = GitHub Actions; ruleset on main (PR required, required check "Privacy and CSP guard", no force push, no bypass); github-pages environment limited to main (P4-35 AC3) | P4-34 AC7, P4-35, P4-36 | Open |
+| D6 | Self-hosted font files from Fontsource (OFL), license committed | Sprint 1 | Closed: downloaded with Nvard's OK 2026-12-19 (70.6 KB woff2) |
