@@ -5,7 +5,7 @@
 | Phase | 0 Discovery |
 | Owner (agent) | Product Owner |
 | Approver | Nvard Baghdasaryan |
-| Status | APPROVED 2026-12-19 by Nvard (D5 open, due before Sprint 1) |
+| Status | APPROVED 2026-12-19 by Nvard (D5 resolved 2026-12-19: skills only) |
 | Date | 2026-12-19 |
 | Sources | Discovery interview Q1–Q10 and gate decisions D1–D9 (2026-12-19); `private/cv-evidence.md` E0–E33 |
 
@@ -26,7 +26,7 @@ Keep these two columns separate in all copy. Target roles must never appear as p
 | Created and used Copilot-based agents for follow-ups, status, quality reporting and management updates (E5) | AI SDLC implementation for companies |
 | Engineering delivery for a fintech microservices modernization at IDT (E6–E9) | SoloDev: websites and applications for businesses |
 | Enterprise IT transformation, Microsoft 365 migration for 2,000+ users (E10–E13) | |
-| Completed an Agentic AI / AI automation course (E29); uses Make.com and Claude Code (E30) | |
+| Agentic AI and automation skills (E29); uses Make.com and Claude Code (E30) | |
 | Built the Agentic Career Intelligence Platform, a private set of Claude skills and agents (E32) | |
 | Self-chosen role descriptor: Applied AI Solution Builder (E33) | |
 | Directed this site's build through a 10-agent AI SDLC (this repository) | |
@@ -49,7 +49,7 @@ The last clause is an offer (E31), phrased as "help", not as a past result.
 |---|---|---|---|
 | P1 Tech recruiter | Screens many profiles, keyword-driven | Title, Microsoft/Bing, years, AI proof, Yerevan, email | Emails her or saves the link |
 | P2 Hiring manager (big-tech eng/product leader) | Judges scope and judgment | Scale (50+ teams, 100+ experiences), delivery mechanics (intake, triage, 95% on-time closure), honest ownership language | Emails to set up a call |
-| P3 AI-focused company | Wants AI fluency, not buzzwords | Copilot agents (E5), Career Intelligence Platform (E32), course topics (E29), "How this site was built" | Emails about AI PO / AI-ML PgM roles |
+| P3 AI-focused company | Wants AI fluency, not buzzwords | Copilot agents (E5), Career Intelligence Platform (E32), AI skills (E29), "How this site was built" | Emails about AI PO / AI-ML PgM roles |
 | P4 Business client | SMB needing AI adoption or a website/app | Services offered (D3), the two projects as proof, how to reach her | Emails with a project inquiry |
 
 ## 4. Goals and success metrics (3 months after launch, APPROVED D7)
@@ -97,7 +97,7 @@ Measurement must not need third-party tracking unless an ADR approves it.
 | Experience: Digitain, Data and System Analyst (HR, HRIS), Jul 2018 – Jan 2021 | HR dashboards, HRM software, intranet/ESS | E20–E23 | Ready |
 | Experience: Ucom, Data Analyst / Department Coordinator, Feb 2017 – Jun 2018 | Collections analysis, reports, team guidance | E24–E26 | Ready |
 | Education | MPA (PAARA); BSc Economics (ASUE) | E28 | Ready |
-| AI & Automation | Course topics, Make.com, Claude Code, Copilot agents | E5, E29, E30 | Partial: course name/provider/date (D5) |
+| AI & Automation | Skills gained, Make.com, Claude Code, Copilot agents | E5, E29, E30 | Complete |
 | Projects | Career Intelligence Platform: job finder, CV–JD fit analyzer, evidence-based CV tailor, design principles | E32 | Ready |
 | Projects | This site and its 10-agent SDLC | this repo (`CLAUDE.md`, `docs/`) | Ready |
 | How this site was built | Agents, phases, gates, stats | `CLAUDE.md`, `docs/task-log.md` | Generated from repo |
@@ -114,7 +114,7 @@ Measurement must not need third-party tracking unless an ADR approves it.
 | IDT (E6–E9) | Delivery management of a microservices migration; owned prioritization, scope trade-offs, readiness within assigned workstreams | Hands-on coding or architecture design |
 | 95% figures (E4, E15) | Two separate metrics, two roles | Merged into one claim |
 | E13/E14 percentages | Source wording | Added baselines or time windows |
-| Course (E29) | Completed the course; topics covered | Certificate, grade, production or client deployments |
+| Skills (E29) | Lists the skills gained; no course named | Certificate, grade, production or client deployments |
 | Tools (E30) | Uses Make.com and Claude Code | Named Make.com projects (none described yet) |
 | Career Intelligence Platform (E32) | Built it; components (job finder, CV–JD fit analyzer, evidence-based CV tailor) and design principles (evidence IDs, claim audit, no invented claims, vacancy text treated as data) | A link (repo is private), users, usage numbers, outcomes, hires or success rates |
 | Applied AI Solution Builder (E33) | Her role descriptor, next to her TPM title | An employer job title or a past position |
@@ -150,7 +150,7 @@ Measurement must not need third-party tracking unless an ADR approves it.
 | D2 | Site address | Rename GitHub account `nanchik` to `nvardbaghdasaryan`, giving nvardbaghdasaryan.github.io. Nvard renames it herself before Release. Old github.com/nanchik links will break; contact GitHub URL becomes https://github.com/nvardbaghdasaryan | 2026-12-19 |
 | D3 | Services / "Work with me" | Yes, worded as offers | 2026-12-19 |
 | D4 | Projects | Must. v1 shows two: Agentic Career Intelligence Platform (E32) and this site / 10-agent SDLC. More later | 2026-12-19 |
-| D5 | Course name, provider, date | **OPEN**, Nvard to provide before Sprint 1 | 2026-12-19 |
+| D5 | Course name, provider, date | Not shown. The site lists the skills gained only (Nvard) | 2026-12-19 |
 | D6 | Headline | A, revised to include "Applied AI Solution Builder" (E33); A1 recommended | 2026-12-19 |
 | D7 | Success targets G1–G4 | Approved as proposed | 2026-12-19 |
 | D8 | "8+ years" and Microsoft/IDT date overlap | Confirmed correct | 2026-12-19 |
@@ -160,7 +160,7 @@ Measurement must not need third-party tracking unless an ADR approves it.
 
 | # | Question | Blocks |
 |---|---|---|
-| O1 | Course name, provider and completion date (D5); may the provider be named? | AI & Automation section (due before Sprint 1) |
+| O1 | Course name, provider and completion date (D5); may the provider be named? | AI & Automation section (due before Sprint 1)  CLOSED (D5: skills only) |
 | O2 | Which Make.com work, if any, can be described (E30)? | Optional AI & Automation detail |
 | O3 | May the plugin names (`cv-jd-fit-analyzer`, `evidence-based-cv-tailor`) appear publicly, and is a diagram or screenshot of the platform wanted? | Projects card detail |
 | O4 | Availability: remote, relocation, contract or full-time? (Not in evidence; omit unless provided) | Hero, Contact |
@@ -181,12 +181,12 @@ Measurement must not need third-party tracking unless an ADR approves it.
 | Risk | R4 | GitHub rename breaks old github.com/nanchik links and local git remotes; rename not done before Release | Nvard renames before Release; CI/CD Integration Agent updates remotes and URLs |
 | Risk | R5 | E32 cannot be linked (private), so visitors cannot verify it | Describe components and principles clearly; offer a walkthrough on request |
 | Risk | R6 | `private/` or the phone number leaks into a commit | Security Reviewer checks every PR |
-| Dependency | DEP-1 | Nvard supplies course details (D5) before Sprint 1 | PM tracks |
+| Dependency | DEP-1 | Closed: D5 resolved, no course details needed | PM |
 | Dependency | DEP-2 | Nvard renames GitHub account before Release (D2) | PM tracks |
 
 ---
 
 ## Gate
 
-All decisions except D5 are made. Approval is recorded in `docs/task-log.md` as:
+All decisions are made. Approval is recorded in `docs/task-log.md` as:
 `GATE | 0 Discovery | APPROVED | <date> | Nvard | <notes>`

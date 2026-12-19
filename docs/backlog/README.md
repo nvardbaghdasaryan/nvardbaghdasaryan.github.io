@@ -30,8 +30,8 @@ Build task IDs use `P4-nn` because they are built in Phase 4. Contact values are
 | [P4-11](P4-11-expertise.md) | Expertise: three skill cards | E2 Content | Must | S | P4-05, P4-06 | TODO |
 | [P4-12](P4-12-experience-timeline.md) | Experience timeline (6 roles) and education | E2 Content | Must | L | P4-04, P4-05 | TODO |
 | [P4-13](P4-13-projects.md) | Projects: Career Intelligence Platform + this site | E2 Content | Must | M | P4-05, P4-06 | TODO |
-| [P4-14](P4-14-ai-automation.md) | AI & Automation (tools used, course topics) | E2 Content | Must | M | P4-05, P4-06 | TODO |
-| [P4-15](P4-15-course-details.md) | Course name, provider, date | E2 Content | Must | S | P4-14; **DEP-1** | TODO (BLOCKED) |
+| [P4-14](P4-14-ai-automation.md) | AI & Automation (tools used, skills gained) | E2 Content | Must | M | P4-05, P4-06 | TODO |
+| [P4-15](P4-15-course-details.md) | Course name, provider, date | E2 Content | Must | S | P4-14 | CANCELLED (D5) |
 | [P4-16](P4-16-services.md) | Work with me (Services) | E2 Content | Should | M | P4-05, P4-06 | TODO |
 | [P4-17](P4-17-how-built-relay.md) | How built: intro, static Agent Relay, repo links | E2 Content | Must | M | P4-04, P4-05 | TODO |
 | [P4-18](P4-18-build-stats.md) | How built: build stats block | E2 Content | Must | S | P4-17 | TODO |
@@ -101,7 +101,6 @@ Critical path: P4-01 → P4-02 → P4-04 → P4-17 → P4-24 → P4-30 → P4-31
 
 | Task | Blocker | Owner | Impact if late |
 |---|---|---|---|
-| P4-15 Course name, provider, date | DEP-1: course details from Nvard (brief D5/O1, RAID D3), due before Sprint 1 | Nvard | Low: P4-14 ships the section with the topics; only the course identity line waits |
 | P4-36 Release + rename | DEP-2: Nvard renames account `nanchik` → `nvardbaghdasaryan` and repo → `nvardbaghdasaryan.github.io` (D2/G3, RAID D5) | Nvard | High: no final URL; absolute links stay "pending rename" |
 
 Soft dependencies (not blocking, defaults in place): O3 plugin names (P4-13, default: omit), O4 availability (P4-10/P4-19, default: omit), O2 Make.com work (P4-14, default: no named projects). P4-28/P4-29 need a way to export PNG/ICO without npm; if no tool is available, Nvard may be asked to export them.
@@ -114,7 +113,7 @@ Soft dependencies (not blocking, defaults in place): O3 plugin names (P4-13, def
 | B2 | Plugin names on the Projects card (brief O3) | Show `cv-jd-fit-analyzer` / `evidence-based-cv-tailor`, or describe the components without names | Describe without names (repo is private, names add little for visitors) |
 | B3 | Brief "Could" items (downloadable CV PDF, light theme) | Defer past v1, or add tasks now | Defer: not in the architecture; keeps v1 focused |
 
-Reminders (not decisions): course details (DEP-1) are due before Sprint 1; the account and repo rename (DEP-2) must happen before Release.
+Reminders (not decisions): course details are no longer needed (D5 resolved: skills only, P4-15 cancelled); the account and repo rename (DEP-2) must happen before Release.
 
 ## 8. Notes for the Architect and PM (found while decomposing)
 
@@ -123,7 +122,7 @@ Reminders (not decisions): course details (DEP-1) are due before Sprint 1; the a
 3. **Hero evidence:** the approved sub-line mentions fintech, so the hero also cites E6 (and E32 for "built with AI agents"), beyond the E0/E1/E5/E33 listed in architecture.md §3.1.
 4. **Monogram location:** architecture.md places the NB monogram in the Hero, not About; the backlog follows the architecture (P4-09).
 5. **Meta description:** finalized in P4-01 AC8 without "built with Claude Code" (E32 does not state the tool), at 150 characters.
-6. **Course topics vs tools:** E29 topics (n8n, RAG, vector DBs, GPT/Gemini APIs) appear only under "What I studied", never as tools in Expertise (P4-11 AC4).
+6. **Skills vs tools:** E29 skills (n8n, RAG, vector DBs, GPT/Gemini APIs) appear only under "Skills I've gained", never as tools in Expertise (P4-11 AC4).
 
 ### Gate outcome (2026-12-19, approved by Nvard)
 
@@ -133,3 +132,4 @@ Reminders (not decisions): course details (DEP-1) are due before Sprint 1; the a
 | B2 | Describe components without plugin names |
 | B3 | Defer the CV PDF and light theme to v1.1 (no tasks in v1) |
 | Architecture clarifications | Accepted the BA defaults: progress bar hidden under reduced motion; relay node 4 = "3 parallel reviews"; hero cites E6 + E32; monogram stays in Hero |
+| D5 (post-gate, Nvard) | AI & Automation shows the skills gained only, with no course details. P4-15 is cancelled: **35 active tasks** (27 Must). No task is blocked except P4-36 (rename). |

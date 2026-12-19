@@ -1,5 +1,5 @@
 # P4-15: Course name, provider and completion date
-- Phase/Epic: 4 Build / E2 Content | Priority (MoSCoW): Must | Estimate (S/M/L): S | Depends on: P4-14; **BLOCKED by DEP-1** (brief D5/O1, RAID D3: course details from Nvard) | Status: TODO (BLOCKED)
+- Phase/Epic: 4 Build / E2 Content | Priority (MoSCoW): Must | Estimate (S/M/L): S | Depends on: P4-14 | Status: CANCELLED (2026-12-19: Nvard decided the site shows the skills only, no course details)
 
 ## User story
 As an AI-focused hiring manager (P3), I want to see the name, provider and date of the course she completed, so that I can place it in context.

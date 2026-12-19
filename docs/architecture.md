@@ -662,3 +662,5 @@ Approval is recorded in `docs/task-log.md` as `GATE | 1 Architecture | APPROVED 
 | G5 | Analytics | None in v1 |
 | G6 | Email handling | Approved as in ADR 0006 |
 | G7 | Build stats | Approved as in ADR 0005 |
+
+Post-gate change (2026-12-19, Nvard, brief D5): the AI & Automation right column is "Skills I've gained" (E29 skills, no course name/provider/date). This replaces "What I studied" in §3.3; AD-2 is closed.

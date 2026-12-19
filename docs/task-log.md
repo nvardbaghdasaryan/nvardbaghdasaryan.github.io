@@ -23,3 +23,5 @@ GATE | 1 Architecture | APPROVED | 2026-12-19 | Nvard | G1 palette A Ultraviolet
 2026-12-19 | P2-01 | IN REVIEW → IN REVIEW | program-manager | PM check: 36 files, all with Given/When/Then; dependency graph valid (no missing refs, no cycles, depth 8); no PII; RAID R16–R17, I2 logged
 2026-12-19 | P2-01 | IN REVIEW → DONE | program-manager | Backlog approved by Nvard (B1 a, B2 no names, B3 defer)
 GATE | 2 Requirements | APPROVED | 2026-12-19 | Nvard | 36 tasks; B1 drop E3 score; B2 no plugin names; B3 CV PDF + light theme deferred to v1.1
+2026-12-19 | P4-15 | TODO (BLOCKED) → CANCELLED | program-manager | Nvard: no course details on the site, show the skills gained only (brief D5 resolved; DEP-1/RAID D3 closed)
+2026-12-19 | P4-14 | TODO → TODO | business-analyst | ACs updated: "Skills I've gained" replaces "What I studied"; no course reference

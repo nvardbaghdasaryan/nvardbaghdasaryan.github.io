@@ -14,7 +14,7 @@ As a recruiter (P1), I want a short first-person summary plus key facts (locatio
 - AC7 Given the draft narrative, When the sprint review happens, Then it is shown to Nvard for approval before the task is DONE.
 
 ## Content sources
-E0, E1, E29, E30, E31, E33. Boundaries (brief §6): E29 = completed course and topics only; E30 = uses the tools, no named Make.com projects; E31 = "open to" only; availability (O4) is omitted.
+E0, E1, E29, E30, E31, E33. Boundaries (brief §6): E29 = skills gained only, no course reference; E30 = uses the tools, no named Make.com projects; E31 = "open to" only; availability (O4) is omitted.
 
 ## Out of scope
 Photo, availability/relocation statements (O4), CV download (Could, deferred).
