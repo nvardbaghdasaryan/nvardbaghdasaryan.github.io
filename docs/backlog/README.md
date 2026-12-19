@@ -124,3 +124,12 @@ Reminders (not decisions): course details (DEP-1) are due before Sprint 1; the a
 4. **Monogram location:** architecture.md places the NB monogram in the Hero, not About; the backlog follows the architecture (P4-09).
 5. **Meta description:** finalized in P4-01 AC8 without "built with Claude Code" (E32 does not state the tool), at 150 characters.
 6. **Course topics vs tools:** E29 topics (n8n, RAG, vector DBs, GPT/Gemini APIs) appear only under "What I studied", never as tools in Expertise (P4-11 AC4).
+
+### Gate outcome (2026-12-19, approved by Nvard)
+
+| # | Choice |
+|---|---|
+| B1 | (a): show E1, E2, E4, E5; drop E3's "7.5" score |
+| B2 | Describe components without plugin names |
+| B3 | Defer the CV PDF and light theme to v1.1 (no tasks in v1) |
+| Architecture clarifications | Accepted the BA defaults: progress bar hidden under reduced motion; relay node 4 = "3 parallel reviews"; hero cites E6 + E32; monogram stays in Hero |

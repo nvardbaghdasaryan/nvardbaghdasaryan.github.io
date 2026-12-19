@@ -21,3 +21,5 @@ GATE | 1 Architecture | APPROVED | 2026-12-19 | Nvard | G1 palette A Ultraviolet
 2026-12-19 | P2-01 | TODO → IN PROGRESS | business-analyst | Backlog decomposition started
 2026-12-19 | P2-01 | IN PROGRESS → IN REVIEW | business-analyst | 36 build tasks (P4-01..P4-36) in 5 epics; README index
 2026-12-19 | P2-01 | IN REVIEW → IN REVIEW | program-manager | PM check: 36 files, all with Given/When/Then; dependency graph valid (no missing refs, no cycles, depth 8); no PII; RAID R16–R17, I2 logged
+2026-12-19 | P2-01 | IN REVIEW → DONE | program-manager | Backlog approved by Nvard (B1 a, B2 no names, B3 defer)
+GATE | 2 Requirements | APPROVED | 2026-12-19 | Nvard | 36 tasks; B1 drop E3 score; B2 no plugin names; B3 CV PDF + light theme deferred to v1.1
