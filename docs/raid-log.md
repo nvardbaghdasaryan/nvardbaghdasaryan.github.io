@@ -13,6 +13,13 @@ Maintained by the Program Manager. Reviewed at every sprint boundary.
 | R6 | Email in plain text attracts spam | M | L | Architect weighs light obfuscation vs no-JS readability | solution-architect | Open |
 | R7 | Changing the GitHub address after launch breaks shared links | M | M | Decide site address (gate decision D2) before release | Nvard | Open |
 | R8 | Projects section stays empty | L | M | Resolved by D4: v1 shows Career Intelligence Platform (E32) + this site | program-manager | Closed |
+| R9 | Build stats in HTML drift from task log (manual update) | M | M | Sprint-close checklist; "As of" date; Code Reviewer recomputes (ADR 0005) | program-manager | Open |
+| R10 | Repo not renamed to nvardbaghdasaryan.github.io, so site lands at /nvard-portfolio/ | M | M | Phase 1 gate decision G3; relative paths | Nvard / cicd-integration | Open |
+| R11 | font-display: optional shows system fonts on slow first visit | M | L | Accepted for zero layout shift (ADR 0004) | solution-architect | Accepted |
+| R12 | Meta CSP can't set frame-ancestors/HSTS on GitHub Pages | H | L | Accepted; static site, HTTPS enforced by Pages | security-reviewer | Accepted |
+| R13 | Public repo makes docs/ public | H | L | Intended (proof for "How this site was built"); PII rule applies to docs/ | security-reviewer | Accepted |
+| R14 | Scroll progress bar missing in browsers without scroll-driven animations | M | L | Accepted; decorative | qa-accessibility | Accepted |
+| R15 | Signature effect grows in scope | M | M | Spec fixed in architecture §6.4; changes need ADR + Nvard | program-manager | Open |
 
 ## Assumptions
 | ID | Assumption | Validate by |
@@ -22,11 +29,14 @@ Maintained by the Program Manager. Reviewed at every sprint boundary.
 | A3 | Single page with anchor navigation | Phase 1 ADR |
 | A4 | Email via `mailto:` only; no contact form or backend | Phase 1 |
 | A5 | Monogram placeholder until a headshot exists | Phase 0 (confirmed: no headshot yet) |
+| A7 | Visitors use evergreen browsers; older browsers get full no-JS content | Phase 1 (ADR 0007) |
+| A8 | No analytics in v1; success metrics self-reported | Phase 1 gate G5 |
 | A6 | "How this site was built" stats generated from `docs/task-log.md`, with a static fallback for no-JS | Phase 1 |
 
 ## Issues
 | ID | Issue | Raised | Owner | Status |
 |----|-------|--------|-------|--------|
+| I1 | Architect reported CLAUDE.md agent table still had old names | 2026-12-19 | program-manager | Closed: PM verified table already updated on 2026-12-19 (agent read a stale copy) |
 
 ## Dependencies
 | ID | Dependency | Needed for | Status |
@@ -36,3 +46,4 @@ Maintained by the Program Manager. Reviewed at every sprint boundary.
 | D3 | Course name, provider, date from Nvard | AI & Automation section | Open |
 | D4 | AI project descriptions from Nvard | Projects section | Closed for v1 (E32 received); more later |
 | D5 | Nvard renames GitHub account nanchik → nvardbaghdasaryan (decided D2) | Release | Open |
+| D6 | Self-hosted font files from Fontsource (OFL), license committed | Sprint 1 | Open |

@@ -14,3 +14,5 @@ Gates: `GATE | <phase> | APPROVED | <date> | Nvard | <notes>`
 2026-12-19 | P0-01 | IN REVIEW → DONE | program-manager | Product brief approved by Nvard
 GATE | 0 Discovery | APPROVED | 2026-12-19 | Nvard | Brief approved with decisions D1–D4, D6–D9; D5 (course details) open, due before Sprint 1
 2026-12-19 | P1-01 | TODO → IN PROGRESS | solution-architect | Architecture blueprint and ADRs started
+2026-12-19 | P1-01 | IN PROGRESS → IN REVIEW | solution-architect | architecture.md + ADRs 0001–0007 drafted
+2026-12-19 | P1-01 | IN REVIEW → IN REVIEW | program-manager | PM check: contrast ratios independently recomputed (all match); no phone in docs; architecture risks logged R9–R15, A7–A8, I1, D6
