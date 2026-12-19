@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Proposed (Phase 1 gate, decision G7) |
+| Status | Accepted 2026-12-19 (G7) |
 | Date | 2026-12-19 |
 | Deciders | Solution Architect; PM operates it; Nvard approves |
 | Related | Brief §5 (Must: "live stats from `docs/task-log.md`; readable without JS"), RAID A4/A6, ADR 0001, 0003 |

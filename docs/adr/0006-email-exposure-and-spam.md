@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Proposed (Phase 1 gate, decision G6) |
+| Status | Accepted 2026-12-19 (G6) |
 | Date | 2026-12-19 |
 | Deciders | Solution Architect; Nvard approves |
 | Related | Brief G1 (≥ 4 emails/month), A2 (mailto only), RAID R6 (spam), architecture.md §3.3, §6.2 |

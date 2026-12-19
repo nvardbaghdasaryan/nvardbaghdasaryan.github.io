@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Proposed (Phase 1 gate; decisions G2 and G5) |
+| Status | Accepted 2026-12-19 (G2: Agent Relay; G5: no analytics) |
 | Date | 2026-12-19 |
 | Deciders | Solution Architect; Nvard approves the signature effect and analytics |
 | Related | Brief A1 (single page), §4 (no third-party tracking), O5; RAID R3 (scope creep from effects); architecture.md §3, §6 |

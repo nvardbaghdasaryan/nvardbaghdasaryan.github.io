@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Proposed (Phase 1 gate; repo-name decision G3 pending) |
+| Status | Accepted 2026-12-19 (G3: rename repo to nvardbaghdasaryan.github.io) |
 | Date | 2026-12-19 |
 | Deciders | Solution Architect; CI/CD Integration Agent implements; Nvard approves |
 | Related | Brief D2, RAID A1, DEP-2 / D5; architecture.md §2, §9 |

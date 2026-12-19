@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Proposed (Phase 1 gate; palette choice G1 pending) |
+| Status | Accepted 2026-12-19 (G1: palette A "Ultraviolet Signal") |
 | Date | 2026-12-19 |
 | Deciders | Solution Architect; palette chosen by Nvard |
 | Related | architecture.md §4, product brief §7 |

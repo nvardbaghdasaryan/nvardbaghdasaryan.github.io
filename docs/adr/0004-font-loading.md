@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Proposed (Phase 1 gate, decision G4) |
+| Status | Accepted 2026-12-19 (G4) |
 | Date | 2026-12-19 |
 | Deciders | Solution Architect; Nvard approves the typefaces |
 | Related | ADR 0002, architecture.md §4.3, §8, §10.3 |
