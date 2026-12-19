@@ -6,6 +6,109 @@
 
 /* == block:button-card-chip (P4-06) == */
 
+/*
+ * Button: style the class, not the element (works on <a> and <button>).
+ * Focus ring (signal outline) comes from base.css :focus-visible (§11).
+ * Target size: min 44x44 CSS px (2.5.8, §11) = 2.75rem = space-7 minus space-1.
+ * Border: 1px per P4-06 AC2; transparent on primary so both variants size
+ * the same and the edge stays visible in forced-colors mode.
+ */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-block-size: calc(var(--space-7) - var(--space-1));
+  min-inline-size: calc(var(--space-7) - var(--space-1));
+  padding-block: var(--space-2);
+  padding-inline: var(--space-5);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background-color: transparent;
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-snug);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* on-accent on accent 7.06:1, on accent-strong 9.45:1 (§4.2) */
+.button--primary {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.button--primary:hover,
+.button--primary:focus-visible {
+  background-color: var(--color-accent-strong);
+  color: var(--color-on-accent);
+  box-shadow: var(--shadow-glow);
+}
+
+/* text on bg 17.65:1; muted border on bg 9.02:1 (§4.2) */
+.button--ghost {
+  border-color: var(--color-text-muted);
+  background-color: transparent;
+  color: var(--color-text);
+}
+
+/* text on surface-2 15.15:1; muted border on surface-2 7.74:1 (§4.2) */
+.button--ghost:hover,
+.button--ghost:focus-visible {
+  background-color: var(--color-surface-2);
+  color: var(--color-text);
+}
+
+/* Card: text on surface-2 15.15:1 (§4.2). Border is decorative. */
+.card {
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface-2);
+  color: var(--color-text);
+  box-shadow: var(--shadow-1);
+}
+
+.card:hover,
+.card:focus-within {
+  box-shadow: var(--shadow-2);
+}
+
+.card__title {
+  margin-block: 0 var(--space-3);
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-snug);
+  color: var(--color-text);
+}
+
+/* Chips: list wraps on narrow screens. text on accent-tint 15.20:1 (§4.2). */
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: inline-block;
+  padding-block: var(--space-1);
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-accent-tint);
+  color: var(--color-text); /* never --color-text-subtle on tint (§4.1) */
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-snug);
+  overflow-wrap: anywhere;
+}
+
 /* == /block:button-card-chip == */
 
 /* == block:nav-toggle (P4-07) == */
