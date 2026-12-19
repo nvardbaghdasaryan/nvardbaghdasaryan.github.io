@@ -42,3 +42,25 @@ GATE | 3 Planning | APPROVED | 2026-12-19 | Nvard | S1 per-wave reviews (per-tas
 2026-12-19 | P4-01 | IN REVIEW → DONE | program-manager | 3/3 gates PASS
 2026-12-19 | P4-28 | IN REVIEW → DONE | program-manager | 3/3 gates PASS
 2026-12-19 | P4-34 | IN REVIEW → DONE | program-manager | 3/3 gates PASS (AC7 GitHub run pending remote, RAID D7)
+2026-12-19 | WAVE 1a | MERGED | cicd-integration | d28a522 into main (--no-ff, no remote yet)
+2026-12-19 | P4-02 | TODO → IN PROGRESS | coding-agent | wave 1b
+2026-12-19 | P4-20 | TODO → IN PROGRESS | coding-agent | wave 1b
+2026-12-19 | P4-35 | TODO → IN PROGRESS | coding-agent | wave 1b
+2026-12-19 | P4-03 | TODO → ON HOLD | program-manager | font download needs Nvard's explicit OK
+2026-12-19 | P4-02 | IN PROGRESS → IN REVIEW | coding-agent | tokens.css: palette A only; ratios match §4.2; added --focus-ring-width, --link-underline-offset
+2026-12-19 | P4-35 | IN PROGRESS → IN REVIEW | coding-agent | pages.yml, SHA-pinned; AC3–AC5 partial until remote exists (RAID D7)
+2026-12-19 | P4-37 | — → TODO | business-analyst | guard hardening spec, 14 ACs (from wave 1a review findings)
+2026-12-19 | P4-03 | ON HOLD → IN PROGRESS | coding-agent | Nvard approved download of 4 font/license files (~79 KB) from Fontsource/jsDelivr and the font authors' GitHub repos
+2026-12-19 | P4-37 | TODO → IN PROGRESS | coding-agent | wave 1b
+2026-12-19 | P4-20 | IN PROGRESS → IN REVIEW | coding-agent | main.js + 5 no-op module stubs (1.7 KB); Chrome: 0 console/CSP errors; Firefox/Safari → QA
+2026-12-19 | P4-03 | IN PROGRESS → IN REVIEW | coding-agent | 2 woff2 (70,656 B) + combined OFL.txt; preloads in slot; AC4 network check after P4-04. sha256 space-grotesk 06408904…ce9d, inter 76073543…aa90
+2026-12-19 | P4-37 | IN PROGRESS → IN PROGRESS | program-manager | Guard flagged http:// in OFL.txt (license). PM decision: keep license verbatim; scope http check to browser-loaded file types (.txt excluded from that check only; phone checks still scan .txt)
+2026-12-19 | P4-37 | IN PROGRESS → IN REVIEW | coding-agent | 68/68 fixtures as expected; real tree PASS; agent corrected its own earlier count (66, not 69)
+2026-12-19 | WAVE 1b | SECURITY REVIEW | security-reviewer | PASS all 5; new gaps G1–G4, L1 → RAID R21, follow-up P4-38
+2026-12-19 | WAVE 1b | CODE REVIEW | code-reviewer | PASS all 5; P4-20 AC4 partial until P4-04 (preload warnings); OFL exemption to be narrowed in P4-38; font provenance added to ADR 0004; repo-settings steps added to RAID D7
+2026-12-19 | WAVE 1b | QA REVIEW | qa-accessibility | PASS all 5 (24 contrast pairs within 0.005; 64 guard cases as expected); O1 16 requests > cap 15 → RAID R22; re-test P4-03/P4-20 AC4 after P4-04
+2026-12-19 | P4-02 | IN REVIEW → DONE | program-manager | 3/3 PASS
+2026-12-19 | P4-03 | IN REVIEW → DONE | program-manager | 3/3 PASS (AC4 network check carried to wave 1c QA)
+2026-12-19 | P4-20 | IN REVIEW → DONE | program-manager | 3/3 PASS (AC4 re-check after P4-04)
+2026-12-19 | P4-35 | IN REVIEW → DONE | program-manager | 3/3 PASS (AC3–AC5 pending remote, RAID D7)
+2026-12-19 | P4-37 | IN REVIEW → DONE | program-manager | 3/3 PASS (follow-ups → P4-38)

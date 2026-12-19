@@ -48,3 +48,13 @@ The identity needs a distinctive display face and a highly legible body face. Co
 - Negative: on a slow first visit, a visitor may see system fonts for that page view (the font is then cached for the next visit). This is accepted (RAID AR-3).
 - Negative: updating fonts is a manual download. That is rare and documented in the README.
 - The Coding Agent must not add more weights, styles or families without a new ADR.
+
+## Provenance (recorded at P4-03, 2026-12-19)
+
+| File | Source | Bytes | sha256 |
+|---|---|---|---|
+| `space-grotesk-latin-wght-normal.woff2` | https://cdn.jsdelivr.net/fontsource/fonts/space-grotesk:vf@latest/latin-wght-normal.woff2 | 22,288 | `0640890476fc1198ab4de571fb658de443c4d85b66466ec09534a8737ab1ce9d` |
+| `inter-latin-wght-normal.woff2` | https://cdn.jsdelivr.net/fontsource/fonts/inter:vf@latest/latin-wght-normal.woff2 | 48,368 | `7607354f1c7c3affaa83d5efbc70b35528d5f4a9d2976f5537c21a5ffc9caa90` |
+| `OFL.txt` | SIL OFL 1.1 from github.com/floriankarsten/space-grotesk and github.com/rsms/inter, combined | 4,478 | — |
+
+Downloaded by the PM with Nvard's approval. Fontsource version: `@latest` at download time (not pinned).
