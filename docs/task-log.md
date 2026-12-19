@@ -26,3 +26,5 @@ GATE | 2 Requirements | APPROVED | 2026-12-19 | Nvard | 36 tasks; B1 drop E3 sco
 2026-12-19 | P4-15 | TODO (BLOCKED) → CANCELLED | program-manager | Nvard: no course details on the site, show the skills gained only (brief D5 resolved; DEP-1/RAID D3 closed)
 2026-12-19 | P4-14 | TODO → TODO | business-analyst | ACs updated: "Skills I've gained" replaces "What I studied"; no course reference
 2026-12-19 | P3-01 | TODO → IN REVIEW | program-manager | Sprint plan: 3 build sprints (12/11/11 tasks) + Release; dependency graph validated; critical path 8 tasks; RAID R18–R19, A9–A10
+2026-12-19 | P3-01 | IN REVIEW → DONE | program-manager | Sprint plan approved by Nvard
+GATE | 3 Planning | APPROVED | 2026-12-19 | Nvard | S1 per-wave reviews (per-task verdicts kept); S2 live sprint reviews; S3 plan approved, start Sprint 1

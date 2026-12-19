@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Owner | Program Manager (main session) |
-| Status | PROPOSED, awaiting the Phase 3 gate |
+| Status | APPROVED 2026-12-19 by Nvard (S1 per-wave reviews; S2 live sprint reviews) |
 | Scope | 35 active backlog tasks (P4-15 cancelled per D5) in 3 build sprints + Release |
 | Inputs | `docs/backlog/README.md`, `docs/architecture.md`, `docs/raid-log.md` |
 

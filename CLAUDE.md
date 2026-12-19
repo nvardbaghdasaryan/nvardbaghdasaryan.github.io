@@ -55,16 +55,21 @@ TODO → IN PROGRESS → IN REVIEW → (CHANGES REQUESTED ↺) → DONE
 
 1. The PM moves a task to IN PROGRESS and assigns it to a Coding Agent.
 2. The Coding Agent works on a feature branch and moves the task to IN REVIEW.
-3. **Three review gates run in parallel:** Code Review, Security Review, QA & Accessibility.
+3. **Three review gates run in parallel** for the whole wave: Code Review, Security Review, QA & Accessibility.
 4. Any FAIL → CHANGES REQUESTED, back to the Coding Agent with the findings.
 5. All three PASS → CI/CD Integration Agent opens or merges the PR → PM marks the task DONE.
 
+### Review granularity (Phase 3 gate S1, approved by Nvard 2026-12-19)
+Tasks are built in **waves** (see `docs/sprint-plan.md`). Each wave is one branch `feature/wave-<id>` and one PR. Each review gate writes **one report per wave** (`docs/reviews/wave-<id>.md`, `docs/security-reviews/wave-<id>.md`, `docs/qa/wave-<id>.md`) that gives a separate PASS/FAIL verdict for **every task ID** in the wave. A FAIL on one task sends only that task back.
+
+Until the GitHub remote exists, the CI/CD Integration Agent merges each approved wave into `main` locally with `git merge --no-ff` (the merge commit stands in for the PR). Once the remote exists, real pull requests are used.
+
 ### Definition of Done
 - [ ] Every Given/When/Then acceptance criterion is met
-- [ ] Code Review: PASS (`docs/reviews/<TASK-ID>.md`)
-- [ ] Security Review: PASS (`docs/security-reviews/<TASK-ID>.md`)
-- [ ] QA & Accessibility: PASS (`docs/qa/<TASK-ID>.md`)
-- [ ] Merged through a PR, never pushed directly to `main`
+- [ ] Code Review: PASS for this task in `docs/reviews/wave-<id>.md`
+- [ ] Security Review: PASS for this task in `docs/security-reviews/wave-<id>.md`
+- [ ] QA & Accessibility: PASS for this task in `docs/qa/wave-<id>.md`
+- [ ] Merged through a PR (or a local `--no-ff` merge before the remote exists), never committed directly to `main`
 - [ ] `docs/task-log.md` updated
 
 ---

@@ -22,7 +22,7 @@ Maintained by the Program Manager. Reviewed at every sprint boundary.
 | R15 | Signature effect grows in scope | M | M | Spec fixed in architecture §6.4; changes need ADR + Nvard | program-manager | Open |
 | R16 | ~15 tasks edit index.html and shared CSS, so parallel work could conflict | H | M | P4-01 creates a labelled skeleton with owned blocks; PM merges same-file PRs one at a time with rebase | program-manager | Open |
 | R17 | Favicon/OG PNG export may need tooling not in the no-npm stack | M | L | Use macOS built-ins or a browser screenshot; else Nvard exports | program-manager | Open |
-| R18 | Review load (105+ runs if per-task) slows delivery and raises cost | H | M | Phase 3 gate decision S1 (per-wave reviews keep per-task verdicts) | program-manager | Open |
+| R18 | Review load (105+ runs if per-task) slows delivery and raises cost | L | M | Resolved by S1: per-wave reviews with per-task verdicts | program-manager | Closed |
 | R19 | Critical path (8 tasks) slips, delaying release | M | M | Critical-path tasks run first in each wave; P4-12 (only L task) started first in Sprint 2 | program-manager | Open |
 
 ## Assumptions
