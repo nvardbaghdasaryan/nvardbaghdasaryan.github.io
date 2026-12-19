@@ -8,12 +8,21 @@ Maintained by the Program Manager. Reviewed at every sprint boundary.
 | R1 | Agents put invented or inflated claims on the site | M | H | Evidence IDs required on all content; Code Review checks against `private/cv-evidence.md` | code-reviewer | Open |
 | R2 | Personal data (phone, private notes) gets published | L | H | `private/` gitignored; Security Review checks every task | security-reviewer | Open |
 | R3 | Scope creep from "nice-to-have" effects | M | M | MoSCoW in product brief; PM routes scope changes to Nvard | program-manager | Open |
+| R4 | AI positioning outruns evidence (only E5, E29, E30; no public projects) | M | H | Strict claim audit; this site as flagship proof; collect course and project details | program-manager | Open |
+| R5 | Target roles (E31) read as past job titles | M | M | Ownership-boundary table in brief; Code Review check | code-reviewer | Open |
+| R6 | Email in plain text attracts spam | M | L | Architect weighs light obfuscation vs no-JS readability | solution-architect | Open |
+| R7 | Changing the GitHub address after launch breaks shared links | M | M | Decide site address (gate decision D2) before release | Nvard | Open |
+| R8 | Projects section stays empty | H | M | Ship v1 without it; add in v1.1 | program-manager | Open |
 
 ## Assumptions
 | ID | Assumption | Validate by |
 |----|-----------|-------------|
 | A1 | Hosting on GitHub Pages with Nvard's existing GitHub account | Phase 1 |
-| A2 | English-only site for v1 | Phase 0 interview |
+| A2 | English-only site for v1 | Confirmed in Phase 0 interview |
+| A3 | Single page with anchor navigation | Phase 1 ADR |
+| A4 | Email via `mailto:` only; no contact form or backend | Phase 1 |
+| A5 | Monogram placeholder until a headshot exists | Phase 0 (confirmed: no headshot yet) |
+| A6 | "How this site was built" stats generated from `docs/task-log.md`, with a static fallback for no-JS | Phase 1 |
 
 ## Issues
 | ID | Issue | Raised | Owner | Status |
@@ -23,4 +32,7 @@ Maintained by the Program Manager. Reviewed at every sprint boundary.
 | ID | Dependency | Needed for | Status |
 |----|-----------|-----------|--------|
 | D1 | Professional headshot from Nvard | About section | Open |
-| D2 | LinkedIn URL from Nvard | Contact section | Open |
+| D2 | LinkedIn URL from Nvard | Contact section | Closed (received 2026-12-19) |
+| D3 | Course name, provider, date from Nvard | AI & Automation section | Open |
+| D4 | AI project descriptions from Nvard (GitHub repos are empty) | Projects section (v1.1) | Open |
+| D5 | Site address decision (new account / rename / nanchik.github.io) | Release | Open |
