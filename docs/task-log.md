@@ -28,3 +28,17 @@ GATE | 2 Requirements | APPROVED | 2026-12-19 | Nvard | 36 tasks; B1 drop E3 sco
 2026-12-19 | P3-01 | TODO → IN REVIEW | program-manager | Sprint plan: 3 build sprints (12/11/11 tasks) + Release; dependency graph validated; critical path 8 tasks; RAID R18–R19, A9–A10
 2026-12-19 | P3-01 | IN REVIEW → DONE | program-manager | Sprint plan approved by Nvard
 GATE | 3 Planning | APPROVED | 2026-12-19 | Nvard | S1 per-wave reviews (per-task verdicts kept); S2 live sprint reviews; S3 plan approved, start Sprint 1
+2026-12-19 | — | — | program-manager | main created from approved Phase 0–3 work (planning branches were stacked; no remote yet)
+2026-12-19 | SPRINT 1 | STARTED | program-manager | Goal: styled accessible shell + nav + footer + PR guard
+2026-12-19 | P4-01 | TODO → IN PROGRESS | coding-agent | wave 1a
+2026-12-19 | P4-28 | TODO → IN PROGRESS | coding-agent | wave 1a
+2026-12-19 | P4-34 | TODO → IN PROGRESS | coding-agent | wave 1a
+2026-12-19 | P4-28 | IN PROGRESS → IN REVIEW | coding-agent | favicon.svg, favicon.ico, apple-touch-icon.png (3.5 KB); rasterizer saved to tools/raster.py
+2026-12-19 | P4-01 | IN PROGRESS → IN REVIEW | coding-agent | 9/10 ACs verified; AC9 W3C validator not run (no local validator; online upload needs Nvard's OK); description 151 chars (spec says 150, limit 155)
+2026-12-19 | P4-34 | IN PROGRESS → IN REVIEW | coding-agent | 5 checks pass on clean tree, 17 bad cases fail as expected; AC7 (GitHub run) deferred to CI/CD; xmlns http:// exemption needs review
+2026-12-19 | WAVE 1a | SECURITY REVIEW | security-reviewer | PASS (P4-01, P4-28, P4-34); F1 medium, F2/F3 low → RAID R20, follow-up P4-37
+2026-12-19 | WAVE 1a | CODE REVIEW | code-reviewer | PASS (P4-01 AC9 partial: validator → QA; P4-34 AC7 partial: needs remote → RAID D7); minors: architecture §2/§9.1 to list tools/raster.py, pr-checks.sh and the xmlns exemption
+2026-12-19 | WAVE 1a | QA REVIEW | qa-accessibility | PASS (P4-01 W3C check deferred to P4-30; P4-28 16px blur on 1x screens → check at sprint review; P4-34 tel: false positive on words like "Intel:" → P4-37)
+2026-12-19 | P4-01 | IN REVIEW → DONE | program-manager | 3/3 gates PASS
+2026-12-19 | P4-28 | IN REVIEW → DONE | program-manager | 3/3 gates PASS
+2026-12-19 | P4-34 | IN REVIEW → DONE | program-manager | 3/3 gates PASS (AC7 GitHub run pending remote, RAID D7)
