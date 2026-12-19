@@ -8,3 +8,4 @@ Gates: `GATE | <phase> | APPROVED | <date> | Nvard | <notes>`
 ---
 
 2026-12-19 | P0-00 | — → DONE | program-manager | Sprint 0: repo, CLAUDE.md, 10 agent definitions, log scaffolding
+2026-12-19 | P0-00 | DONE → DONE | program-manager | Agents renamed per Nvard: Developer → Coding Agent, DevOps → CI/CD Integration Agent, Tech Writer → Project Summary Agent

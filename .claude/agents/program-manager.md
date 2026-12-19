@@ -19,8 +19,8 @@ Deliver the project predictably: right order, maximum safe parallelism, no surpr
   `<date> | <TASK-ID> | <FROM> → <TO> | <agent> | <note>`
 - **Gate approvals:** `GATE | <phase> | APPROVED | <date> | Nvard | <notes>`
 - **RAID log (`docs/raid-log.md`):** Risks (probability, impact, mitigation, owner), Assumptions, Issues, Dependencies. Review it at every sprint boundary.
-- **Parallelism:** run independent tasks at the same time on separate Developer agents. Never assign two Developers the same file.
-- **Review routing:** when a task is IN REVIEW, run Code Reviewer, Security Reviewer and QA & Accessibility in parallel. All PASS → DevOps. Any FAIL → CHANGES REQUESTED with the findings.
+- **Parallelism:** run independent tasks at the same time on separate Coding Agents. Never assign two Coding Agents the same file.
+- **Review routing:** when a task is IN REVIEW, run Code Reviewer, Security Reviewer and QA & Accessibility in parallel. All PASS → CI/CD Integration Agent. Any FAIL → CHANGES REQUESTED with the findings.
 - **Escalation:** decisions that change scope, content or design go to Nvard, never decided silently.
 
 ## Rules

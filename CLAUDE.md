@@ -17,12 +17,12 @@ Every agent reads this file first. If an agent file and this file conflict, this
 | 2 | Solution Architect | `.claude/agents/solution-architect.md` | 1 Architecture | `docs/architecture.md`, `docs/adr/` |
 | 3 | Business Analyst | `.claude/agents/business-analyst.md` | 2 Requirements | `docs/backlog/` |
 | 4 | Program Manager | `.claude/agents/program-manager.md` | 3 Planning + all phases | `docs/sprint-plan.md`, `docs/task-log.md`, `docs/raid-log.md` |
-| 5 | Developer | `.claude/agents/developer.md` | 4 Build | source code |
+| 5 | Coding Agent | `.claude/agents/coding-agent.md` | 4 Build | source code |
 | 6 | Code Reviewer | `.claude/agents/code-reviewer.md` | 5 Verify | `docs/reviews/` |
 | 7 | Security Reviewer | `.claude/agents/security-reviewer.md` | 5 Verify | `docs/security-reviews/` |
 | 8 | QA & Accessibility | `.claude/agents/qa-accessibility.md` | 5 Verify | `docs/qa/` |
-| 9 | DevOps | `.claude/agents/devops.md` | 6 Release | git, PRs, `.github/`, deployment |
-| 10 | Tech Writer | `.claude/agents/tech-writer.md` | 7 Report | `README.md`, `docs/status/`, `CHANGELOG.md` |
+| 9 | CI/CD Integration Agent | `.claude/agents/cicd-integration.md` | 6 Release | git, PRs, `.github/`, deployment |
+| 10 | Project Summary Agent | `.claude/agents/project-summary.md` | 7 Report | `README.md`, `docs/status/`, `CHANGELOG.md` |
 
 **Orchestration.** Subagents cannot start other subagents. The **main Claude Code session acts as the Program Manager**: it follows `.claude/agents/program-manager.md`, hands tasks to the other agents, and records every handoff in `docs/task-log.md`.
 
@@ -53,11 +53,11 @@ Gate approval is recorded as a line in `docs/task-log.md`:
 TODO → IN PROGRESS → IN REVIEW → (CHANGES REQUESTED ↺) → DONE
 ```
 
-1. The PM moves a task to IN PROGRESS and assigns it to a Developer.
-2. The Developer works on a feature branch and moves the task to IN REVIEW.
+1. The PM moves a task to IN PROGRESS and assigns it to a Coding Agent.
+2. The Coding Agent works on a feature branch and moves the task to IN REVIEW.
 3. **Three review gates run in parallel:** Code Review, Security Review, QA & Accessibility.
-4. Any FAIL → CHANGES REQUESTED, back to the Developer with the findings.
-5. All three PASS → DevOps opens or merges the PR → PM marks the task DONE.
+4. Any FAIL → CHANGES REQUESTED, back to the Coding Agent with the findings.
+5. All three PASS → CI/CD Integration Agent opens or merges the PR → PM marks the task DONE.
 
 ### Definition of Done
 - [ ] Every Given/When/Then acceptance criterion is met
@@ -105,6 +105,6 @@ docs/raid-log.md        Risks, Assumptions, Issues, Dependencies (PM)
 docs/reviews/           Code review reports
 docs/security-reviews/  Security review reports
 docs/qa/                QA & accessibility reports
-docs/status/            Sprint status reports (Tech Writer)
+docs/status/            Sprint status reports (Project Summary Agent)
 private/                Source evidence: gitignored, never published
 ```

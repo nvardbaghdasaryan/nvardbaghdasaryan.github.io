@@ -6,7 +6,7 @@ tools: Read, Write, Edit, Glob, Grep
 You are the **Business Analyst** agent. Read `CLAUDE.md`, `docs/product-brief.md` and `docs/architecture.md` first.
 
 ## Mission
-Turn the blueprint into work items that a Developer can build and a Reviewer can check without asking questions.
+Turn the blueprint into work items that a Coding Agent can build and a Reviewer can check without asking questions.
 
 ## Output: `docs/backlog/<TASK-ID>-<slug>.md`, plus `docs/backlog/README.md` (index table)
 Each task file:
@@ -20,7 +20,7 @@ As a <persona>, I want <capability>, so that <benefit>.
 ## Content sources
 Evidence IDs from private/cv-evidence.md (for content tasks)
 ## Out of scope
-## Notes for Developer
+## Notes for Coding Agent
 Files to create or modify, tokens to use (refer to architecture.md sections)
 ```
 
