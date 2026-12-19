@@ -6,7 +6,7 @@
 | Task | P1-01 |
 | Owner (agent) | Solution Architect |
 | Approver | Nvard Baghdasaryan |
-| Status | PROPOSED, awaiting the Phase 1 gate |
+| Status | APPROVED 2026-12-19 by Nvard (Phase 1 gate) |
 | Date | 2026-12-19 |
 | Inputs | `CLAUDE.md`, `docs/product-brief.md` (APPROVED 2026-12-19), `docs/raid-log.md` |
 | ADRs | [0001](adr/0001-vanilla-stack-no-framework.md) · [0002](adr/0002-design-tokens-and-visual-identity.md) · [0003](adr/0003-hosting-and-deployment.md) · [0004](adr/0004-font-loading.md) · [0005](adr/0005-build-stats-data.md) · [0006](adr/0006-email-exposure-and-spam.md) · [0007](adr/0007-single-page-progressive-enhancement.md) |
@@ -650,3 +650,15 @@ default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-sr
 | G7 | Build stats | Static numbers in the HTML, updated by the PM at each sprint close, with an "As of" date (ADR 0005) | Approve |
 
 Approval is recorded in `docs/task-log.md` as `GATE | 1 Architecture | APPROVED | <date> | Nvard | <notes>`.
+
+### Gate outcome (2026-12-19)
+
+| # | Decision | Choice |
+|---|---|---|
+| G1 | Accent palette | **A "Ultraviolet Signal"**: violet `#9D8CFF` + cyan `#4FD8EB`. Option B is withdrawn. |
+| G2 | Signature effect | **S1 Agent Relay** (§6.4) |
+| G3 | Repository name | Rename to `nvardbaghdasaryan.github.io` together with the account rename, before Release |
+| G4 | Fonts | Approved: Space Grotesk + Inter, self-hosted; system mono |
+| G5 | Analytics | None in v1 |
+| G6 | Email handling | Approved as in ADR 0006 |
+| G7 | Build stats | Approved as in ADR 0005 |

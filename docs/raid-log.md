@@ -45,5 +45,5 @@ Maintained by the Program Manager. Reviewed at every sprint boundary.
 | D2 | LinkedIn URL from Nvard | Contact section | Closed (received 2026-12-19) |
 | D3 | Course name, provider, date from Nvard | AI & Automation section | Open |
 | D4 | AI project descriptions from Nvard | Projects section | Closed for v1 (E32 received); more later |
-| D5 | Nvard renames GitHub account nanchik → nvardbaghdasaryan (decided D2) | Release | Open |
+| D5 | Nvard renames GitHub account nanchik → nvardbaghdasaryan (D2) and repo → nvardbaghdasaryan.github.io (G3) | Release | Open |
 | D6 | Self-hosted font files from Fontsource (OFL), license committed | Sprint 1 | Open |

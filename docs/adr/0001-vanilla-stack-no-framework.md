@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Proposed (Phase 1 gate) |
+| Status | Accepted (Phase 1 gate, 2026-12-19) |
 | Date | 2026-12-19 |
 | Deciders | Solution Architect; approved by Nvard at the gate |
 | Related | CLAUDE.md §4, architecture.md §1, §5, §6 |
