@@ -195,5 +195,53 @@
 /* == /block:header-nav == */
 
 /* == block:footer (P4-08) == */
+/* Footer (§3.3): copyright, profile links, build note. Stacks below 48em,
+   one wrapping row at >= 48em. Muted text on --color-bg is 9.02:1 (§4.2). */
+.site-footer {
+  border-block-start: 1px solid var(--color-border);
+  background-color: var(--color-bg);
+  color: var(--color-text-muted);
+  font-size: var(--fs-sm);
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding-block: var(--space-6);
+}
+
+.site-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-5);
+  margin: 0;
+}
+
+/* Every footer link is a >= 44x44px target (§11, WCAG 2.5.8). */
+.site-footer__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: calc(var(--space-7) - var(--space-1));
+  min-inline-size: calc(var(--space-7) - var(--space-1));
+  color: var(--color-text-muted);
+}
+
+.site-footer__link:hover {
+  color: var(--color-text);
+}
+
+@media (min-width: 48em) {
+  .site-footer__inner {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: var(--space-6);
+    row-gap: 0;
+  }
+}
 
 /* == /block:footer == */
