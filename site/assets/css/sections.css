@@ -1,0 +1,41 @@
+/*
+ * sections.css: per-section composition (grid placement, spacing variations)
+ * (architecture.md §5.1 #5). No new components.
+ * Each task writes only inside its own block.
+ */
+
+/* == block:hero (P4-09) == */
+
+/* == /block:hero == */
+
+/* == block:about (P4-10) == */
+
+/* == /block:about == */
+
+/* == block:expertise (P4-11) == */
+
+/* == /block:expertise == */
+
+/* == block:experience (P4-12) == */
+
+/* == /block:experience == */
+
+/* == block:projects (P4-13) == */
+
+/* == /block:projects == */
+
+/* == block:ai (P4-14) == */
+
+/* == /block:ai == */
+
+/* == block:services (P4-16) == */
+
+/* == /block:services == */
+
+/* == block:how-built (P4-17) == */
+
+/* == /block:how-built == */
+
+/* == block:contact (P4-19) == */
+
+/* == /block:contact == */

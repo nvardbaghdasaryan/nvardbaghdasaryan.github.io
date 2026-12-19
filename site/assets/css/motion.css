@@ -1,0 +1,25 @@
+/*
+ * motion.css: every transition, animation and @keyframes (architecture.md §4.7, §5.1 #6).
+ * All rules go inside @media (prefers-reduced-motion: no-preference). No static styling.
+ * Each task writes only inside its own block.
+ */
+
+/* == block:hover (P4-06) == */
+
+/* == /block:hover == */
+
+/* == block:nav (P4-21) == */
+
+/* == /block:nav == */
+
+/* == block:reveal (P4-23) == */
+
+/* == /block:reveal == */
+
+/* == block:relay (P4-24) == */
+
+/* == /block:relay == */
+
+/* == block:scroll (P4-26) == */
+
+/* == /block:scroll == */
