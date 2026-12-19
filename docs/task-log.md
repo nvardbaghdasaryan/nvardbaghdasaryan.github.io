@@ -11,3 +11,6 @@ Gates: `GATE | <phase> | APPROVED | <date> | Nvard | <notes>`
 2026-12-19 | P0-00 | DONE → DONE | program-manager | Agents renamed per Nvard: Developer → Coding Agent, DevOps → CI/CD Integration Agent, Tech Writer → Project Summary Agent
 2026-12-19 | P0-01 | TODO → IN REVIEW | product-owner | Product brief drafted from Discovery interview; awaiting Nvard's gate decisions D1–D9
 2026-12-19 | P0-01 | IN REVIEW → IN REVIEW | product-owner | Gate decisions D1–D4, D6–D9 applied to brief; D5 (course details) open, due before Sprint 1
+2026-12-19 | P0-01 | IN REVIEW → DONE | program-manager | Product brief approved by Nvard
+GATE | 0 Discovery | APPROVED | 2026-12-19 | Nvard | Brief approved with decisions D1–D4, D6–D9; D5 (course details) open, due before Sprint 1
+2026-12-19 | P1-01 | TODO → IN PROGRESS | solution-architect | Architecture blueprint and ADRs started

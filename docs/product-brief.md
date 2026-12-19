@@ -5,7 +5,7 @@
 | Phase | 0 Discovery |
 | Owner (agent) | Product Owner |
 | Approver | Nvard Baghdasaryan |
-| Status | READY FOR GATE APPROVAL (D5 open, due before Sprint 1) |
+| Status | APPROVED 2026-12-19 by Nvard (D5 open, due before Sprint 1) |
 | Date | 2026-12-19 |
 | Sources | Discovery interview Q1–Q10 and gate decisions D1–D9 (2026-12-19); `private/cv-evidence.md` E0–E33 |
 
