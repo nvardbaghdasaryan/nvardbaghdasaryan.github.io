@@ -35,6 +35,25 @@
 
   <!-- region:header (P4-07) -->
   <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-header__brand" href="#top">Nvard Baghdasaryan</a>
+      <nav class="site-nav" aria-label="Primary">
+        <button class="nav-toggle" type="button" data-js="nav-toggle" aria-expanded="false" aria-controls="site-nav-menu" hidden>
+          <svg class="nav-toggle__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="u-visually-hidden">Menu</span>
+        </button>
+        <ul class="site-nav__list" id="site-nav-menu" data-js="nav-menu">
+          <li><a class="site-nav__link" href="#about">About</a></li>
+          <li><a class="site-nav__link" href="#experience">Experience</a></li>
+          <li><a class="site-nav__link" href="#projects">Projects</a></li>
+          <li><a class="site-nav__link" href="#ai">AI</a></li>
+          <li><a class="site-nav__link" href="#services">Work with me</a></li>
+          <li><a class="site-nav__link" href="#how-built">How it's built</a></li>
+          <li><a class="button button--primary site-nav__cta" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+    <!-- slot:scroll-progress (P4-26) -->
   </header>
   <!-- /region:header -->
 
