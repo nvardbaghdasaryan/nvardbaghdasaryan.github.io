@@ -20,3 +20,4 @@ Automating the counts (would need a new ADR); updating at later sprint closes (P
 
 ## Notes for Coding Agent
 - Modify: `index.html` nested `region:stats` only; `components.css` block `stats`.
+- CSS allowance: 300 B (architecture §8.2). Block `stats`.

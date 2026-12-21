@@ -1,5 +1,5 @@
 # P4-10: About section with fact list
-- Phase/Epic: 4 Build / E2 Content | Priority (MoSCoW): Must | Estimate (S/M/L): S | Depends on: P4-04, P4-05 | Status: TODO
+- Phase/Epic: 4 Build / E2 Content | Priority (MoSCoW): Must | Estimate (S/M/L): S | Depends on: P4-04, P4-05, P4-39 (CSS) | Status: TODO
 
 ## User story
 As a recruiter (P1), I want a short first-person summary plus key facts (location, experience, focus, what she is open to), so that I can match her to a role without reading the full timeline.
@@ -22,3 +22,5 @@ Photo, availability/relocation statements (O4), CV download (Could, deferred).
 ## Notes for Coding Agent
 - Modify: `index.html` region `about`; `components.css` block `facts`; `sections.css` block `about`.
 - Tokens: §4.3, §4.4; architecture.md §3.3 (About row).
+- CSS allowance: 250 B (architecture §8.2). Blocks `facts` and `about`.
+- Builds on P4-39 (§4.10 tokens, e.g. `--border-width` for any divider); branch after it merges.

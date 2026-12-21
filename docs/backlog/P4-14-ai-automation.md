@@ -1,5 +1,5 @@
 # P4-14: AI & Automation section (tools used, skills gained)
-- Phase/Epic: 4 Build / E2 Content | Priority (MoSCoW): Must | Estimate (S/M/L): M | Depends on: P4-05, P4-06 | Status: TODO
+- Phase/Epic: 4 Build / E2 Content | Priority (MoSCoW): Must | Estimate (S/M/L): M | Depends on: P4-05, P4-06, P4-39 (CSS) | Status: TODO
 
 ## User story
 As an AI-focused hiring manager (P3), I want to see which AI tools she actually uses and which AI skills she has gained, kept clearly apart, so that I can judge her AI fluency honestly.
@@ -21,3 +21,5 @@ Any course name, provider or date (D5: not shown; P4-15 cancelled).
 
 ## Notes for Coding Agent
 - Modify: `index.html` region `ai`; `sections.css` block `ai`. Reuse `.card`/`.chip`.
+- CSS allowance: 100 B (architecture §8.2). Block `ai`.
+- Builds on P4-39: chips already carry the decorative `--color-border-accent` outline (§4.2); add no chip styling here. Branch after P4-39 merges.

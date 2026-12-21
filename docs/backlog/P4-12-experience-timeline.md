@@ -1,5 +1,5 @@
 # P4-12: Experience timeline (6 roles) and education
-- Phase/Epic: 4 Build / E2 Content | Priority (MoSCoW): Must | Estimate (S/M/L): L | Depends on: P4-04, P4-05 | Status: TODO
+- Phase/Epic: 4 Build / E2 Content | Priority (MoSCoW): Must | Estimate (S/M/L): L | Depends on: P4-04, P4-05, P4-39 (CSS) | Status: TODO
 
 ## User story
 As a hiring manager (P2), I want every role with its official title, employer, dates and a few concrete, honestly-worded results, so that I can judge her scope and judgment.
@@ -25,3 +25,5 @@ Headcount, budget/P&L, PMP/SAFe (no evidence); logos of employers (brand imitati
 ## Notes for Coding Agent
 - Modify: `index.html` region `experience`; `components.css` block `timeline`; `sections.css` block `experience`.
 - Tokens: §4.1 (`--color-border-strong`), §4.3, §4.5 (`--radius-pill` for the tag); §7 (`lg` timeline layout). HTML budget: keep this section ≤ 12 KB.
+- CSS allowance: 650 B (architecture §8.2). Blocks `timeline` and `experience`.
+- Builds on P4-39: the rail and any dividers use `var(--border-width)`; no raw `z-index`. If the "Contract Based" tag reuses `.chip`, it inherits the chip outline (§4.2 covers chips outside cards); if it is its own `.timeline__tag`, use `--radius-pill` (§4.5) and ask the PM before adding a border. Branch after P4-39 merges.

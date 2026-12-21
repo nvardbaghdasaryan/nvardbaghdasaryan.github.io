@@ -8,6 +8,7 @@
 | Status | IN REVIEW, awaiting the Phase 2 gate |
 | Date | 2026-12-19 |
 | Inputs | `CLAUDE.md`; `docs/product-brief.md` (APPROVED); `docs/architecture.md` incl. "Gate outcome (2026-12-19)" (APPROVED); ADRs 0001–0007; `private/cv-evidence.md` (cited by ID only) |
+| Amended | 2026-12-21, after the Sprint 1 review and the approved architecture amendments A1–A7 (ADR 0008): new task P4-39; dated amendment notes in existing specs (see §9) |
 
 Build task IDs use `P4-nn` because they are built in Phase 4. Contact values are not repeated here: `<EMAIL>` and the LinkedIn URL mean the approved values in product-brief.md §8.
 
@@ -25,24 +26,24 @@ Build task IDs use `P4-nn` because they are built in Phase 4. Contact values are
 | [P4-06](P4-06-shared-components.md) | Shared components: button, card, chip | E1 Foundation | Must | S | P4-02 | TODO |
 | [P4-07](P4-07-site-header-nav.md) | Site header and primary nav (no-JS baseline) | E1 Foundation | Must | M | P4-04, P4-05, P4-06 | TODO |
 | [P4-08](P4-08-footer.md) | Footer | E1 Foundation | Must | S | P4-05 | TODO |
-| [P4-09](P4-09-hero.md) | Hero: headline, CTAs, NB monogram, grid motif | E2 Content | Must | M | P4-04, P4-05, P4-06 | TODO |
-| [P4-10](P4-10-about.md) | About with fact list | E2 Content | Must | S | P4-04, P4-05 | TODO |
-| [P4-11](P4-11-expertise.md) | Expertise: three skill cards | E2 Content | Must | S | P4-05, P4-06 | TODO |
-| [P4-12](P4-12-experience-timeline.md) | Experience timeline (6 roles) and education | E2 Content | Must | L | P4-04, P4-05 | TODO |
-| [P4-13](P4-13-projects.md) | Projects: Career Intelligence Platform + this site | E2 Content | Must | M | P4-05, P4-06 | TODO |
-| [P4-14](P4-14-ai-automation.md) | AI & Automation (tools used, skills gained) | E2 Content | Must | M | P4-05, P4-06 | TODO |
+| [P4-09](P4-09-hero.md) | Hero: headline, CTAs, NB monogram, grid motif | E2 Content | Must | M | P4-04, P4-05, P4-06, P4-39 (CSS) | TODO |
+| [P4-10](P4-10-about.md) | About with fact list | E2 Content | Must | S | P4-04, P4-05, P4-39 (CSS) | TODO |
+| [P4-11](P4-11-expertise.md) | Expertise: three skill cards | E2 Content | Must | S | P4-05, P4-06, P4-39 (CSS) | TODO |
+| [P4-12](P4-12-experience-timeline.md) | Experience timeline (6 roles) and education | E2 Content | Must | L | P4-04, P4-05, P4-39 (CSS) | TODO |
+| [P4-13](P4-13-projects.md) | Projects: Career Intelligence Platform + this site | E2 Content | Must | M | P4-05, P4-06, P4-39 (CSS) | TODO |
+| [P4-14](P4-14-ai-automation.md) | AI & Automation (tools used, skills gained) | E2 Content | Must | M | P4-05, P4-06, P4-39 (CSS) | TODO |
 | [P4-15](P4-15-course-details.md) | Course name, provider, date | E2 Content | Must | S | P4-14 | CANCELLED (D5) |
 | [P4-16](P4-16-services.md) | Work with me (Services) | E2 Content | Should | M | P4-05, P4-06 | TODO |
 | [P4-17](P4-17-how-built-relay.md) | How built: intro, static Agent Relay, repo links | E2 Content | Must | M | P4-04, P4-05 | TODO |
 | [P4-18](P4-18-build-stats.md) | How built: build stats block | E2 Content | Must | S | P4-17 | TODO |
 | [P4-19](P4-19-contact.md) | Contact | E2 Content | Must | S | P4-04, P4-05, P4-06 | TODO |
 | [P4-20](P4-20-js-skeleton.md) | JS module skeleton and `main.js` | E3 Interactivity | Must | S | P4-01 | TODO |
-| [P4-21](P4-21-mobile-menu.md) | Mobile menu (`nav.js`) | E3 Interactivity | Should | M | P4-07, P4-20 | TODO |
+| [P4-21](P4-21-mobile-menu.md) | Mobile menu (`nav.js`) and mobile header (§6.2.1) | E3 Interactivity | Should | L | P4-07, P4-20, P4-39 | TODO |
 | [P4-22](P4-22-active-nav.md) | Active section highlight | E3 Interactivity | Could | S | P4-07, P4-20 | TODO |
 | [P4-23](P4-23-scroll-reveal.md) | Scroll reveal | E3 Interactivity | Could | S | P4-20, P4-11 | TODO |
 | [P4-24](P4-24-agent-relay-animation.md) | Agent Relay signature animation | E3 Interactivity | Should | M | P4-17, P4-20 | TODO |
 | [P4-25](P4-25-copy-email.md) | Copy email button | E3 Interactivity | Should | S | P4-19, P4-20 | TODO |
-| [P4-26](P4-26-scroll-progress.md) | CSS scroll progress + smooth scroll | E3 Interactivity | Could | S | P4-07 | TODO |
+| [P4-26](P4-26-scroll-progress.md) | CSS scroll progress + smooth scroll | E3 Interactivity | Could | S | P4-07, P4-39 | TODO |
 | [P4-27](P4-27-seo-head.md) | SEO/social head, JSON-LD, robots, sitemap | E4 Quality & SEO | Must | S | P4-01, P4-28 | TODO |
 | [P4-28](P4-28-favicon-set.md) | Favicon set | E4 Quality & SEO | Must | S | none | TODO |
 | [P4-29](P4-29-og-image.md) | Open Graph share image | E4 Quality & SEO | Should | M | none (merge with/after P4-27) | TODO |
@@ -53,17 +54,20 @@ Build task IDs use `P4-nn` because they are built in Phase 4. Contact values are
 | [P4-34](P4-34-pr-checks-workflow.md) | PR guard workflow (`checks.yml`) | E5 CI/CD | Must | S | none | TODO |
 | [P4-35](P4-35-pages-deploy-workflow.md) | Pages deploy workflow + repo settings | E5 CI/CD | Must | S | P4-34 | TODO |
 | [P4-36](P4-36-release-rename.md) | Release checklist incl. account + repo rename | E5 CI/CD | Must | M | all Must; P4-35; **DEP-2** | TODO (BLOCKED) |
+| [P4-39](P4-39-sprint1-cleanup.md) | Sprint 1 CSS cleanup: §4.10 tokens, single scroll offset, chip border, comment trim (added 2026-12-21) | E1 Foundation | Must | M | P4-02, P4-04, P4-06, P4-07, P4-08 (all DONE) | TODO |
 
 ## 2. Totals
 
 | Epic | Tasks | Must | Should | Could | S | M | L |
 |---|---|---|---|---|---|---|---|
-| E1 Foundation | 8 | 8 | 0 | 0 | 5 | 3 | 0 |
+| E1 Foundation | 9 | 9 | 0 | 0 | 5 | 4 | 0 |
 | E2 Content sections | 11 | 10 | 1 | 0 | 5 | 5 | 1 |
-| E3 Interactivity | 7 | 1 | 3 | 3 | 5 | 2 | 0 |
+| E3 Interactivity | 7 | 1 | 3 | 3 | 5 | 1 | 1 |
 | E4 Quality & SEO | 7 | 6 | 1 | 0 | 4 | 3 | 0 |
 | E5 CI/CD | 3 | 3 | 0 | 0 | 2 | 1 | 0 |
-| **Total** | **36** | **28** | **5** | **3** | **21** | **14** | **1** |
+| **Total** | **37** | **29** | **5** | **3** | **21** | **14** | **2** |
+
+Totals updated 2026-12-21: P4-39 added (E1, Must, M); P4-21 re-sized M → L (§6.2.1 scope). P4-37 and P4-38 (Sprint 1 guard tasks) are not in this index or these totals; see `docs/task-log.md`.
 
 MoSCoW follows product-brief.md §5. Enhancements are not listed in the brief's scope table, so they are ranked by value: the JS skeleton is Must (all enhancements need it); the relay animation, mobile menu and copy-email are Should (the content they enhance works without them); active nav, reveal and the progress bar are Could. Brief "Could" items (CV PDF, light theme) are not decomposed (architecture.md §2 reserves but excludes the CV PDF in v1).
 
@@ -79,6 +83,7 @@ MoSCoW follows product-brief.md §5. Enhancements are not listed in the brief's 
 - GA8 Keyboard operable, visible focus, targets ≥ 44×44 px (prose links exempt), contrast per architecture.md §4.2.
 - GA9 Zero console errors and zero CSP violations; W3C Nu validator: zero errors.
 - GA10 The task edits only its own region/block (ownership map in P4-01 Notes). Branch `feature/<TASK-ID>-<slug>`, PR to `main`.
+- GA11 (added 2026-12-21, architecture A2–A4, applies after P4-39 merges) Targets use `var(--target-min)`, borders `var(--border-width)`, no raw numeric `z-index` outside `tokens.css`, no `scroll-margin` anywhere; CSS comments follow the §5.1 comment rule; QA reports each task's CSS byte delta against its §8.2 allowance.
 
 ## 4. Avoiding file conflicts
 
@@ -96,6 +101,8 @@ MoSCoW follows product-brief.md §5. Enhancements are not listed in the brief's 
 Next wave as soon as P4-01 merges: P4-02, P4-03, P4-20 (and P4-35 once P4-34 is in). After P4-02: P4-05, P4-06; after P4-02 + P4-03: P4-04. Then all of E2 can be developed in parallel.
 
 Critical path: P4-01 → P4-02 → P4-04 → P4-17 → P4-24 → P4-30 → P4-31 → P4-32 → P4-36.
+
+**Sprint 2 start (added 2026-12-21).** P4-39 goes first in wave 2a and merges before any section task touches CSS. P4-09, P4-10, P4-11, P4-12, P4-13 and P4-14 depend on P4-39 for CSS (new tokens, chip border, single scroll offset, freed CSS bytes). Their HTML copy drafting can start in parallel, but their branches are cut from `main` after P4-39 merges. Later CSS tasks (P4-16 to P4-19, P4-21, P4-23, P4-24, P4-26) also build on P4-39; P4-21 and P4-26 list it explicitly because they edit the header. Updated critical path into Sprint 2: P4-39 → P4-12 (L) → … as above.
 
 ## 6. Blocked tasks
 
@@ -133,3 +140,22 @@ Reminders (not decisions): course details are no longer needed (D5 resolved: ski
 | B3 | Defer the CV PDF and light theme to v1.1 (no tasks in v1) |
 | Architecture clarifications | Accepted the BA defaults: progress bar hidden under reduced motion; relay node 4 = "3 parallel reviews"; hero cites E6 + E32; monogram stays in Hero |
 | D5 (post-gate, Nvard) | AI & Automation shows the skills gained only, with no course details. P4-15 is cancelled: **35 active tasks** (27 Must). No task is blocked except P4-36 (rename). |
+
+## 9. Amendments after the Sprint 1 review (2026-12-21)
+
+Source: architecture.md "Amendments after Sprint 1 review (2026-12-21)" A1–A7, ADR 0008, and the gate line "Architecture amendments A1–A7 (post Sprint 1) | APPROVED | 2026-12-21" in `docs/task-log.md`. Superseded ACs are not deleted; each carries a dated "Amended 2026-12-21 (architecture A…)" note.
+
+| Spec | Change | Architecture |
+|---|---|---|
+| P4-39 (new) | Tokens §4.10 + `--color-border-accent`; literals → tokens; single scroll offset; chip border; comment rule; CSS ≤ 22,522 B | A2, A3, A4, A5 |
+| P4-04 | AC5 superseded (single `scroll-padding-top`, no `scroll-margin`); AC3/AC6 values now tokens | A3, A4 |
+| P4-06 | AC4 extended with the decorative chip border; AC1/AC2 values now tokens | A4, A5 |
+| P4-07 | AC1 (Contact outside the `ul`) and AC5 (row grid + edge fade) superseded, delivered by P4-21; AC3/AC7 note | A3, A4, A6 |
+| P4-11 | Chips inside cards expect the border; no chip styling in the section block | A5 |
+| P4-21 | Contact outside the list, two-row header with JS, panel max height + internal scroll (568×320), no-JS edge fade, header write access, AC7/AC8/M-07.1 re-test, no `innerHTML`, ≤ 450 B; re-sized L | A6 |
+| P4-17 | New AC10: static relay CSS ≤ 700 B | A2 |
+| P4-24 | AC9 CSS part: relay motion CSS ≤ 900 B (was ~2 KB) | A2 |
+| P4-26 | AC5: 80 px landing from the single offset; AC6: bar inside the header, no `z-index` | A3, A4 |
+| P4-30 | AC2: single-offset 2.4.11 check; AC4: `--target-min`; new AC10 edge fade, AC11 chip border | A3, A4, A5, A6 |
+| P4-32 | AC2 CSS ≤ 28 KB (cap 30 KB); AC3 requests ≤ 16 (cap 18) | A1, A2 |
+| P4-09–P4-14, P4-16–P4-19, P4-21, P4-23, P4-24, P4-26 | "CSS allowance: N B (architecture §8.2)" line in Notes | A2 |

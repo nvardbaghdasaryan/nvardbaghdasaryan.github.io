@@ -21,3 +21,4 @@ Pricing, booking or contact forms, testimonials (Won't v1).
 
 ## Notes for Coding Agent
 - Modify: `index.html` region `services`; `components.css` block `service-card`; `sections.css` block `services`.
+- CSS allowance: 200 B (architecture §8.2). Blocks `service-card` and `services`.

@@ -6,14 +6,30 @@
 | Task | P1-01 |
 | Owner (agent) | Solution Architect |
 | Approver | Nvard Baghdasaryan |
-| Status | APPROVED 2026-12-19 by Nvard (Phase 1 gate) |
-| Date | 2026-12-19 |
-| Inputs | `CLAUDE.md`, `docs/product-brief.md` (APPROVED 2026-12-19), `docs/raid-log.md` |
-| ADRs | [0001](adr/0001-vanilla-stack-no-framework.md) · [0002](adr/0002-design-tokens-and-visual-identity.md) · [0003](adr/0003-hosting-and-deployment.md) · [0004](adr/0004-font-loading.md) · [0005](adr/0005-build-stats-data.md) · [0006](adr/0006-email-exposure-and-spam.md) · [0007](adr/0007-single-page-progressive-enhancement.md) |
+| Status | APPROVED 2026-12-19 by Nvard (Phase 1 gate). Amended 2026-12-21 after the Sprint 1 review (see below) |
+| Date | 2026-12-19 (amended 2026-12-21) |
+| Inputs | `CLAUDE.md`, `docs/product-brief.md` (APPROVED 2026-12-19), `docs/raid-log.md`, `docs/status/sprint-1.md`, Sprint 1 review decisions in `docs/task-log.md` (2026-12-21) |
+| ADRs | [0001](adr/0001-vanilla-stack-no-framework.md) · [0002](adr/0002-design-tokens-and-visual-identity.md) · [0003](adr/0003-hosting-and-deployment.md) · [0004](adr/0004-font-loading.md) · [0005](adr/0005-build-stats-data.md) · [0006](adr/0006-email-exposure-and-spam.md) · [0007](adr/0007-single-page-progressive-enhancement.md) · [0008](adr/0008-budget-revision-after-sprint-1.md) |
 
 Purpose: the Coding Agent should not have to make any design decision. If something is not covered here, the Coding Agent asks the PM before building it. It must not improvise.
 
 Contact values (email, LinkedIn URL) are not repeated in this document. The single source is `docs/product-brief.md` §8. Where this document shows `<EMAIL>`, the Coding Agent uses the approved email from the brief.
+
+### Amendments after Sprint 1 review (2026-12-21)
+
+Nvard approved these at the Sprint 1 review (`docs/task-log.md`, 2026-12-21). The Architect wrote the exact wording and numbers. Where an amended section conflicts with a backlog AC written earlier, the amended section wins until the BA updates the AC.
+
+| # | Change | Sections | RAID |
+|---|---|---|---|
+| A1 | Request budget: target **≤ 16**, hard cap **18** (was 12 / 15), with the counted file list | §8, §8.1, ADR 0008 | R22 |
+| A2 | CSS budget: target **≤ 28 KB (28,672 B)**, hard cap 30 KB (30,720 B) kept, with a per-task allowance table and a Sprint 2 reclaim step | §5.1, §6.4, §8, §8.2, ADR 0008 | R28 |
+| A3 | Scroll offset: **one** mechanism only, `html { scroll-padding-top: calc(var(--header-h) + var(--space-4)) }`. The `[id] { scroll-margin-top }` rule is removed | §3.4, §11 | R24 |
+| A4 | New tokens: `--target-min`, `--border-width`, `--focus-ring-offset`, `--z-header`, `--z-skip-link`, `--color-border-accent`; `--focus-ring-width` (already in `tokens.css`) is now documented | §4.1, §4.2, §4.10, §11 | Sprint 1 review item 6 |
+| A5 | Chips get a 1 px `--color-border-accent` border, so they read as shapes inside cards | §4.1, §4.2, §4.10 | R23 |
+| A6 | Mobile header below 64em: Contact sits outside the collapsible list, the two-row header is kept with and without JS, the open panel has a max height and scrolls, and the no-JS row gets an edge-fade scroll cue | §6.2, §6.2.1, §7, §12 | R26, R29 |
+| A7 | New risks AR-9 and AR-10, and trade-offs AT-3 and AT-4 | §12 | |
+
+Implementation routing: A3, A4 and A5 are built by one **Sprint 2 cleanup task** in wave 2a (new; the PM assigns the ID). It merges before the section tasks, so they use the new tokens. A6 is built by P4-21 in Sprint 3. A1 and A2 are measured by QA at every wave and by P4-32.
 
 ---
 
@@ -51,7 +67,7 @@ Only `site/` is deployed. Docs, agent files and `private/` are never in the Page
 │   └── og-image.svg                source of the Open Graph image (§10.2)
 ├── docs/                           SDLC artifacts (public in the repo, not deployed)
 │   ├── architecture.md
-│   └── adr/0001 … 0007
+│   └── adr/0001 … 0008
 ├── private/                        gitignored, never committed
 └── site/                           the ONLY deployed folder
     ├── index.html
@@ -155,7 +171,19 @@ The 10 agents (use these names on the site, matching the renamed agent files): P
 
 ### 3.4 Document outline and landmarks
 
-`a.skip-link` ("Skip to content" → `#main`) · `header.site-header` (banner) containing `nav.site-nav[aria-label="Primary"]` · `main#main` · `footer.site-footer`. Exactly one `h1`. No heading levels are skipped. Sections use `aria-labelledby`. `scroll-margin-top: calc(var(--header-h) + var(--space-4))` is set on every `[id]` target.
+`a.skip-link` ("Skip to content" → `#main`) · `header.site-header` (banner) containing `nav.site-nav[aria-label="Primary"]` · `main#main` · `footer.site-footer`. Exactly one `h1`. No heading levels are skipped. Sections use `aria-labelledby`.
+
+**Scroll offset (amended 2026-12-21, R24).** There is exactly one offset mechanism:
+
+```css
+html { scroll-padding-top: calc(var(--header-h) + var(--space-4)); } /* 64 + 16 = 80px */
+```
+
+- No `scroll-margin-*` is set on any element. The earlier `[id] { scroll-margin-top: … }` rule is removed, because it added to the html padding (64 + 80 = 144 px).
+- Why `scroll-padding` and not `scroll-margin`: scroll-padding belongs to the scroll container. It applies to every scroll-into-view: fragment links, the skip link, and the browser scrolling a newly focused element into view (2.4.11). `scroll-margin` would only cover elements that carry it.
+- Result: the top edge of every anchor target lands 80 px from the top of the viewport. That is the 64 px pinned band plus a 16 px gap, at every width.
+- Below 64em the header has two rows (brand row, then nav row), but only the 64 px nav row stays pinned once the page scrolls. The brand row sticks above the viewport (P4-07 D1, accepted; kept with JS too, §6.2.1). So the pinned band is `--header-h` at every width, and one value is enough. The only time the full two-row header shows is when the brand link has focus (M-07.1 pin). Then the focused element is the brand itself, so nothing is obscured.
+- `scroll-behavior: smooth` stays in `motion.css` (§4.7). It does not change where a target lands.
 
 ---
 
@@ -176,6 +204,7 @@ Two palettes share the same neutrals. Only the accents differ. **Option A is rec
 | `--color-surface-2` | `#1A1E27` | Cards, monogram tile, mobile menu panel |
 | `--color-border` | `#262B36` | Decorative card borders and dividers (not a UI boundary) |
 | `--color-border-strong` | `#3A4150` | Timeline rail, relay connectors (decorative) |
+| `--color-border-accent` | `#494377` | Chip border (added 2026-12-21, R23). Solid equivalent of `--color-accent` at 35% over `--color-accent-tint`, so the value is exact and needs no alpha math. Decorative, see §4.2 |
 | `--color-text` | `#F2F4F8` | Headings and body |
 | `--color-text-muted` | `#A9B1C1` | Secondary text, meta, ghost-button border |
 | `--color-text-subtle` | `#828A9C` | Dates and captions only (never on `--color-accent-tint`) |
@@ -233,6 +262,10 @@ Thresholds: AA normal text 4.5:1, AA large text 3:1, non-text UI 3:1 (1.4.11).
 | Ghost button border (text-muted) on bg | 9.02 | Pass |
 | Menu toggle icon (text) on bg | 17.65 | Pass |
 | Card borders `--color-border` | n/a, decorative | Cards are also identifiable by background and heading |
+| Chip border `--color-border-accent` `#494377` (L 0.0676) on surface-2 (card) / on accent-tint (chip fill) / on bg / on surface | 1.87 / 1.88 / 2.18 / 2.05 | Decorative (see below) |
+| Chip fill accent-tint on surface-2 (for the record) | 1.00 | The R23 defect: without the border, a chip is not visible as a shape inside a card |
+
+**Chips inside cards (amended 2026-12-21, R23).** The chip keeps the `--color-accent-tint` fill and adds `border: var(--border-width) solid var(--color-border-accent)`, with `--radius-sm` as before. Chip text stays `--color-text` on tint (15.20:1). Why the border is decorative and does not need 3:1: chips are static, non-interactive labels. Their information is the text, which passes AAA. SC 1.4.11 applies to UI components and to graphics needed to understand content, and the chip outline is neither. A 3:1 outline was rejected on purpose. It would need a color about as light as `--color-text-subtle` (4.82:1 on surface-2), and that makes the chips look like buttons, so users would expect them to be clickable. 1.87:1 is enough for the pill shape to read clearly against the card. Chips have no hover, focus or cursor styles. This also covers chips used outside cards.
 
 QA re-verifies these values with a contrast tool during Sprint 1. If a value differs by more than 0.1, QA raises an issue to the Architect.
 
@@ -346,6 +379,23 @@ Motion rules:
 
 Hero only: a 48 px grid of 1 px lines in `rgb(255 255 255 / 0.04)`, made with two `linear-gradient`s, masked by a radial gradient so it fades out toward the edges. It is pure CSS, with no image request. It is static in every motion mode.
 
+### 4.10 Sizing, border, focus and layer tokens (added 2026-12-21)
+
+These replace numbers that Sprint 1 typed in directly. Names follow the existing `tokens.css` pattern: a `--<thing>` or `--<thing>-<property>` name, kebab-case, grouped under a `/* -- 4.10 … -- */` comment.
+
+| Token | Value | Replaces / used by |
+|---|---|---|
+| `--target-min` | `2.75rem` (44 px) | Minimum interactive target (§11, 2.5.8). Replaces every `calc(var(--space-7) - var(--space-1))` and raw `44px` (`.button`, `.site-nav__link`, `.site-header__brand`, `.nav-toggle`, `.site-footer__link`, `.skip-link`). Later tasks use it for all targets |
+| `--border-width` | `1px` | Every UI and decorative border and divider: `.button`, `.card`, `.chip`, `.nav-toggle`, the nav panel, `.site-footer`, and the header divider `box-shadow: 0 var(--border-width) 0 …` |
+| `--focus-ring-width` | `2px` | Already in `tokens.css` (P4-02). Now documented here. `:focus-visible` outline width |
+| `--focus-ring-offset` | `3px` | `:focus-visible { outline-offset }`. Scroll containers that must not clip the ring pad by at least `--focus-ring-width` + `--focus-ring-offset` (5 px; the nav row's `--space-2` = 8 px already does) |
+| `--z-header` | `100` | `.site-header`. The mobile nav panel and the scroll progress bar sit **inside** the header. The sticky header with a z-index creates their stacking context, so they need no layer token of their own. Inside the header, DOM order is enough (no z-index) |
+| `--z-skip-link` | `1000` | `.skip-link` (must paint above the header) |
+
+Not tokenized on purpose: the 1 px sizes inside the visually-hidden technique (`.u-visually-hidden`, `.skip-link:not(:focus)`). They belong to the technique and are not a design value. `--monogram-border` (2px) and `--motif-line-width` (1px) stay as they are.
+
+Rules: no raw `z-index` numbers outside `tokens.css`. If a new layer is ever needed (for example a fixed element outside the header), it gets a `--z-*` token between 100 and 1000 by architecture amendment.
+
 ---
 
 ## 5. CSS architecture
@@ -363,7 +413,9 @@ Six `<link rel="stylesheet">` tags in `<head>`, in this order. Do not use `@impo
 | 5 | `sections.css` | Per-section composition: `.hero`, `.about`, `.expertise`, … (grid placement, spacing variations) | New components |
 | 6 | `motion.css` | Every `transition`/`animation`/`@keyframes`, reveal states, relay sequence, scroll progress, all inside `@media (prefers-reduced-motion: no-preference)` | Static styling |
 
-CSS budget: ≤ 20 KB total uncompressed is the target. Up to 30 KB is the hard cap.
+CSS budget (amended 2026-12-21, R28): ≤ 28 KB (28,672 B) total uncompressed is the target. 30 KB (30,720 B) is the hard cap. Each remaining task has a byte allowance (§8.2).
+
+Comment rule (from the Sprint 2 cleanup on): file headers are one line. A comment is one line of at most 100 characters and holds only what a reviewer needs on the spot: a contrast ratio, a WCAG SC, a § reference or a non-obvious "why". Rationale that already lives in this document or in a review report is not copied into CSS. Block markers (`/* == block:… == */`) stay, because they define file ownership.
 
 ### 5.2 Naming: BEM-lite
 
@@ -419,13 +471,23 @@ Note: `console.warn` is for unexpected errors only. Normal operation logs nothin
 
 | Module | Hook(s) | Behavior | Without JS | Reduced motion |
 |---|---|---|---|---|
-| `nav.js` | `data-js="nav-toggle"`, `data-js="nav-menu"` | Below 64em: removes `hidden` from the toggle button, adds `.is-enhanced` to `.site-header`, and turns the link list into a disclosure panel. `aria-expanded`, `aria-controls`. Closes on Escape (focus returns to the toggle), on link click, and on outside click. It is not modal, so there is no focus trap and no scroll lock. | Links render as a horizontally scrollable row under the brand (fully usable) | Panel opens instantly |
+| `nav.js` | `data-js="nav-toggle"`, `data-js="nav-menu"` | Below 64em: removes `hidden` from the toggle button, adds `.is-enhanced` to `.site-header`, and turns the link list (6 links) into a disclosure panel. The Contact button is outside the list and stays visible (§6.2.1). `aria-expanded`, `aria-controls`. Closes on Escape (focus returns to the toggle), on link click, and on outside click. It is not modal, so there is no focus trap and no scroll lock. | Links render as a horizontally scrollable row under the brand, with an edge-fade scroll cue and Contact pinned at the row end (§6.2.1) | Panel opens instantly |
 | `active-section.js` | `.site-nav a[href^="#"]` | `IntersectionObserver` with `rootMargin: "-45% 0px -50% 0px"`. Sets `aria-current="true"` on the link of the section crossing the middle of the viewport, and removes it from the others. | No highlight | Same (no motion involved) |
 | `reveal.js` | `[data-reveal]` (section headers, cards, timeline items) | On init, it adds `.is-reveal-pending` **only to elements below the current viewport**. That avoids a flash of disappearing content. When an element intersects (threshold 0.15), it removes the class and unobserves. | Everything visible | Returns immediately and adds nothing |
 | `relay.js` | `data-js="relay"` on `ol.relay` | If the relay is below the viewport at init, it sets `data-relay="idle"` (nodes dimmed). When 40% of the relay is visible, it sets `data-relay="run"`, and CSS steps the signal through the 8 phases once. On `animationend` of the last node, it sets `data-relay="done"` (all lit). | All nodes lit (final state) | Returns immediately: final state |
 | `copy-email.js` | `data-js="copy-email"` (button, `hidden` in HTML) | Removes `hidden` if `navigator.clipboard` exists. On click, it copies the address (read from the adjacent mailto link's text, so it is never hard-coded twice) and updates a polite live region (`role="status"`) to "Email copied". The message resets after 3 s. | Button stays hidden. The address is visible as text | Same |
 
 The scroll progress bar is **not JS**. It is a CSS scroll-driven animation (`animation-timeline: scroll()`) inside `@supports` in `motion.css`. Browsers without support do not show it. It is decorative (`aria-hidden="true"`), so nothing is lost. This removes a scroll listener and a module.
+
+#### 6.2.1 Mobile header below 64em (amended 2026-12-21, R26 / R29; built by P4-21)
+
+1. **Contact is outside the collapsible list.** `a.button.button--primary.site-nav__cta` moves out of `ul.site-nav__list` and becomes the last child of `nav.site-nav`, right after the list. The list holds 6 links. Visual order, tab order and the §3.1 nav order do not change. P4-22's selector `.site-nav a[href^="#"]` still matches the CTA. This supersedes "a `ul` of 7 links" in P4-07 AC1.
+2. **Two rows below 64em, with or without JS.** Row 1 is the brand, which scrolls away. Row 2 is the 64 px nav row, which stays pinned (P4-07 D1). The one-row `.is-enhanced` layout and its `inset-block-start: 0` override are removed. Reason: at 320 px, the brand (about 172 px), the Contact pill (about 89 px), the 44 px toggle, the gaps and the gutters need about 353 px, so one row does not fit. Keeping one pinned band of exactly `--header-h` also keeps the single scroll offset valid (§3.4). At ≥ 64em nothing changes.
+3. **Nav row without JS:** a grid `minmax(0, 1fr) auto`, holding the scrollable list and then Contact. Contact never scrolls off-screen.
+4. **Nav row with JS:** the toggle at the inline start and Contact at the inline end. The list is the closed panel.
+5. **Open panel:** `position: absolute; inset-block-start: 100%` of `.site-header`, `inset-inline: 0`, `max-block-size: calc(100dvh - 2 * var(--header-h))`, `overflow-y: auto`, `overscroll-behavior: contain`. The 2 × `--header-h` covers the worst case, when both header rows are visible at the top of the page. At 568×320 landscape the panel is at most 192 px tall and scrolls. It still has no focus trap and no scroll lock.
+6. **Scroll cue for the no-JS row:** a static edge fade at the inline end of `.site-nav__list`: `mask-image: linear-gradient(to left, transparent, black var(--space-6))`. `black` and `transparent` are allowed here, because a mask uses only alpha and they are not design colors. The list also gets `padding-inline-end: var(--space-6)` and `scroll-padding-inline-end: var(--space-6)`. Then the last link, and any link that receives focus, can scroll fully clear of the fade, which addresses the clipped-focus note (R29 O4, 2.4.12). When all links fit, the fade covers only empty padding and is invisible. The cue applies only while the list is a row, below 64em and not `.is-enhanced`. It is static styling, so it goes in `layout.css`, not `motion.css`.
+7. Files: header markup (P4-07 region, edited by P4-21 with PM routing), `layout.css` block `header-nav`, `components.css` block `nav-toggle`, `motion.css` block `nav`. Allowance: §8.2.
 
 ### 6.3 Progressive-enhancement contract
 
@@ -442,7 +504,7 @@ A pipeline in `#how-built`: an ordered list of the 8 SDLC phases (0 Discovery to
 
 - Layout: vertical rail below 64em, horizontal row at ≥ 64em.
 - Implementation: semantic `<ol>`, CSS for visuals and keyframes, JS only toggles `data-relay`. No canvas, no SVG animation, no library.
-- Cost: about 1 KB JS and about 2 KB CSS. It animates only `opacity`/`transform`/`box-shadow` on a handful of elements, once.
+- Cost: about 1 KB JS. CSS ≤ 1.6 KB in total: P4-17 static ≤ 700 B, plus P4-24 motion ≤ 900 B (§8.2, amended 2026-12-21; was "about 2 KB"). It animates only `opacity`/`transform`/`box-shadow` on a handful of elements, once.
 - Anything beyond this spec (particles, loops, canvas) needs a new ADR (RAID R3).
 
 ### 6.5 Local development caveat (for the README)
@@ -457,7 +519,7 @@ Mobile-first. Media queries use `em` (they respect user font size). Base styles 
 
 | Name | Query | Layout changes |
 |---|---|---|
-| base | (none) 320 px+ | Single column. Nav as a scrollable row (no JS) or toggle (JS). Monogram above the hero text. Stats 2-up. Relay vertical |
+| base | (none) 320 px+ | Single column. Header in two rows, with only the nav row pinned (§6.2.1). Nav row: a scrollable list with an edge fade plus Contact (no JS), or toggle plus Contact (JS). Monogram above the hero text. Stats 2-up. Relay vertical |
 | `sm` | `min-width: 30em` (480 px) | Hero CTAs side by side |
 | `md` | `min-width: 48em` (768 px) | Hero 2 columns (text 7fr, monogram 5fr). Expertise 2-up. Projects 2-up. Services 2-up. Stats 3-up |
 | `lg` | `min-width: 64em` (1024 px) | Inline nav (toggle hidden). Expertise 3-up. Timeline with a date column (11rem) plus content. AI & Automation 2 columns. Stats 6-up. Relay horizontal |
@@ -477,11 +539,11 @@ QA test widths: 320, 375, 768, 1024, 1280, 1440, 1920. Also test 200% browser zo
 | Lighthouse SEO | 100 | ≥ 95 |
 | Total page weight (transfer, first load) | ≤ 200 KB | < 500 KB |
 | HTML (`index.html`, uncompressed) | ≤ 45 KB | 60 KB |
-| CSS total (uncompressed) | ≤ 20 KB | 30 KB |
+| CSS total (uncompressed) | ≤ 28 KB (28,672 B), per-task allowances in §8.2 (amended 2026-12-21; was 20 KB) | 30 KB (30,720 B) |
 | JS total (uncompressed) | ≤ 8 KB | 15 KB |
 | Fonts (2 woff2) | ≤ 110 KB | 140 KB |
 | Images loaded by the page | ≤ 10 KB (favicon only; all other graphics are inline SVG/CSS) | 30 KB |
-| Requests (first load) | ≤ 12 | 15 |
+| Requests (first load) | ≤ 16, the planned set in §8.1 (amended 2026-12-21; was 12) | 18 (was 15) |
 | LCP (Lighthouse mobile) | ≤ 1.8 s | 2.5 s |
 | CLS | 0 | ≤ 0.01 |
 | TBT | ≤ 50 ms | 150 ms |
@@ -494,6 +556,64 @@ CLS safeguards:
 - Reveal uses only opacity/transform.
 - No images without dimensions.
 - The "Copy email" button and its status line take up fixed space, so showing them does not move other content.
+
+The quality bar is the Lighthouse row (≥ 95 in every category). The byte and request budgets are guard rails that keep it there. If they ever conflict, Lighthouse wins, and the conflict goes to the Architect (ADR 0008).
+
+### 8.1 First-load request count (amended 2026-12-21, R22)
+
+How to measure: Chrome DevTools Network panel or Lighthouse mobile, cache disabled, a fresh load of `/`. Count every request the page triggers up to the `load` event, including the favicon.
+
+| # | Request | Count | Source |
+|---|---|---|---|
+| 1 | `index.html` | 1 | §2 |
+| 2 | Fonts (preloaded woff2) | 2 | §4.3, ADR 0004 |
+| 3 | Stylesheets | 6 | §5.1 (one file per concern) |
+| 4 | `main.js` + `modules/nav.js`, `active-section.js`, `reveal.js`, `relay.js`, `copy-email.js` | 6 | §6.1, §6.2 |
+| 5 | Favicon: one icon, `favicon.svg` once P4-27 adds the icon links (`/favicon.ico` before that) | 1 | §4.8, §10.1 |
+| | **Planned total** | **16** | Sprint 1 measured exactly 16 (QA wave 1d) |
+
+Not counted, because the page does not load them: `og-image.png` (fetched only by social crawlers, P4-29), `apple-touch-icon.png` (iOS home screen only), `favicon.ico` when the browser uses the SVG, `robots.txt` and `sitemap.xml`. No other image, font, script or stylesheet is planned for Sprint 2 or 3. Section graphics are inline SVG or CSS, and the scroll progress bar is CSS.
+
+- **Target ≤ 16** is the planned set. Any new first-load file needs an architecture amendment, even while the total is under the cap.
+- **Hard cap 18** leaves 2 requests of headroom for browser behavior outside our control. Example: some browsers fetch both `favicon.ico` and `favicon.svg`. It is not room for new files.
+- Why not merge files: all requests are same-origin over HTTP/2 on one connection, so small files cost very little. Keeping one file per concern is what makes the parallel per-block ownership (RAID R16) and the per-wave reviews work. ADR 0008 has the trade-off.
+- Lever for P4-32 if Lighthouse flags the `main.js` → module chain: add `<link rel="modulepreload">` for the 5 modules in `<head>`. This adds no requests (same files, fetched earlier) and is allowed by `script-src 'self'`. Use it only if Lighthouse Performance is below 95 because of the chain.
+
+### 8.2 CSS allowance per task (amended 2026-12-21, R28)
+
+How to measure: the sum of the byte sizes of the 6 files in `site/assets/css/` (`wc -c`), uncompressed, as deployed. A task's delta is the total after its merge minus the total before it. QA reports the delta per task in each wave report.
+
+Starting point: **24,022 B** after Sprint 1 (QA wave 1d). Target: **28,672 B**.
+
+| Step | Task(s) | Blocks | Allowance (B) | Running total ≤ (B) |
+|---|---|---|---|---|
+| Baseline | Sprint 1 | all | — | 24,022 |
+| Reclaim | Sprint 2 cleanup task (wave 2a, new ID; tokens §4.10, R24 one offset, R23 chip border, comment rule §5.1) | `tokens`, `base`, `header-nav`, `button-card-chip`, `nav-toggle`, `footer`, `hover` | **−1,500** (net) | 22,522 |
+| Sprint 2 | P4-09 Hero, monogram, motif | `monogram`, `hero` | 1,000 | 23,522 |
+| | P4-10 About, facts | `facts`, `about` | 250 | 23,772 |
+| | P4-11 Expertise (cards and chips already exist) | `expertise` | 100 | 23,872 |
+| | P4-12 Experience timeline | `timeline`, `experience` | 650 | 24,522 |
+| | P4-13 Projects | `project-card`, `projects` | 250 | 24,772 |
+| | P4-14 AI & Automation | `ai` | 100 | 24,872 |
+| | P4-16 Work with me | `service-card`, `services` | 200 | 25,072 |
+| | P4-17 How built, static relay | `relay`, `how-built` | 700 | 25,772 |
+| | P4-18 Build stats | `stats` | 300 | 26,072 |
+| | P4-19 Contact (incl. reserved copy-email space) | `contact-links`, `copy-email`, `contact` | 350 | 26,422 |
+| | P4-27 SEO head | none | 0 | 26,422 |
+| Sprint 3 | P4-21 Mobile menu (§6.2.1) | `header-nav`, `nav-toggle`, `nav` (motion) | 450 | 26,872 |
+| | P4-22 Active nav (styles exist from P4-07) | none | 0 | 26,872 |
+| | P4-23 Scroll reveal | `reveal` | 250 | 27,122 |
+| | P4-24 Relay animation (8 `:nth-child` delays + keyframes) | `relay` (motion) | 900 | 28,022 |
+| | P4-25 Copy email (JS only) | none | 0 | 28,022 |
+| | P4-26 Scroll progress + smooth scroll | `scroll-progress`, `scroll` | 300 | 28,322 |
+| | P4-29 OG image | none | 0 | 28,322 |
+| Reserve | P4-30 / P4-31 fixes, held by the PM | any | 350 | **28,672** |
+
+Rules:
+1. The reclaim comes from the comment rule in §5.1 and from shorter token references. For example, `var(--target-min)` replaces `calc(var(--space-7) - var(--space-1))` (20 B saved, about 9 times). It must not delete block markers, contrast or WCAG notes, or any rule. The cleanup task's AC is "CSS total ≤ 22,522 B, with no visual change at 320, 768 and 1440 px".
+2. A task may go up to 20% over its own allowance if the running total is still on or under its line in the table (an earlier task came in under). Beyond that, the PM may move bytes from the Reserve. If the Reserve is empty, the PM escalates to Nvard before merge.
+3. Above 28,672 B: QA raises it as a RAID issue, and P4-32 must trim back to the target. Above 30,720 B: QA FAIL, and the wave does not merge.
+4. These allowances replace the "keep CSS small" guidance in individual backlog notes. P4-24 AC9 ("relay motion CSS ≤ ~2 KB") becomes ≤ 900 B.
 
 ---
 
@@ -603,9 +723,10 @@ default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-sr
 | Item | How |
 |---|---|
 | Skip link | First focusable element, visible on focus |
-| Focus visible | `:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 3px; }` on all interactive elements. Never `outline: none` without a replacement |
-| Target size (2.5.8) | All interactive targets ≥ 44×44 CSS px (above the 24 px AA minimum). Inline prose links are exempt |
-| Focus not obscured (2.4.11) | `scroll-margin-top` on targets, and `scroll-padding-top: var(--header-h)` on `html`, so the sticky header never hides focused elements |
+| Focus visible | `:focus-visible { outline: var(--focus-ring-width) solid var(--color-signal); outline-offset: var(--focus-ring-offset); }` (2 px, 3 px) on all interactive elements. Never `outline: none` without a replacement |
+| Target size (2.5.8) | All interactive targets ≥ `--target-min` (44×44 CSS px, above the 24 px AA minimum). Inline prose links are exempt |
+| Focus not obscured (2.4.11) | One mechanism only (§3.4, amended 2026-12-21): `html { scroll-padding-top: calc(var(--header-h) + var(--space-4)) }`. No `scroll-margin` anywhere. The pinned band is `--header-h` at every width, so the sticky header never hides a focused element or an anchor target. The open mobile panel is non-modal and scrolls inside itself (§6.2.1) |
+| Nav row scroll cue | Below 64em without JS, an edge fade shows that the row scrolls. Contact stays outside the row and is always visible (§6.2.1) |
 | Color | Contrast as in §4.2; links in prose underlined |
 | Motion | §4.7; relay and reveal fully off under reduce |
 | Mobile menu | Disclosure pattern; Escape closes it; keyboard operable |
@@ -634,6 +755,10 @@ default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-sr
 | Dependency | AD-2 | Course details (D5) are needed before the AI & Automation copy | PM (existing DEP-1) |
 | Trade-off | AT-1 | No custom 404 page in v1 | A custom 404 needs root-relative paths, which depend on the repo name. GitHub's default 404 is acceptable. Revisit after G3 |
 | Trade-off | AT-2 | One `index.html` (≈ 40 KB) instead of partials | Without a build step there are no includes. One file is also easy to review |
+| Risk | AR-9 (2026-12-21) | The CSS allowances (§8.2) are tight: 6,150 B for 14 tasks, and they rely on a 1,500 B reclaim. Hero, timeline and relay are the likely overruns | Per-task deltas in every QA wave report. 20% flex rule plus a 350 B Reserve. Hard cap 30 KB still leaves 2,048 B above the target. P4-32 trims if needed. Owners: QA, PM |
+| Risk | AR-10 (2026-12-21) | The §6.2.1 header change edits P4-07 code that is DONE (Contact moves out of the `ul`, and the one-row enhanced layout is removed). It could regress the M-07.1 brand-focus pin or the D1 `aria-current` bar on the CTA | P4-21 re-runs P4-07 AC7/AC8 and the M-07.1 check at 320, 768 and 1024. The PM routes write access to the `header` region and the `header-nav` block. Owner: PM |
+| Trade-off | AT-3 (2026-12-21) | The 80 px landing offset shows a 16 px strip of the previous section's background above the target section | Accepted. It is the approved "about 80 px" and keeps a visible gap under the header. The heading itself sits a further `--section-pad` lower |
+| Trade-off | AT-4 (2026-12-21) | The edge fade on the no-JS nav row is always present, even when the row is scrolled to its end | Accepted. Because of `padding-inline-end`, the fade then covers only empty padding. A scroll-state-aware fade would need a scroll-driven animation (more CSS, and motion rules) or JS (which the no-JS row cannot use) |
 
 ---
 
