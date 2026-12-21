@@ -376,7 +376,26 @@
 /* == /block:relay == */
 
 /* == block:stats (P4-18) == */
+.stats {
+  grid: none / repeat(var(--n, 2), 1fr);
+  align-items: end;
+  margin-block: var(--space-5);
+  color: var(--color-signal);
+  font-size: var(--fs-stat);
+  font-variant-numeric: tabular-nums;
+}
 
+@media (min-width: 48em) {
+  .stats {
+    --n: 3;
+  }
+}
+
+@media (min-width: 64em) {
+  .stats {
+    --n: 6;
+  }
+}
 /* == /block:stats == */
 
 /* == block:contact-links (P4-19) == */
