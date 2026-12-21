@@ -22,3 +22,8 @@ Adding `data-reveal` attributes (each section task adds its own).
 ## Notes for Coding Agent
 - Modify: `site/assets/js/modules/reveal.js`; `motion.css` block `reveal`. Dependency on P4-11 is only so there are real `[data-reveal]` targets to test; QA re-checks all sections in P4-30.
 - CSS allowance: 250 B (architecture §8.2). Block `reveal` (motion).
+
+### Amendment 2026-12-21 (code review wave-2b m3)
+History above is kept. "Out of scope: adding `data-reveal` attributes" has one exception. P4-17 shipped the `#how-built` section header (`<header class="section__header">` in `site/index.html`, `region:how-built`) without `data-reveal`. It is the only section header without it.
+- **AC8 (new):** Given `site/index.html`, When inspected, Then the `#how-built` `.section__header` has `data-reveal`, like every other section header, and it reveals the same way on scroll. This is the only change allowed to the markup in this task. Do not add `data-reveal` to the relay list itself, because P4-24 owns its motion.
+- Also modify `site/index.html`, region `how-built`: add the header attribute only.

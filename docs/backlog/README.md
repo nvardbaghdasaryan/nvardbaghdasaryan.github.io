@@ -8,7 +8,7 @@
 | Status | IN REVIEW, awaiting the Phase 2 gate |
 | Date | 2026-12-19 |
 | Inputs | `CLAUDE.md`; `docs/product-brief.md` (APPROVED); `docs/architecture.md` incl. "Gate outcome (2026-12-19)" (APPROVED); ADRs 0001–0007; `private/cv-evidence.md` (cited by ID only) |
-| Amended | 2026-12-21, after the Sprint 1 review and the approved architecture amendments A1–A7 (ADR 0008): new task P4-39; dated amendment notes in existing specs (see §9) |
+| Amended | 2026-12-21, after the Sprint 1 review and the approved architecture amendments A1–A7 (ADR 0008): new task P4-39; dated amendment notes in existing specs (see §9). Later 2026-12-21, after the wave 2a reviews and Nvard's E32 decision: new task P4-40; notes on P4-09, P4-10, P4-13 (see §10) |
 
 Build task IDs use `P4-nn` because they are built in Phase 4. Contact values are not repeated here: `<EMAIL>` and the LinkedIn URL mean the approved values in product-brief.md §8.
 
@@ -55,19 +55,20 @@ Build task IDs use `P4-nn` because they are built in Phase 4. Contact values are
 | [P4-35](P4-35-pages-deploy-workflow.md) | Pages deploy workflow + repo settings | E5 CI/CD | Must | S | P4-34 | TODO |
 | [P4-36](P4-36-release-rename.md) | Release checklist incl. account + repo rename | E5 CI/CD | Must | M | all Must; P4-35; **DEP-2** | TODO (BLOCKED) |
 | [P4-39](P4-39-sprint1-cleanup.md) | Sprint 1 CSS cleanup: §4.10 tokens, single scroll offset, chip border, comment trim (added 2026-12-21) | E1 Foundation | Must | M | P4-02, P4-04, P4-06, P4-07, P4-08 (all DONE) | TODO |
+| [P4-40](P4-40-acip-repo-link.md) | Projects card 1: link the public Agentic Career Intelligence Platform repo, drop "private" (added 2026-12-21, wave 2b) | E2 Content | Must | S | P4-13 | TODO |
 
 ## 2. Totals
 
 | Epic | Tasks | Must | Should | Could | S | M | L |
 |---|---|---|---|---|---|---|---|
 | E1 Foundation | 9 | 9 | 0 | 0 | 5 | 4 | 0 |
-| E2 Content sections | 11 | 10 | 1 | 0 | 5 | 5 | 1 |
+| E2 Content sections | 12 | 11 | 1 | 0 | 6 | 5 | 1 |
 | E3 Interactivity | 7 | 1 | 3 | 3 | 5 | 1 | 1 |
 | E4 Quality & SEO | 7 | 6 | 1 | 0 | 4 | 3 | 0 |
 | E5 CI/CD | 3 | 3 | 0 | 0 | 2 | 1 | 0 |
-| **Total** | **37** | **29** | **5** | **3** | **21** | **14** | **2** |
+| **Total** | **38** | **30** | **5** | **3** | **22** | **14** | **2** |
 
-Totals updated 2026-12-21: P4-39 added (E1, Must, M); P4-21 re-sized M → L (§6.2.1 scope). P4-37 and P4-38 (Sprint 1 guard tasks) are not in this index or these totals; see `docs/task-log.md`.
+Totals updated 2026-12-21: P4-39 added (E1, Must, M); P4-21 re-sized M → L (§6.2.1 scope). Later the same day: P4-40 added (E2, Must, S). P4-37 and P4-38 (Sprint 1 guard tasks) are not in this index or these totals; see `docs/task-log.md`.
 
 MoSCoW follows product-brief.md §5. Enhancements are not listed in the brief's scope table, so they are ranked by value: the JS skeleton is Must (all enhancements need it); the relay animation, mobile menu and copy-email are Should (the content they enhance works without them); active nav, reveal and the progress bar are Could. Brief "Could" items (CV PDF, light theme) are not decomposed (architecture.md §2 reserves but excludes the CV PDF in v1).
 
@@ -159,3 +160,16 @@ Source: architecture.md "Amendments after Sprint 1 review (2026-12-21)" A1–A7,
 | P4-30 | AC2: single-offset 2.4.11 check; AC4: `--target-min`; new AC10 edge fade, AC11 chip border | A3, A4, A5, A6 |
 | P4-32 | AC2 CSS ≤ 28 KB (cap 30 KB); AC3 requests ≤ 16 (cap 18) | A1, A2 |
 | P4-09–P4-14, P4-16–P4-19, P4-21, P4-23, P4-24, P4-26 | "CSS allowance: N B (architecture §8.2)" line in Notes | A2 |
+
+## 10. Amendments after the wave 2a reviews and the E32 decision (2026-12-21)
+
+Sources: `docs/task-log.md` lines for wave 2a (P4-09 QA D1, P4-13 code review M1, P4-10 PM decision) and the line "E32 | DECISION | Nvard" (repo made public). Superseded ACs are kept, each with a dated note.
+
+| Spec | Change | Source |
+|---|---|---|
+| P4-40 (new) | Card 1 links the public repo with `.button.button--ghost`; "private" dropped from the intro; no other fact changes; 0 B CSS | Nvard E32 decision |
+| P4-13 | AC3 (and AC2 "private set") superseded by P4-40 for card 1; AC4 "PR-only changes" replaced by "Every build wave reaches the main branch only after all three review gates pass." until real PRs exist | E32 decision; code review M1 |
+| P4-09 | AC6 ratio: 2fr/1fr from 48em to 63.99em, 7fr/5fr from 64em; name size `calc(var(--fs-3xl) * .78)` accepted | QA D1; PM acceptance |
+| P4-10 | AC2 "completed course" wording superseded by brief D5 (skills only, no course mention) | Brief D5; PM decision |
+
+**Dependencies and parallelism (wave 2b).** P4-40 depends only on P4-13 (DONE, merged in wave 2a). It touches only card 1 in region `projects` and no CSS, so it can run in parallel with any other wave 2b task that does not edit region `projects`.
