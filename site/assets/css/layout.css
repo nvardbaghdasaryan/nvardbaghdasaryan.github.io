@@ -1,8 +1,4 @@
-/*
- * layout.css: .container, .section, .section__*, .grid, .site-header, .site-nav (layout only),
- * .site-footer (architecture.md §5.1 #3). Tokens only, no raw colors.
- * Each task writes only inside its own block.
- */
+/* layout.css: container, section, grid, header, nav layout, footer; tokens only (§5.1 #3) */
 
 /* == block:primitives (P4-05) == */
 /* Container: centered, capped at --container-max, fluid gutter (§4.4). */
@@ -70,21 +66,13 @@
 /* == /block:primitives == */
 
 /* == block:header-nav (P4-07) == */
-/*
- * Header (§3.4, §6.2, §7). Sticky at every width.
- * Base (< 64em, no JS): two rows, brand row then the nav row, each exactly
- * --header-h. The header sticks with top = -(--header-h): the brand row scrolls
- * away and only the nav row (--header-h tall) stays pinned. So the pinned bar
- * never exceeds --header-h, which html scroll-padding-top already clears (2.4.11).
- * >= 64em: one row, brand and inline links, exactly --header-h, pinned at top 0.
- * .is-enhanced (added by nav.js, P4-21) below 64em: one row with the toggle.
- */
+/* Sticky header (§3.4, §6.2): below 64em only the nav row (--header-h) stays pinned */
 .site-header {
   position: sticky;
   inset-block-start: calc(-1 * var(--header-h));
-  z-index: 100;
+  z-index: var(--z-header);
   background-color: var(--color-bg); /* text 17.65:1, muted 9.02:1 (§4.2) */
-  box-shadow: 0 1px 0 var(--color-border); /* divider that adds no height */
+  box-shadow: 0 var(--border-width) 0 var(--color-border); /* divider that adds no height */
 }
 
 .site-header__inner {
@@ -98,7 +86,7 @@
   justify-self: start;
   display: inline-flex;
   align-items: center;
-  min-block-size: calc(var(--space-7) - var(--space-1)); /* 44px target (2.5.8) */
+  min-block-size: var(--target-min); /* 2.5.8 */
   color: var(--color-text);
   font-family: var(--font-display);
   font-size: var(--fs-lg);
@@ -118,9 +106,7 @@
   block-size: 100%;
 }
 
-/* No-JS row: one line, scrolls sideways inside itself, never the page (1.4.10).
-   Block padding leaves room for the focus ring (2px + 3px offset), which the
-   scroll container would otherwise clip. */
+/* No-JS row scrolls inside itself, not the page (1.4.10); padding stops focus-ring clipping */
 .site-nav__list {
   display: flex;
   align-items: center;
@@ -158,11 +144,7 @@
   }
 }
 
-/* Below 64em the brand row is stuck above the viewport once scrolled. When the
-   brand has focus, pin the whole header so it is visible (2.4.7, 2.4.11; M-07.1).
-   Only the brand triggers this: a focused nav link (e.g. after a click) keeps the
-   64px pinned band, so the section it jumped to is not covered. Browsers without
-   :has() fall back to :focus-within (pins for any focus in the header). */
+/* Focused brand pins the whole header (2.4.7, 2.4.11; M-07.1); :focus-within if no :has() */
 @media (max-width: 63.99em) {
   .site-header:has(.site-header__brand:focus) {
     inset-block-start: 0;
@@ -175,7 +157,7 @@
   }
 }
 
-/* JS-enhanced layout (class set by nav.js, P4-21): brand and toggle on one row. */
+/* JS-enhanced layout (nav.js, P4-21): brand and toggle on one row */
 @media (max-width: 63.99em) {
   .site-header.is-enhanced {
     inset-block-start: 0;
@@ -195,10 +177,9 @@
 /* == /block:header-nav == */
 
 /* == block:footer (P4-08) == */
-/* Footer (§3.3): copyright, profile links, build note. Stacks below 48em,
-   one wrapping row at >= 48em. Muted text on --color-bg is 9.02:1 (§4.2). */
+/* Footer (§3.3): muted on bg 9.02:1 (§4.2) */
 .site-footer {
-  border-block-start: 1px solid var(--color-border);
+  border-block-start: var(--border-width) solid var(--color-border);
   background-color: var(--color-bg);
   color: var(--color-text-muted);
   font-size: var(--fs-sm);
@@ -219,13 +200,13 @@
   margin: 0;
 }
 
-/* Every footer link is a >= 44x44px target (§11, WCAG 2.5.8). */
+/* 44x44 targets (§11, 2.5.8) */
 .site-footer__link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-block-size: calc(var(--space-7) - var(--space-1));
-  min-inline-size: calc(var(--space-7) - var(--space-1));
+  min-block-size: var(--target-min);
+  min-inline-size: var(--target-min);
   color: var(--color-text-muted);
 }
 

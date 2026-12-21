@@ -1,12 +1,8 @@
-/*
- * base.css: @font-face, reset, element defaults, :focus-visible, ::selection,
- * .skip-link, .u-visually-hidden, .u-nowrap (architecture.md §5.1 #2). No component classes.
- * Owner: whole file P4-04.
- */
+/* base.css: @font-face, reset, element defaults, focus, skip link, utilities (§5.1 #2) */
 
 /* == block:base (P4-04) == */
 
-/* -- Fonts (ADR 0004). URLs resolve to the same files as the <link rel="preload"> hrefs. -- */
+/* Fonts (ADR 0004): URLs must match the <link rel="preload"> hrefs */
 @font-face {
   font-family: "Space Grotesk";
   font-style: normal;
@@ -25,7 +21,6 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* -- Reset (modern, minimal) -- */
 *,
 *::before,
 *::after {
@@ -40,12 +35,7 @@ html {
   color-scheme: dark;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: var(--header-h); /* §11, 2.4.11 */
-}
-
-/* Every in-page target clears the sticky header (§3.4, §11). */
-[id] {
-  scroll-margin-top: calc(var(--header-h) + var(--space-4));
+  scroll-padding-top: calc(var(--header-h) + var(--space-4)); /* 80px (§3.4, 2.4.11) */
 }
 
 body {
@@ -84,13 +74,12 @@ button {
   cursor: pointer;
 }
 
-/* Lists with a class are styled by their component; plain lists keep markers. */
+/* Classed lists are styled by their component; plain lists keep markers */
 :where(ul, ol)[class] {
   list-style: none;
   padding: 0;
 }
 
-/* -- Typography (§4.3) -- */
 h1,
 h2,
 h3 {
@@ -117,7 +106,7 @@ h3 {
   line-height: var(--lh-snug);
 }
 
-/* Prose measure. Zero specificity so components can widen it with one class. */
+/* Prose measure; zero specificity so one class can widen it */
 :where(p, li, dd, figcaption, blockquote) {
   max-inline-size: var(--measure);
 }
@@ -137,7 +126,7 @@ time {
   font-variant-numeric: tabular-nums;
 }
 
-/* -- Links: underlined so color is not the only signal (1.4.1) -- */
+/* Links underlined so color is not the only cue (1.4.1) */
 a {
   color: var(--color-accent);
   text-decoration-line: underline;
@@ -149,28 +138,27 @@ a:hover {
   color: var(--color-accent-strong);
 }
 
-/* -- Focus (§11): signal ring on every interactive element, never removed -- */
+/* Focus ring, never removed (§11, 2.4.7) */
 :focus-visible {
   outline: var(--focus-ring-width) solid var(--color-signal);
-  outline-offset: 3px;
+  outline-offset: var(--focus-ring-offset);
 }
 
-/* -- Selection (§4.2) -- */
 ::selection {
   background-color: var(--color-accent);
   color: var(--color-on-accent);
 }
 
-/* -- Skip link (§3.4, §11): hidden until focused, then top-left above the header -- */
+/* Skip link: hidden until focused, then top-left above the header (§3.4, §11) */
 .skip-link {
   position: fixed;
   inset-block-start: var(--space-2);
   inset-inline-start: var(--space-2);
-  z-index: 1000;
+  z-index: var(--z-skip-link);
   display: inline-flex;
   align-items: center;
-  min-block-size: 44px;
-  min-inline-size: 44px;
+  min-block-size: var(--target-min);
+  min-inline-size: var(--target-min);
   padding: var(--space-2) var(--space-4);
   border-radius: var(--radius-sm);
   background-color: var(--color-accent);
@@ -190,7 +178,7 @@ a:hover {
   white-space: nowrap;
 }
 
-/* -- Utilities: the only two (§5.2) -- */
+/* The only two utilities (§5.2) */
 .u-visually-hidden {
   position: absolute !important;
   inline-size: 1px !important;
