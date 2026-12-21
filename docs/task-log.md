@@ -105,3 +105,9 @@ GATE | 3 Planning | APPROVED | 2026-12-19 | Nvard | S1 per-wave reviews (per-tas
 2026-12-20 | WAVE 1d | NOTE | program-manager | Security review predates M-07.1/D1/m-08.1/n-08.2 fixes; all were CSS selector/value changes and a comment move with no new URLs, data or markup; PM accepts without security re-run
 2026-12-20 | P4-07 | IN REVIEW → DONE | program-manager | 3/3 PASS (after 2 fix rounds)
 2026-12-20 | P4-08 | IN REVIEW → DONE | program-manager | 3/3 PASS
+2026-12-20 | WAVE 1d | MERGED | cicd-integration | b0ef909 into main (--no-ff, no remote yet); Sprint 1 build complete
+2026-12-21 | SPRINT 1 | STATUS REPORT | project-summary | docs/status/sprint-1.md (14/14 DONE, 42/42 verdicts PASS after 3 fix rounds)
+2026-12-21 | SPRINT 1 | REVIEW | program-manager | live review in built-in browser (127.0.0.1:8640), 0 console errors. Nvard decisions: favicon OK at tab size; R22 raise request cap (Architect revises §8); R28 raise CSS target to 28 KB with per-section allowance, 30 KB cap kept; W3C online validator approved; R24 fix in Sprint 2 (Architect amends spec, one-offset change); token cleanup (--target-min, --border-width, z-index) in Sprint 2; GitHub account already renamed
+2026-12-21 | P4-01 | AC9 | program-manager | W3C Nu validator approved by Nvard; validator.w3.org returned HTTP 503 twice → retry at start of Sprint 2 / P4-30
+2026-12-21 | RAID D5 | CLOSED | program-manager | GitHub API: login nvardbaghdasaryan, account id 54790228 created 2019-09-02 (same account, renamed from nanchik); old name nanchik now unclaimed (404)
+GATE | Sprint 1 review | APPROVED | 2026-12-21 | Nvard | Foundation accepted; decisions above; carry-overs: W3C AC9 (validator outage), P4-34 AC7 + P4-35 AC3–5 (need remote, D7)
