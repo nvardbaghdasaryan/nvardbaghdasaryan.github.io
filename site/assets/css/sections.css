@@ -109,5 +109,11 @@
 /* == /block:how-built == */
 
 /* == block:contact (P4-19) == */
+.contact__email {
+  display: inline-flex;
+  min-block-size: var(--target-min);
+  font-size: var(--fs-xl);
+  overflow-wrap: anywhere;
+}
 
 /* == /block:contact == */

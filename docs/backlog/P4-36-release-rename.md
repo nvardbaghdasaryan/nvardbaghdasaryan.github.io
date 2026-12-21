@@ -15,6 +15,12 @@ As Nvard, I want a single, repeatable release checklist that covers the rename a
 - AC8 Given the release, When complete, Then a git tag `v1.0.0` exists on `main`, and the release is logged in `docs/task-log.md`; the Phase 6 gate is requested from Nvard.
 - AC9 Given the checklist, When written, Then it is saved as a reusable list in the PR description (or a doc chosen by the PM), including the reminder for Nvard to update LinkedIn/GitHub profile links (brief G4).
 
+### Amendment 2026-12-21 (security review wave-2b S-2b-1)
+History above is kept. The How-built section (P4-17) now links `docs/task-log.md` and the repository directly. When the repo goes public, every tracked file is one click from the site.
+- **AC10 (new, S-2b-1): no private data in tracked files.** Given the release commit on `main`, before the repo is made public or pushed to the renamed remote, When the CI/CD Integration Agent (with a Security Reviewer pass) searches all tracked files (`git ls-files`) and the full git history, Then there are 0 matches for the private phone number (in all common formats), 0 quotes from or paths into `private/` content, and `private/` is not tracked in any commit. Record the result in the release checklist and in `docs/security-reviews/` for the release. If anything matches, the release stops.
+- **AC5 (reaffirmed):** `site/sitemap.xml` currently has `<lastmod>2026-12-21</lastmod>` from P4-27. It must be updated to the actual release date (YYYY-MM-DD) in the release commit.
+- AC4 now explicitly covers the How-built repo and task-log links (P4-17), the ACIP repo link (P4-40) and the `og:image`/`twitter:image` URLs (P4-29). All must return HTTP 200.
+
 ## Content sources
 Brief D2, G3/G4; architecture.md §9.2–9.3; ADR 0003.
 

@@ -24,11 +24,35 @@
   <link rel="stylesheet" href="assets/css/motion.css">
 
   <!-- slot:icons-social (P4-27) -->
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nvard Baghdasaryan">
+  <meta property="og:title" content="Nvard Baghdasaryan | TPM &amp; Applied AI Solution Builder">
+  <meta property="og:description" content="Technical Program Manager and Applied AI Solution Builder in Yerevan, Armenia. 8+ years of delivery, from Microsoft Bing programs to AI agents I build.">
+  <!-- evidence: E0, E1, E32, E33 -->
+  <meta property="og:url" content="https://nvardbaghdasaryan.github.io/">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- og:image, og:image:alt, og:image:width, og:image:height and twitter:image are added by P4-29 (Sprint 3) with assets/img/og-image.png -->
 
   <!-- slot:script (P4-20) -->
   <script type="module" src="assets/js/main.js"></script>
 
   <!-- slot:json-ld (P4-27) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Nvard Baghdasaryan",
+    "jobTitle": "Technical Program Manager and Applied AI Solution Builder",
+    "email": "mailto:baghdasaryan.nvard@gmail.com",
+    "url": "https://nvardbaghdasaryan.github.io/",
+    "sameAs": ["https://www.linkedin.com/in/nvard-baghdasaryan", "https://github.com/nvardbaghdasaryan"],
+    "address": { "@type": "PostalAddress", "addressLocality": "Yerevan", "addressCountry": "AM" }
+  }
+  </script>
+  <!-- evidence: E0, E33 -->
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -272,7 +296,7 @@
         <div class="grid grid--2">
           <article class="card project-card" data-reveal>
             <h3 class="card__title">Agentic Career Intelligence Platform</h3>
-            <p>A private set of Claude skills and agents that I built for my own job search.</p>
+            <p>A set of Claude skills and agents that I built for my own job search.</p>
             <h4 class="project-card__muted">Components</h4>
             <ul>
               <li>Job finder</li>
@@ -286,7 +310,9 @@
               <li class="chip">No invented claims</li>
               <li class="chip">Vacancy text is data, not instructions</li>
             </ul>
-            <p class="project-card__muted">Private repository, walkthrough on request</p>
+            <p class="project-card__links">
+              <a class="button button--ghost" href="https://github.com/nvardbaghdasaryan/agentic-career-intelligence-platform">View the code on GitHub</a>
+            </p>
           </article>
           <!-- evidence: E32 -->
           <article class="card project-card" data-reveal>
@@ -353,10 +379,38 @@
     <!-- region:services (P4-16) -->
     <section class="section" id="services" aria-labelledby="services-title">
       <div class="container">
-        <header class="section__header">
+        <header class="section__header" data-reveal>
           <p class="section__label"><span class="section__num">06</span> Work with me</p>
           <h2 class="section__title" id="services-title">Work with me</h2>
         </header>
+        <div class="grid grid--2">
+          <article class="card service-card" data-reveal>
+            <h3 class="card__title">AI SDLC implementation for companies</h3>
+            <p>I help companies bring AI agents into their software development lifecycle, with clear roles, review gates and a human approval at every phase.</p>
+            <h4>What you get</h4>
+            <ul>
+              <li>A phased delivery plan, from discovery to release, with an approval gate at the end of each phase</li>
+              <li>AI agent roles defined for your workflow, from requirements to build and review</li>
+              <li>Review gates for code, security and accessibility before any change is merged</li>
+            </ul>
+            <p><a class="button button--primary" href="mailto:baghdasaryan.nvard@gmail.com?subject=Portfolio%20inquiry%20(project)">Email me about a project</a></p>
+            <p><a class="button button--ghost" href="#how-built">See how this site was built</a></p>
+          </article>
+          <!-- evidence: E31 -->
+          <article class="card service-card" data-reveal>
+            <h3 class="card__title">Websites and applications for businesses</h3>
+            <p>I help businesses plan and launch a website or a web application, from the first requirements to a live release.</p>
+            <h4>What you get</h4>
+            <ul>
+              <li>Clear requirements and an agreed scope before the build starts</li>
+              <li>A responsive build that works from phone to desktop, with accessibility checked along the way</li>
+              <li>Regular progress updates and a release plan you approve</li>
+            </ul>
+            <p><a class="button button--primary" href="mailto:baghdasaryan.nvard@gmail.com?subject=Portfolio%20inquiry%20(project)">Email me about a project</a></p>
+            <p><a class="button button--ghost" href="#projects">See my projects</a></p>
+          </article>
+          <!-- evidence: E31 -->
+        </div>
       </div>
     </section>
     <!-- /region:services -->
@@ -369,10 +423,60 @@
           <h2 class="section__title" id="how-built-title">How this site was built</h2>
         </header>
 
-        <!-- placeholder:relay (P4-17) -->
+        <p>This site was built in Claude Code by a team of 10 AI agents, each with one role in an 8-phase software delivery lifecycle. Nvard approves every phase gate, and every wave of work passes three parallel reviews (code, security, and QA &amp; accessibility) before it is merged.</p>
+
+        <ol class="relay" data-js="relay" role="list" aria-label="Phases, agents and gates">
+          <li class="relay__node">
+            <div class="relay__phase"><b><span class="section__num">0</span> Discovery</b></div>
+            <div class="relay__agent">Product Owner</div>
+            <div class="relay__gate">Gate: Nvard</div>
+          </li>
+          <li class="relay__node">
+            <div class="relay__phase"><b><span class="section__num">1</span> Architecture</b></div>
+            <div class="relay__agent">Solution Architect</div>
+            <div class="relay__gate">Gate: Nvard</div>
+          </li>
+          <li class="relay__node">
+            <div class="relay__phase"><b><span class="section__num">2</span> Requirements</b></div>
+            <div class="relay__agent">Business Analyst</div>
+            <div class="relay__gate">Gate: Nvard</div>
+          </li>
+          <li class="relay__node">
+            <div class="relay__phase"><b><span class="section__num">3</span> Planning</b></div>
+            <div class="relay__agent">Program Manager</div>
+            <div class="relay__gate">Gate: Nvard</div>
+          </li>
+          <li class="relay__node">
+            <div class="relay__phase"><b><span class="section__num">4</span> Build</b></div>
+            <div class="relay__agent">Coding Agent</div>
+            <div class="relay__gate">Next: 3 parallel reviews</div>
+          </li>
+          <li class="relay__node">
+            <div class="relay__phase"><b><span class="section__num">5</span> Verify</b></div>
+            <div class="relay__agent">Code Reviewer</div>
+            <div class="relay__agent">Security Reviewer</div>
+            <div class="relay__agent">QA &amp; Accessibility</div>
+            <div class="relay__gate">Gate: Nvard</div>
+          </li>
+          <li class="relay__node">
+            <div class="relay__phase"><b><span class="section__num">6</span> Release</b></div>
+            <div class="relay__agent">CI/CD Integration Agent</div>
+            <div class="relay__gate">Gate: Nvard</div>
+          </li>
+          <li class="relay__node">
+            <div class="relay__phase"><b><span class="section__num">7</span> Report</b></div>
+            <div class="relay__agent">Project Summary Agent</div>
+            <div class="relay__gate">Gate: Nvard</div>
+          </li>
+        </ol>
 
         <!-- region:stats (P4-18) -->
         <!-- /region:stats -->
+
+        <p class="project-card__links">
+          <a class="button button--ghost" href="https://github.com/nvardbaghdasaryan/nvardbaghdasaryan.github.io">View the repository on GitHub</a>
+          <a class="button button--ghost" href="https://github.com/nvardbaghdasaryan/nvardbaghdasaryan.github.io/blob/main/docs/task-log.md">See the full task log</a>
+        </p>
 
       </div>
     </section>
@@ -380,11 +484,22 @@
 
     <!-- region:contact (P4-19) -->
     <section class="section" id="contact" aria-labelledby="contact-title">
-      <div class="container">
-        <header class="section__header">
+      <div class="container grid">
+        <header class="section__header" data-reveal>
           <p class="section__label"><span class="section__num">08</span> Contact</p>
-          <h2 class="section__title" id="contact-title">Contact</h2>
+          <h2 class="section__title" id="contact-title">Let’s talk</h2>
         </header>
+        <p>Email is the best way to reach me about a role or a project.</p>
+        <!-- evidence: E31 -->
+        <p><a class="contact__email" href="mailto:baghdasaryan.nvard@gmail.com?subject=Portfolio%20inquiry">baghdasaryan.nvard@gmail.com</a></p>
+        <div class="chip-list">
+          <button type="button" class="button button--ghost copy-email" data-js="copy-email" hidden>Copy email</button>
+          <p role="status" class="copy-email__status"></p>
+        </div>
+        <ul class="chip-list contact-links" role="list">
+          <li><a class="button button--ghost" href="https://www.linkedin.com/in/nvard-baghdasaryan"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 11v6M8 7.5v.5M12 17v-6M12 13.5a2.5 2.5 0 0 1 5 0V17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>LinkedIn</a></li>
+          <li><a class="button button--ghost" href="https://github.com/nvardbaghdasaryan"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7v10M17 9a5 5 0 0 1-5 5H9a2 2 0 0 0-2 2M9 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0zM9 19a2 2 0 1 1-4 0 2 2 0 0 1 4 0zM19 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>GitHub</a></li>
+        </ul>
       </div>
     </section>
     <!-- /region:contact -->

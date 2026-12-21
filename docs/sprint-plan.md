@@ -150,7 +150,7 @@ Work runs in **waves**. Inside a wave, tasks are built at the same time by separ
 |---|---|---|
 | 2a0 | **P4-39** Sprint 1 cleanup (tokens, single scroll offset, chip border, comment trim) | Added 2026-12-21 after the Sprint 1 review; own branch `feature/wave-2a0`, merges before 2a (ADR 0008, §8.2) |
 | 2a | **P4-09** Hero · **P4-10** About · **P4-11** Expertise · **P4-12** Experience (L) · **P4-13** Projects · **P4-14** AI & Automation | Each writes only inside its own labelled `index.html` region (P4-01) |
-| 2b | **P4-16** Services · **P4-17** How built · **P4-19** Contact · **P4-27** SEO head | |
+| 2b | **P4-40** ACIP repo link (added 2026-12-21) · **P4-16** Services · **P4-17** How built · **P4-19** Contact · **P4-27** SEO head | |
 | 2c | **P4-18** build stats | Needs P4-17; stats filled at sprint close (ADR 0005) |
 
 ### Sprint 3: Interactivity & Quality
