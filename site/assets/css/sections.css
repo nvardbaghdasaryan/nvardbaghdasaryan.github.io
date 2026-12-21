@@ -2,6 +2,70 @@
 
 /* == block:hero (P4-09) == */
 
+/* Static grid motif (§4.9): the radial layer fades the conic grid into the bg */
+.hero {
+  padding-block: var(--space-8);
+  background:
+    radial-gradient(closest-side, transparent, var(--color-bg)),
+    conic-gradient(from 90deg at var(--motif-line-width) var(--motif-line-width), transparent 25%, var(--motif-line) 0) 0 0 / var(--motif-cell) var(--motif-cell);
+}
+
+.hero__title {
+  display: grid;
+  gap: var(--space-3);
+  margin-block-end: var(--space-5);
+}
+
+/* Name is 9.7em wide: .78 keeps it on one line from 320 px (AC6) */
+.hero__name {
+  font-size: calc(var(--fs-3xl) * .78);
+}
+
+.hero__role {
+  font-size: var(--fs-xl);
+}
+
+/* accent on bg 7.06:1, muted on bg 9.02:1 (§4.2) */
+.hero__accent {
+  color: var(--color-accent);
+}
+
+.hero__sub {
+  margin-block-end: var(--space-6);
+  color: var(--color-text-muted);
+  font-size: var(--fs-lg);
+}
+
+.hero__ctas {
+  display: grid;
+  gap: var(--space-3);
+}
+
+@media (min-width: 30em) {
+  .hero__ctas {
+    display: flex;
+    flex-wrap: wrap;
+  }
+}
+
+@media (min-width: 48em) {
+  .hero__inner {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .hero .monogram {
+    grid-area: 1 / 2;
+    justify-self: center;
+  }
+}
+
+@media (min-width: 64em) {
+  .hero__inner {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+}
+
 /* == /block:hero == */
 
 /* == block:about (P4-10) == */

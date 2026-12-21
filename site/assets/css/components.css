@@ -222,6 +222,41 @@
 
 /* == block:monogram (P4-09) == */
 
+/* §4.8; halo is a box-shadow, since a ::before halo would need a raw z-index */
+.monogram {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: var(--monogram-size);
+  aspect-ratio: 1;
+  border: var(--monogram-border) solid transparent;
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(var(--color-surface-2), var(--color-surface-2)) padding-box,
+    var(--gradient-signal) border-box;
+  box-shadow: 0 0 var(--monogram-size) var(--monogram-halo);
+  font: var(--fw-bold) var(--monogram-fs) var(--font-display);
+  letter-spacing: var(--monogram-tracking);
+}
+
+.monogram::after {
+  content: "";
+  position: absolute;
+  inset: var(--node-inset) var(--node-inset) auto auto;
+  inline-size: var(--node-size);
+  aspect-ratio: 1;
+  border-radius: var(--radius-pill);
+  background: var(--color-signal);
+  box-shadow: var(--node-glow);
+}
+
+@media (min-width: 48em) {
+  .monogram {
+    inline-size: var(--monogram-size-md);
+    font-size: var(--monogram-fs-md);
+  }
+}
+
 /* == /block:monogram == */
 
 /* == block:facts (P4-10) == */
