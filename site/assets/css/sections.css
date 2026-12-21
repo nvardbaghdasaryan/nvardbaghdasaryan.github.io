@@ -93,7 +93,11 @@
 /* == /block:projects == */
 
 /* == block:ai (P4-14) == */
-
+@media (min-width: 64em) {
+  .ai__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 /* == /block:ai == */
 
 /* == block:services (P4-16) == */
