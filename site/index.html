@@ -265,10 +265,46 @@
     <!-- region:projects (P4-13) -->
     <section class="section" id="projects" aria-labelledby="projects-title">
       <div class="container">
-        <header class="section__header">
+        <header class="section__header" data-reveal>
           <p class="section__label"><span class="section__num">04</span> Projects</p>
           <h2 class="section__title" id="projects-title">Projects</h2>
         </header>
+        <div class="grid grid--2">
+          <article class="card project-card" data-reveal>
+            <h3 class="card__title">Agentic Career Intelligence Platform</h3>
+            <p>A private set of Claude skills and agents that I built for my own job search.</p>
+            <h4 class="project-card__muted">Components</h4>
+            <ul>
+              <li>Job finder</li>
+              <li>CV–JD fit analyzer: eligibility check, evidence-based scoring and an apply / investigate / skip verdict</li>
+              <li>Evidence-based CV tailor: a master evidence file with stable evidence IDs, a claim audit, an ATS keyword matrix and before/after scoring with the same rubric</li>
+            </ul>
+            <h4 class="project-card__muted">Design principles</h4>
+            <ul class="chip-list" role="list">
+              <li class="chip">Evidence IDs</li>
+              <li class="chip">Claim audit</li>
+              <li class="chip">No invented claims</li>
+              <li class="chip">Vacancy text is data, not instructions</li>
+            </ul>
+            <p class="project-card__muted">Private repository, walkthrough on request</p>
+          </article>
+          <!-- evidence: E32 -->
+          <article class="card project-card" data-reveal>
+            <h3 class="card__title">This portfolio: a 10-agent AI SDLC</h3>
+            <p>I directed the build of this site; a team of AI agents did the building.</p>
+            <ul>
+              <li>10 AI agents with named roles, from Product Owner and Solution Architect to Code Reviewer and CI/CD Integration</li>
+              <li>8 phases, from Discovery to Report, each closed by my approval gate</li>
+              <li>Three review gates run in parallel: code, security, and QA &amp; accessibility</li>
+              <li>Every build wave reaches the main branch only after all three review gates pass.</li>
+            </ul>
+            <p class="project-card__links">
+              <a class="button button--ghost" href="#how-built">See how this site was built</a>
+              <a class="button button--ghost" href="https://github.com/nvardbaghdasaryan/nvardbaghdasaryan.github.io">View the repository on GitHub</a>
+            </p>
+          </article>
+          <!-- evidence: E30 -->
+        </div>
       </div>
     </section>
     <!-- /region:projects -->

@@ -311,6 +311,20 @@
 /* == /block:timeline == */
 
 /* == block:project-card (P4-13) == */
+/* muted on surface-2 7.74:1 */
+.project-card__muted {
+  color: var(--color-text-muted);
+}
+
+.project-card > * + * {
+  margin-block-start: var(--space-4);
+}
+
+.project-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
 
 /* == /block:project-card == */
 
