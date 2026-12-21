@@ -329,7 +329,9 @@
 /* == /block:project-card == */
 
 /* == block:service-card (P4-16) == */
-
+.service-card > * + * {
+  margin-block-start: var(--space-4);
+}
 /* == /block:service-card == */
 
 /* == block:relay (P4-17) == */
