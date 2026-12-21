@@ -10,7 +10,9 @@ As a visitor using any device or input method, I want readable, high-contrast te
 - AC3 Given any interactive element, When it receives keyboard focus, Then a 2px `--color-signal` outline with 3px offset is visible (§11); no rule sets `outline: none` without a replacement.
 - AC4 Given links inside prose, When rendered, Then they are underlined with `text-underline-offset: 0.2em` (1.4.1).
 - AC5 Given `html`, When inspected, Then `scroll-padding-top: var(--header-h)` is set and every `[id]` target has `scroll-margin-top: calc(var(--header-h) + var(--space-4))` (§3.4, §11). `scroll-behavior` is NOT set here (it belongs to `motion.css`).
+  - **Amended 2026-12-21 (architecture A3, §3.4; RAID R24): AC5 is superseded.** The two values added up (64 + 80 = 144 px landing). New rule: `html { scroll-padding-top: calc(var(--header-h) + var(--space-4)); }` (80 px) and **no** `scroll-margin` on any element; the `[id]` rule is removed. Delivered by P4-39 AC6. `scroll-behavior` stays out of `base.css`.
 - AC6 Given the skip link, When not focused, Then it is visually hidden but in the accessibility tree; When focused, Then it is visible at the top-left above the header, with ≥ 44×44 px target.
+  - Amended 2026-12-21 (architecture A4, §4.10, §11): AC3 and AC6 keep their behavior, but the values come from tokens: `outline-offset: var(--focus-ring-offset)`, skip-link size `var(--target-min)`, skip-link layer `z-index: var(--z-skip-link)`. Delivered by P4-39.
 - AC7 Given `.u-visually-hidden` and `.u-nowrap`, When inspected, Then they exist and are the only `u-*` utilities; `!important` appears only inside `.u-visually-hidden`.
 - AC8 Given `::selection`, When text is selected, Then it uses `--color-on-accent` on `--color-accent`.
 - AC9 Given `base.css`, When grepped, Then it contains no component classes, no raw hex, no `transition`/`animation`.

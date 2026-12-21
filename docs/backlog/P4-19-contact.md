@@ -21,4 +21,5 @@ Copy-email behavior (P4-25); availability statement (O4).
 
 ## Notes for Coding Agent
 - Modify: `index.html` region `contact`; `components.css` blocks `contact-links` and `copy-email`; `sections.css` block `contact`.
+- CSS allowance: 350 B (architecture §8.2), including the reserved copy-email space. Blocks `contact-links`, `copy-email` and `contact`. Targets use `var(--target-min)` (§4.10).
 - Icons: simple inline SVG paths drawn by hand; do not copy LinkedIn/GitHub logo files from third-party sites if their license is unclear (use generic, simplified marks and note the source in the PR).

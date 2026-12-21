@@ -21,3 +21,4 @@ Adding `data-reveal` attributes (each section task adds its own).
 
 ## Notes for Coding Agent
 - Modify: `site/assets/js/modules/reveal.js`; `motion.css` block `reveal`. Dependency on P4-11 is only so there are real `[data-reveal]` targets to test; QA re-checks all sections in P4-30.
+- CSS allowance: 250 B (architecture §8.2). Block `reveal` (motion).

@@ -1,5 +1,5 @@
 # P4-13: Projects: Agentic Career Intelligence Platform and this portfolio
-- Phase/Epic: 4 Build / E2 Content | Priority (MoSCoW): Must | Estimate (S/M/L): M | Depends on: P4-05, P4-06 | Status: TODO
+- Phase/Epic: 4 Build / E2 Content | Priority (MoSCoW): Must | Estimate (S/M/L): M | Depends on: P4-05, P4-06, P4-39 (CSS) | Status: TODO
 
 ## User story
 As an AI-focused company or a business client (P3, P4), I want two concrete things she built with AI, so that her AI positioning is backed by proof rather than buzzwords.
@@ -23,3 +23,5 @@ Screenshots or diagrams of the platform (O3 open); more projects (later).
 ## Notes for Coding Agent
 - Modify: `index.html` region `projects`; `components.css` block `project-card`; `sections.css` block `projects`.
 - Repo URL per architecture.md §9.3; QA marks it "pending rename" until P4-36.
+- CSS allowance: 250 B (architecture §8.2). Blocks `project-card` and `projects`.
+- Builds on P4-39: link targets use `var(--target-min)`, borders `var(--border-width)`. Branch after P4-39 merges.

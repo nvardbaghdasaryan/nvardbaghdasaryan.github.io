@@ -13,6 +13,7 @@ As an AI-focused company (P3), I want to see the real phases, agents and human g
 - AC6 Given a screen reader, When reading, Then it announces an 8-item ordered list with phase, agent(s) and gate per item, and no decorative glyphs.
 - AC7 Given links, When inspected, Then there is a link to the repository and a link "See the full task log" → `https://github.com/nvardbaghdasaryan/nvardbaghdasaryan.github.io/blob/main/docs/task-log.md`.
 - AC8 Given the static styles, When inspected, Then `components.css` block `relay` defines layout and the lit/idle visual states keyed on `[data-relay]` (`idle`, `run`, `done`; no attribute = lit), with no transition or keyframes (those belong to P4-24).
+- AC10 (added 2026-12-21, architecture A2, §6.4, §8.2) Given `wc -c` over `site/assets/css/*.css` before and after this task, When compared, Then the static relay CSS (`components.css` block `relay` plus `sections.css` block `how-built`) adds **≤ 700 B** (the §6.4 relay total of ≤ 1.6 KB is this 700 B plus P4-24's ≤ 900 B motion CSS; it replaces "about 2 KB"). The 20% flex of §8.2 rule 2 applies only if the running total is still on or under its line.
 - AC9 Given the intro copy, When the sprint review happens, Then it is shown to Nvard for approval.
 
 ## Content sources
@@ -24,3 +25,4 @@ The stats block (P4-18, nested `region:stats`); the relay animation (P4-24).
 ## Notes for Coding Agent
 - Modify: `index.html` region `how-built` (but not the nested `region:stats`); `components.css` block `relay`; `sections.css` block `how-built`.
 - Tokens: `--color-accent`, `--color-signal`, `--gradient-signal`, `--shadow-glow`, `--color-border-strong`; §4.6, §6.4, §7.
+- CSS allowance: 700 B (architecture §8.2). Blocks `relay` (static) and `how-built`.

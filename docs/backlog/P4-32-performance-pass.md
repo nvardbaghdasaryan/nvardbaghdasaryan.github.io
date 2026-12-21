@@ -7,7 +7,9 @@ As a recruiter on a slow mobile connection, I want the page to appear almost ins
 ## Acceptance criteria
 - AC1 Given Lighthouse mobile (3 runs, median) on the local server, When run, Then Performance ≥ 95 (floor 90), Best Practices = 100 (floor 95), SEO ≥ 95, LCP ≤ 1.8 s (cap 2.5 s), CLS = 0 (cap 0.01), TBT ≤ 50 ms (cap 150 ms).
 - AC2 Given file sizes, When measured uncompressed, Then `index.html` ≤ 45 KB (cap 60), CSS total ≤ 20 KB (cap 30), JS total ≤ 8 KB (cap 15), fonts ≤ 110 KB (cap 140), images loaded ≤ 10 KB (cap 30).
+  - **Amended 2026-12-21 (architecture A2, §8, §8.2; ADR 0008): the CSS part of AC2 now reads** "CSS total ≤ 28 KB (28,672 B; cap 30 KB = 30,720 B)", measured as the `wc -c` sum over the 6 files in `site/assets/css/`. If the total is above 28,672 B, this task trims back to the target (§8.2 rule 3) without deleting block markers, contrast or WCAG notes. The other AC2 numbers are unchanged.
 - AC3 Given the network panel on first load, When counted, Then requests ≤ 12 (cap 15), total transfer ≤ 200 KB (cap 500), third-party requests = 0.
+  - **Amended 2026-12-21 (architecture A1, §8, §8.1; ADR 0008): the request part of AC3 now reads** "requests ≤ 16 (cap 18)", counted as in §8.1 (Chrome DevTools or Lighthouse mobile, cache disabled, fresh load of `/`, every request up to `load`, favicon included). The set must match the §8.1 planned list; any extra first-load file is a finding even under the cap. If Lighthouse Performance is below 95 because of the `main.js` → module chain, add `<link rel="modulepreload">` for the 5 modules (§8.1 lever). Transfer and third-party numbers are unchanged.
 - AC4 Given any budget is above target but below cap, When reported, Then `docs/qa/P4-32.md` lists the overage and a proposed fix; any cap breach fails the task.
 - AC5 Given the results, When recorded, Then the Lighthouse JSON or screenshots are linked in the QA report.
 

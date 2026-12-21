@@ -1,5 +1,5 @@
 # P4-09: Hero with headline, CTAs, NB monogram and grid motif
-- Phase/Epic: 4 Build / E2 Content | Priority (MoSCoW): Must | Estimate (S/M/L): M | Depends on: P4-04, P4-05, P4-06 | Status: TODO
+- Phase/Epic: 4 Build / E2 Content | Priority (MoSCoW): Must | Estimate (S/M/L): M | Depends on: P4-04, P4-05, P4-06, P4-39 (CSS) | Status: TODO
 
 ## User story
 As a recruiter or hiring manager (P1, P2), I want to see her name, role, a one-line proof of scale and an "Email me" button in the first screen, so that I can decide in seconds and contact her immediately.
@@ -25,3 +25,5 @@ Photo (none in v1); animation of any hero element; scroll reveal on the hero (it
 - Modify: `index.html` region `top`; `components.css` block `monogram`; `sections.css` block `hero`.
 - Tokens: §4.1, §4.3 (`--fs-3xl`, `--fs-xl`, `--fs-lg`), §4.8, §4.9 tokens from P4-02. Breakpoints §7.
 - Do not add `data-reveal` in the hero.
+- CSS allowance: 1,000 B (architecture §8.2). Blocks `monogram` and `hero`.
+- Builds on P4-39: use `var(--target-min)` for the CTA targets (already on `.button`) and the §4.10 tokens; no raw `z-index` (§4.10 rule). Branch after P4-39 merges.
