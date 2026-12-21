@@ -482,11 +482,22 @@
 
     <!-- region:contact (P4-19) -->
     <section class="section" id="contact" aria-labelledby="contact-title">
-      <div class="container">
-        <header class="section__header">
+      <div class="container grid">
+        <header class="section__header" data-reveal>
           <p class="section__label"><span class="section__num">08</span> Contact</p>
-          <h2 class="section__title" id="contact-title">Contact</h2>
+          <h2 class="section__title" id="contact-title">Let’s talk</h2>
         </header>
+        <p>Email is the best way to reach me about a role or a project.</p>
+        <!-- evidence: E31 -->
+        <p><a class="contact__email" href="mailto:baghdasaryan.nvard@gmail.com?subject=Portfolio%20inquiry">baghdasaryan.nvard@gmail.com</a></p>
+        <div class="chip-list">
+          <button type="button" class="button button--ghost copy-email" data-js="copy-email" hidden>Copy email</button>
+          <p role="status" class="copy-email__status"></p>
+        </div>
+        <ul class="chip-list contact-links" role="list">
+          <li><a class="button button--ghost" href="https://www.linkedin.com/in/nvard-baghdasaryan"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 11v6M8 7.5v.5M12 17v-6M12 13.5a2.5 2.5 0 0 1 5 0V17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>LinkedIn</a></li>
+          <li><a class="button button--ghost" href="https://github.com/nvardbaghdasaryan"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7v10M17 9a5 5 0 0 1-5 5H9a2 2 0 0 0-2 2M9 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0zM9 19a2 2 0 1 1-4 0 2 2 0 0 1 4 0zM19 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>GitHub</a></li>
+        </ul>
       </div>
     </section>
     <!-- /region:contact -->

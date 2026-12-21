@@ -380,10 +380,23 @@
 /* == /block:stats == */
 
 /* == block:contact-links (P4-19) == */
+.contact-links svg {
+  inline-size: var(--space-5);
+}
 
 /* == /block:contact-links == */
 
 /* == block:copy-email (P4-19) == */
+/* Keeps its space: no shift when shown (§8) */
+.copy-email[hidden] {
+  visibility: hidden;
+}
+
+/* muted on bg 9.02:1 */
+.copy-email__status {
+  align-self: center;
+  color: var(--color-text-muted);
+}
 
 /* == /block:copy-email == */
 
