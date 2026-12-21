@@ -1,19 +1,9 @@
-/*
- * motion.css: every transition, animation and @keyframes (architecture.md §4.7, §5.1 #6).
- * All rules go inside @media (prefers-reduced-motion: no-preference). No static styling.
- * Each task writes only inside its own block.
- */
+/* motion.css: all motion, only inside prefers-reduced-motion: no-preference (§4.7, §5.1 #6) */
 
 /* == block:hover (P4-06) == */
 @media (prefers-reduced-motion: no-preference) {
-  /* Hover/focus colour changes (§4.7 rule 2). Under reduce: no transition, states change instantly. */
-  .button {
-    transition:
-      color var(--dur-fast) var(--ease-out),
-      background-color var(--dur-fast) var(--ease-out),
-      box-shadow var(--dur-fast) var(--ease-out);
-  }
-
+  /* Hover/focus colour changes (§4.7 rule 2); under reduce they are instant */
+  .button,
   .card {
     transition:
       color var(--dur-fast) var(--ease-out),

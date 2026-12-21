@@ -1,8 +1,4 @@
-/*
- * sections.css: per-section composition (grid placement, spacing variations)
- * (architecture.md §5.1 #5). No new components.
- * Each task writes only inside its own block.
- */
+/* sections.css: per-section composition only, no new components (§5.1 #5) */
 
 /* == block:hero (P4-09) == */
 

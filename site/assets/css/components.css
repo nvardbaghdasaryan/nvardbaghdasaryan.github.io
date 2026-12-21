@@ -1,28 +1,18 @@
-/*
- * components.css: reusable components (architecture.md §5.1 #4).
- * No transitions or animations here (they live in motion.css).
- * Each task writes only inside its own block.
- */
+/* components.css: reusable components; no transitions, see motion.css (§5.1 #4) */
 
 /* == block:button-card-chip (P4-06) == */
 
-/*
- * Button: style the class, not the element (works on <a> and <button>).
- * Focus ring (signal outline) comes from base.css :focus-visible (§11).
- * Target size: min 44x44 CSS px (2.5.8, §11) = 2.75rem = space-7 minus space-1.
- * Border: 1px per P4-06 AC2; transparent on primary so both variants size
- * the same and the edge stays visible in forced-colors mode.
- */
+/* Button: 44x44 target (2.5.8, §11); transparent border keeps size and forced-colors edge */
 .button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  min-block-size: calc(var(--space-7) - var(--space-1));
-  min-inline-size: calc(var(--space-7) - var(--space-1));
+  min-block-size: var(--target-min);
+  min-inline-size: var(--target-min);
   padding-block: var(--space-2);
   padding-inline: var(--space-5);
-  border: 1px solid transparent;
+  border: var(--border-width) solid transparent;
   border-radius: var(--radius-md);
   background-color: transparent;
   color: var(--color-text);
@@ -62,10 +52,10 @@
   color: var(--color-text);
 }
 
-/* Card: text on surface-2 15.15:1 (§4.2). Border is decorative. */
+/* Card: text on surface-2 15.15:1 (§4.2); border decorative */
 .card {
   padding: var(--space-5);
-  border: 1px solid var(--color-border);
+  border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-lg);
   background-color: var(--color-surface-2);
   color: var(--color-text);
@@ -86,7 +76,7 @@
   color: var(--color-text);
 }
 
-/* Chips: list wraps on narrow screens. text on accent-tint 15.20:1 (§4.2). */
+/* Chips: static labels, text on accent-tint 15.20:1; border decorative 1.87:1 (§4.2) */
 .chip-list {
   display: flex;
   flex-wrap: wrap;
@@ -100,6 +90,7 @@
   display: inline-block;
   padding-block: var(--space-1);
   padding-inline: var(--space-3);
+  border: var(--border-width) solid var(--color-border-accent);
   border-radius: var(--radius-sm);
   background-color: var(--color-accent-tint);
   color: var(--color-text); /* never --color-text-subtle on tint (§4.1) */
@@ -113,12 +104,12 @@
 
 /* == block:nav-toggle (P4-07) == */
 
-/* Nav links: 44px tall targets (2.5.8). muted on bg 9.02:1, text on bg 17.65:1 (§4.2). */
+/* Nav links: 44 px targets (2.5.8); muted on bg 9.02:1, text on bg 17.65:1 (§4.2) */
 .site-nav__link {
   position: relative;
   display: inline-flex;
   align-items: center;
-  min-block-size: calc(var(--space-7) - var(--space-1));
+  min-block-size: var(--target-min);
   padding-inline: var(--space-3);
   border-radius: var(--radius-sm);
   color: var(--color-text-muted);
@@ -133,7 +124,7 @@
   color: var(--color-text);
 }
 
-/* Contact: primary button in pill form (AC2). Same specificity as .button, later in file. */
+/* Contact pill: same specificity as .button, so it must stay later in the file */
 .site-nav__cta {
   position: relative;
   margin-inline-start: var(--space-2);
@@ -143,8 +134,7 @@
   white-space: nowrap;
 }
 
-/* Current section (set by P4-22): brighter text plus an underline bar, so it
-   is not color alone (1.4.1). On the Contact pill the bar sits below the pill. */
+/* Current section (P4-22): brighter text plus a bar, not color alone (1.4.1) */
 .site-nav__link[aria-current="true"] {
   color: var(--color-text);
 }
@@ -159,23 +149,20 @@
   background-color: var(--color-accent);
 }
 
-/* Selector must beat .site-nav a[aria-current]::after (0,2,2); this is (0,3,2).
-   The pill keeps its on-accent text (on-accent on accent 7.06:1); the accent bar
-   below the pill on bg (7.06:1) is the non-color cue. */
+/* (0,3,2) beats (0,2,2); bar below the pill: accent on bg 7.06:1, pill text 7.06:1 */
 .site-nav a.site-nav__cta[aria-current="true"]::after {
   inset-block-end: calc(-1 * var(--space-2));
 }
 
-/* Menu toggle: hidden in HTML; nav.js (P4-21) reveals it below 64em.
-   Icon (text) on bg 17.65:1 (§4.2). [hidden] must win over display. */
+/* Menu toggle, shown by nav.js below 64em (P4-21); icon on bg 17.65:1 (§4.2) */
 .nav-toggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  inline-size: calc(var(--space-7) - var(--space-1));
-  block-size: calc(var(--space-7) - var(--space-1));
+  inline-size: var(--target-min);
+  block-size: var(--target-min);
   padding: 0;
-  border: 1px solid var(--color-border-strong);
+  border: var(--border-width) solid var(--color-border-strong);
   border-radius: var(--radius-md);
   background-color: transparent;
   color: var(--color-text);
@@ -186,6 +173,7 @@
   background-color: var(--color-surface-2);
 }
 
+/* [hidden] must win over display: inline-flex */
 .nav-toggle[hidden] {
   display: none;
 }
@@ -201,8 +189,7 @@
   }
 }
 
-/* Disclosure panel (JS only, below 64em). Collapsed: list hidden.
-   Expanded: full-width panel under the header. P4-21 animates it in motion.css. */
+/* Disclosure panel (JS only, below 64em): full-width under the header when expanded */
 @media (max-width: 63.99em) {
   .is-enhanced .site-nav__list {
     display: none;
@@ -220,7 +207,7 @@
     margin: 0;
     padding: var(--space-4) var(--gutter) var(--space-5);
     overflow: visible;
-    border-block-end: 1px solid var(--color-border);
+    border-block-end: var(--border-width) solid var(--color-border);
     background-color: var(--color-surface-2); /* text 15.15:1, muted 7.74:1 (§4.2) */
     box-shadow: var(--shadow-2);
   }

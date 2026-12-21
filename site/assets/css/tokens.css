@@ -1,8 +1,4 @@
-/*
- * tokens.css: design tokens. :root custom properties only (architecture.md §4, §5.1 #1).
- * Palette: Option A "Ultraviolet Signal" (gate G1). No selectors other than :root.
- * Owner: whole file P4-02.
- */
+/* tokens.css: :root custom properties only, palette A "Ultraviolet Signal" (§4, §5.1 #1) */
 
 /* == block:tokens (P4-02) == */
 :root {
@@ -12,6 +8,7 @@
   --color-surface-2: #1A1E27;
   --color-border: #262B36;
   --color-border-strong: #3A4150;
+  --color-border-accent: #494377; /* chip border, decorative 1.87:1 on surface-2 (§4.2) */
   --color-text: #F2F4F8;
   --color-text-muted: #A9B1C1;
   --color-text-subtle: #828A9C; /* dates/captions only; never on --color-accent-tint */
@@ -85,9 +82,8 @@
   --shadow-1: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 8px 24px rgb(0 0 0 / 0.40);
   --shadow-2: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 16px 40px rgb(0 0 0 / 0.50);
   --shadow-glow: 0 0 0 1px rgb(var(--accent-rgb) / 0.45), 0 8px 32px rgb(var(--accent-rgb) / 0.25);
-  --focus-ring-width: 2px; /* §4.2: signal focus ring, 2px */
 
-  /* -- 4.7 Motion (used only inside prefers-reduced-motion: no-preference, in motion.css) -- */
+  /* -- 4.7 Motion (only inside prefers-reduced-motion: no-preference, motion.css) -- */
   --dur-fast: 150ms;
   --dur-base: 250ms;
   --dur-slow: 600ms;
@@ -97,9 +93,9 @@
   --reveal-distance: 16px;
 
   /* -- 4.8 Monogram "NB" -- */
-  --monogram-size: 7rem;       /* below 48em */
-  --monogram-size-md: 10rem;   /* at >= 48em */
-  --monogram-border: 2px;      /* gradient border width */
+  --monogram-size: 7rem; /* below 48em */
+  --monogram-size-md: 10rem; /* >= 48em */
+  --monogram-border: 2px; /* gradient border width */
   --monogram-fs: 2.75rem;
   --monogram-fs-md: 4rem;
   --monogram-tracking: -0.04em;
@@ -113,5 +109,13 @@
   --motif-cell: 48px;
   --motif-line-width: 1px;
   --motif-line: rgb(255 255 255 / 0.04);
+
+  /* -- 4.10 Sizing, border, focus, layers -- */
+  --target-min: 2.75rem; /* 44 px (2.5.8, §11) */
+  --border-width: 1px;
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 3px;
+  --z-header: 100;
+  --z-skip-link: 1000;
 }
 /* == /block:tokens == */
