@@ -69,7 +69,9 @@
 /* == /block:hero == */
 
 /* == block:about (P4-10) == */
-
+.about div > * + * {
+  margin-block-start: var(--space-5);
+}
 /* == /block:about == */
 
 /* == block:expertise (P4-11) == */

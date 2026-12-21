@@ -260,7 +260,21 @@
 /* == /block:monogram == */
 
 /* == block:facts (P4-10) == */
+.facts dt {
+  color: var(--color-text-muted);
+}
 
+.facts dd {
+  margin-block-end: var(--space-3);
+}
+
+@media (min-width: 48em) {
+  .facts {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: var(--space-5);
+  }
+}
 /* == /block:facts == */
 
 /* == block:timeline (P4-12) == */
