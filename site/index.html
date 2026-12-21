@@ -421,10 +421,60 @@
           <h2 class="section__title" id="how-built-title">How this site was built</h2>
         </header>
 
-        <!-- placeholder:relay (P4-17) -->
+        <p>This site was built in Claude Code by a team of 10 AI agents, each with one role in an 8-phase software delivery lifecycle. Nvard approves every phase gate, and every wave of work passes three parallel reviews (code, security, and QA &amp; accessibility) before it is merged.</p>
+
+        <ol class="relay" data-js="relay" role="list" aria-label="Phases, agents and gates">
+          <li class="relay__node">
+            <div class="relay__phase"><b><span class="section__num">0</span> Discovery</b></div>
+            <div class="relay__agent">Product Owner</div>
+            <div class="relay__gate">Gate: Nvard</div>
+          </li>
+          <li class="relay__node">
+            <div class="relay__phase"><b><span class="section__num">1</span> Architecture</b></div>
+            <div class="relay__agent">Solution Architect</div>
+            <div class="relay__gate">Gate: Nvard</div>
+          </li>
+          <li class="relay__node">
+            <div class="relay__phase"><b><span class="section__num">2</span> Requirements</b></div>
+            <div class="relay__agent">Business Analyst</div>
+            <div class="relay__gate">Gate: Nvard</div>
+          </li>
+          <li class="relay__node">
+            <div class="relay__phase"><b><span class="section__num">3</span> Planning</b></div>
+            <div class="relay__agent">Program Manager</div>
+            <div class="relay__gate">Gate: Nvard</div>
+          </li>
+          <li class="relay__node">
+            <div class="relay__phase"><b><span class="section__num">4</span> Build</b></div>
+            <div class="relay__agent">Coding Agent</div>
+            <div class="relay__gate">Next: 3 parallel reviews</div>
+          </li>
+          <li class="relay__node">
+            <div class="relay__phase"><b><span class="section__num">5</span> Verify</b></div>
+            <div class="relay__agent">Code Reviewer</div>
+            <div class="relay__agent">Security Reviewer</div>
+            <div class="relay__agent">QA &amp; Accessibility</div>
+            <div class="relay__gate">Gate: Nvard</div>
+          </li>
+          <li class="relay__node">
+            <div class="relay__phase"><b><span class="section__num">6</span> Release</b></div>
+            <div class="relay__agent">CI/CD Integration Agent</div>
+            <div class="relay__gate">Gate: Nvard</div>
+          </li>
+          <li class="relay__node">
+            <div class="relay__phase"><b><span class="section__num">7</span> Report</b></div>
+            <div class="relay__agent">Project Summary Agent</div>
+            <div class="relay__gate">Gate: Nvard</div>
+          </li>
+        </ol>
 
         <!-- region:stats (P4-18) -->
         <!-- /region:stats -->
+
+        <p class="project-card__links">
+          <a class="button button--ghost" href="https://github.com/nvardbaghdasaryan/nvardbaghdasaryan.github.io">View the repository on GitHub</a>
+          <a class="button button--ghost" href="https://github.com/nvardbaghdasaryan/nvardbaghdasaryan.github.io/blob/main/docs/task-log.md">See the full task log</a>
+        </p>
 
       </div>
     </section>
