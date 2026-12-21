@@ -121,3 +121,34 @@ GATE | Architecture amendments A1–A7 (post Sprint 1) | APPROVED | 2026-12-21 |
 2026-12-21 | WAVE 2a0 | CODE REVIEW | code-reviewer | P4-39 PASS; m1 (2.4.11 ref dropped from header-nav comment) → fix with P4-21; m2 multi-line comments in block primitives → later trim. JS on/off identical screenshots expected (JS modules are no-op stubs until Sprint 3)
 2026-12-21 | WAVE 2a0 | QA REVIEW | qa-accessibility | P4-39 PASS; anchors 79.5–80.4px (was 143–144) at 320/768/1440 JS on/off; screenshots byte-identical; chip 1.87:1; 0 errors; 16 requests. N1 skip link at ≥64em lands at 64px (geometry); N2 chips +2px may wrap more at 320
 2026-12-21 | P4-39 | IN REVIEW → DONE | program-manager | 3/3 PASS
+2026-12-21 | P4-09 | TODO → IN PROGRESS | coding-agent | wave 2a (batch 1 of 2)
+2026-12-21 | P4-10 | TODO → IN PROGRESS | coding-agent | wave 2a (batch 1 of 2)
+2026-12-21 | P4-11 | TODO → IN PROGRESS | coding-agent | wave 2a (batch 1 of 2)
+2026-12-21 | P4-12 | TODO → IN PROGRESS | coding-agent | wave 2a (batch 1 of 2)
+2026-12-21 | P4-11 | IN PROGRESS → IN REVIEW | coding-agent | 3 cards, chips from E27/E5/E30 only, 0 B CSS; AC8 chip selection (12 of 16 E27 delivery items) → Nvard at Sprint 2 review; 768px third card alone on row 2 (noted)
+2026-12-21 | P4-13 | TODO → IN PROGRESS | coding-agent | wave 2a (batch 2)
+2026-12-21 | P4-10 | IN PROGRESS → IN REVIEW | coding-agent | h2 + 3 paragraphs (102 words) + dl facts; E1 wording verified by PM against evidence; CSS +291 B vs 250 B allowance. PM decisions: accept +41 B (§8.2 20% rule); P4-10 AC2 "completed course" wording superseded by brief D5 (skills only) — spec note to be added by BA; AC7 copy approval → Nvard at Sprint 2 review
+2026-12-21 | P4-14 | TODO → IN PROGRESS | coding-agent | wave 2a (batch 2)
+2026-12-21 | P4-12 | IN PROGRESS → IN REVIEW | coding-agent | 6 roles, 16 bullets (Microsoft E1,E2,E4,E5; no E3/7.5), Education dl (E28); CSS +733 B vs 650 B. PM decisions: accept +83 B (§8.2 20% rule); no timeline dots (saves ~265 B); rail at list edge OK; role titles/dates trace to the evidence file's Roles headings (no E-ID) — reviewers note; Education h3 accepted; AC10 wording → Nvard at Sprint 2 review
+2026-12-21 | P4-14 | IN PROGRESS → IN REVIEW | coding-agent | What I use (E5, E27, E30) + Skills I've gained (9 E29 chips, no course); CSS +100 B = allowance. Open for Nvard: 'at Microsoft' in E5 item, 'social content' wording, Make.com/Claude Code repeated in Expertise card. Architecture §3.3 line still says 'What I studied' → Architect to align with post-gate note
+2026-12-21 | P4-13 | IN PROGRESS → IN REVIEW | coding-agent | 2 cards: E32 platform (no link/metrics/plugin names) + this portfolio (→ #how-built, repo link pending P4-36); CSS +241 B ≤ 250. Open for Nvard: 'reviewed pull requests' vs 'reviewed merges' wording (local merges until remote); E30 tag on card 2 for reviewers
+2026-12-21 | P4-09 | IN PROGRESS → IN REVIEW | coding-agent | hero: eyebrow, h1 name + D6 role, D6 sub-line, Email me + how-built CTAs, CSS monogram + grid motif; CSS +2,184 B vs 1,000 B. Deviations: name at fs-3xl×0.78 to stay one line (AC6 vs §4.3); halo as box-shadow (no negative z-index token)
+2026-12-21 | WAVE 2a | CSS BUDGET | program-manager | CSS total 25,048 B after wave 2a vs plan line 24,872 B (22,522 + 2,350 allowances): +176 B. Hero overran by 1,184 B, mostly absorbed by P4-39's 1,023 B unused reclaim. PM decision: accept; take 176 B from the 350 B PM reserve (reserve now 174 B); target 28,672 B and cap 30,720 B unchanged
+2026-12-21 | WAVE 2a | SECURITY REVIEW | security-reviewer | PASS all 6; private number 0 hits (42 revisions); S-2a-1 low: repo link 404 until P4-36 (check at Release); docs/ becomes public with the repo
+2026-12-21 | WAVE 2a | CODE REVIEW | code-reviewer | PASS P4-09, P4-10, P4-11, P4-12, P4-14; FAIL P4-13 M1 ('reviewed pull requests, never direct commits' untrue: no remote, 13 docs commits direct to main; site/ changes all via reviewed wave merges). Hero deviations accepted (name size token + halo/motif doc follow-ups m1–m3 → Architect); m4 hero minmax guard; content integrity clean across all 6 regions
+2026-12-21 | P4-13 | IN REVIEW → CHANGES REQUESTED | program-manager | M1: Nvard chose wording "Every build wave reaches the main branch only after all three review gates pass."
+2026-12-21 | P4-13 | CHANGES REQUESTED → IN REVIEW | coding-agent | M1 fixed with Nvard's wording; layout unchanged; guard PASS
+2026-12-21 | WAVE 2a | CODE RE-CHECK | code-reviewer | P4-13 PASS (M1 closed; claim verified against history). BA follow-ups queued: P4-13 AC4 'PR-only' wording, P4-10 AC2 course wording; Architect follow-ups: name-size token, §4.8 halo, §4.9 motif, §3.3 'What I studied'
+2026-12-21 | WAVE 2a | QA REVIEW | qa-accessibility | PASS P4-10, P4-11, P4-12, P4-13, P4-14; FAIL P4-09 D1 (hero CTAs wrap at exactly 768px, sub-pixel). D2 minor P4-12 timeline items capped at 65ch on desktop. 16 requests; ~120 KB first load; mobile LCP 744–900 ms, CLS 0; #contact landing re-check after P4-19
+2026-12-21 | P4-09 | IN REVIEW → CHANGES REQUESTED | program-manager | fix QA D1 + code-review m4 (minmax guard)
+2026-12-21 | P4-12 | IN REVIEW → IN REVIEW | program-manager | PM asks for QA D2 fix now (~35 B, within PM reserve)
+2026-12-21 | P4-12 | IN REVIEW | coding-agent | QA D2 fixed: timeline items full width from 64em, bullets still 65ch; +27 B (P4-12 total 760 B vs 650, +17%, within 20% rule; PM reserve unaffected)
+2026-12-21 | P4-09 | CHANGES REQUESTED → IN REVIEW | coding-agent | QA D1 fixed: 2fr/1fr from 48em, 7fr/5fr from 64em (AC6 ratio now from 64em — PM accepts, BA to update AC6 wording); minmax guards (m4); 1px sweep 320–1440 clean; +131 B from PM reserve (174 → 43 B)
+2026-12-21 | WAVE 2a | QA RE-CHECK | qa-accessibility | P4-09 PASS (no CTA wrap 480–1440 at 1px), P4-12 PASS (full-width timeline, bullets 65ch); whole-page regression clean; CSS 25,206 B (+158 B vs 25,048: P4-09 +131 from PM reserve, P4-12 +27 within its 20%)
+2026-12-21 | WAVE 2a | NOTE | program-manager | Security review predates P4-13 wording fix and P4-09/P4-12 CSS fixes (text and layout only, no new links/data/markup) — PM accepts without security re-run. Spec follow-ups for BA/Architect: P4-09 AC6 + §7 hero ratio (2fr/1fr 48–64em), P4-13 AC4, P4-10 AC2, name-size token, §4.8/§4.9/§3.3 wording
+2026-12-21 | P4-09 | IN REVIEW → DONE | program-manager | 3/3 PASS (after 1 fix round)
+2026-12-21 | P4-10 | IN REVIEW → DONE | program-manager | 3/3 PASS; copy approval at Sprint 2 review
+2026-12-21 | P4-11 | IN REVIEW → DONE | program-manager | 3/3 PASS; chip selection approval at Sprint 2 review
+2026-12-21 | P4-12 | IN REVIEW → DONE | program-manager | 3/3 PASS; bullets approval at Sprint 2 review
+2026-12-21 | P4-13 | IN REVIEW → DONE | program-manager | 3/3 PASS (after M1 fix with Nvard's wording)
+2026-12-21 | P4-14 | IN REVIEW → DONE | program-manager | 3/3 PASS; 3 wording questions at Sprint 2 review

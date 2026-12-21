@@ -222,17 +222,109 @@
 
 /* == block:monogram (P4-09) == */
 
+/* §4.8; halo is a box-shadow, since a ::before halo would need a raw z-index */
+.monogram {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: var(--monogram-size);
+  aspect-ratio: 1;
+  border: var(--monogram-border) solid transparent;
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(var(--color-surface-2), var(--color-surface-2)) padding-box,
+    var(--gradient-signal) border-box;
+  box-shadow: 0 0 var(--monogram-size) var(--monogram-halo);
+  font: var(--fw-bold) var(--monogram-fs) var(--font-display);
+  letter-spacing: var(--monogram-tracking);
+}
+
+.monogram::after {
+  content: "";
+  position: absolute;
+  inset: var(--node-inset) var(--node-inset) auto auto;
+  inline-size: var(--node-size);
+  aspect-ratio: 1;
+  border-radius: var(--radius-pill);
+  background: var(--color-signal);
+  box-shadow: var(--node-glow);
+}
+
+@media (min-width: 48em) {
+  .monogram {
+    inline-size: var(--monogram-size-md);
+    font-size: var(--monogram-fs-md);
+  }
+}
+
 /* == /block:monogram == */
 
 /* == block:facts (P4-10) == */
+.facts dt {
+  color: var(--color-text-muted);
+}
 
+.facts dd {
+  margin-block-end: var(--space-3);
+}
+
+@media (min-width: 48em) {
+  .facts {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: var(--space-5);
+  }
+}
 /* == /block:facts == */
 
 /* == block:timeline (P4-12) == */
+/* Rail decorative (AC8); subtle on surface 5.27:1 */
+.timeline {
+  display: grid;
+  gap: var(--space-7);
+  padding-inline-start: var(--space-5);
+  border-inline-start: var(--border-width) solid var(--color-border-strong);
+}
 
+.timeline__date {
+  color: var(--color-text-subtle);
+  font-size: var(--fs-sm);
+}
+
+.timeline__points {
+  padding-inline-start: var(--space-5);
+  list-style: disc;
+}
+
+@media (min-width: 64em) {
+  .timeline__item {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    column-gap: var(--space-6);
+    max-inline-size: none;
+  }
+
+  .timeline__date {
+    grid-area: 1 / 1 / span 3;
+  }
+}
 /* == /block:timeline == */
 
 /* == block:project-card (P4-13) == */
+/* muted on surface-2 7.74:1 */
+.project-card__muted {
+  color: var(--color-text-muted);
+}
+
+.project-card > * + * {
+  margin-block-start: var(--space-4);
+}
+
+.project-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
 
 /* == /block:project-card == */
 
