@@ -79,7 +79,13 @@
 /* == /block:expertise == */
 
 /* == block:experience (P4-12) == */
+.experience__edu-title {
+  margin-block: var(--space-8) var(--space-3);
+}
 
+.experience__edu dt {
+  font-weight: var(--fw-semibold);
+}
 /* == /block:experience == */
 
 /* == block:projects (P4-13) == */

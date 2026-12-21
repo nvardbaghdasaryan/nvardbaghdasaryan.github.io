@@ -278,7 +278,36 @@
 /* == /block:facts == */
 
 /* == block:timeline (P4-12) == */
+/* Rail decorative (AC8); subtle on surface 5.27:1 */
+.timeline {
+  display: grid;
+  gap: var(--space-7);
+  padding-inline-start: var(--space-5);
+  border-inline-start: var(--border-width) solid var(--color-border-strong);
+}
 
+.timeline__date {
+  color: var(--color-text-subtle);
+  font-size: var(--fs-sm);
+}
+
+.timeline__points {
+  padding-inline-start: var(--space-5);
+  list-style: disc;
+}
+
+@media (min-width: 64em) {
+  .timeline__item {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    column-gap: var(--space-6);
+    max-inline-size: none;
+  }
+
+  .timeline__date {
+    grid-area: 1 / 1 / span 3;
+  }
+}
 /* == /block:timeline == */
 
 /* == block:project-card (P4-13) == */
