@@ -178,3 +178,13 @@ GATE | Architecture amendments A1–A7 (post Sprint 1) | APPROVED | 2026-12-21 |
 2026-12-21 | P4-19 | IN REVIEW → DONE | program-manager | 3/3 PASS; copy at Sprint 2 review
 2026-12-21 | P4-27 | IN REVIEW → DONE | program-manager | 3/3 PASS; og:image → P4-29
 2026-12-21 | P4-40 | IN REVIEW → DONE | program-manager | 3/3 PASS; wording at Sprint 2 review
+2026-12-21 | WAVE 2b | MERGED | cicd-integration | 7069768 into main (--no-ff, no remote yet); feature/wave-2c created
+2026-12-21 | P4-18 | TODO → IN PROGRESS | coding-agent | wave 2c
+2026-12-21 | P4-18 | DECISION | Nvard | stat label "Phase gates approved" → "Gates approved" (value 6 counts every GATE | APPROVED line: 4 phase gates + Sprint 1 review + architecture amendments); "Tasks done" stays 30 (includes P0-01..P3-01). ADR 0005 label to be amended by the Architect
+2026-12-21 | P4-18 | CSS BUDGET | program-manager | align-items:end granted: block 314 B vs 300 B, 14 B from PM reserve (43 → 29 B). CSS total 26,669 B
+2026-12-21 | P4-18 | IN PROGRESS → IN REVIEW | coding-agent | 6 stats (10/6/30/21/5/165 as of main 7069768, 2026-12-21), label "Gates approved", numbers aligned; block 314 B; no JS. Reviews start once the BA spec note lands
+2026-12-21 | WAVE 2c | REVIEWS STARTED | program-manager | P4-18 spec note landed; code, security, QA in parallel
+2026-12-21 | WAVE 2c | SECURITY REVIEW | security-reviewer | PASS P4-18; no findings above informational (count-source comment names only public items)
+2026-12-21 | WAVE 2c | CODE REVIEW | code-reviewer | PASS P4-18; stats independently recomputed at main 7069768 = page (10/6/30/21/5/165). m1: merge commit message must carry the ADR 0005 A3 commands (AC6, stands in for PR description); m2: rename --n → --stats-cols next time the block is touched
+2026-12-21 | WAVE 2c | QA REVIEW | qa-accessibility | PASS P4-18; 0 defects. 2/3/6 columns, numbers aligned, contrast ≥ 8.48:1, JS-off identical, 16 requests, ~134 KB. Notes: N2 h3/"As of" spacing → P4-30 if Nvard wants
+2026-12-21 | P4-18 | IN REVIEW → DONE | program-manager | 3/3 PASS; wording at Sprint 2 review
