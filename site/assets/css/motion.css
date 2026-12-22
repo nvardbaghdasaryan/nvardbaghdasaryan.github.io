@@ -74,13 +74,23 @@
 
 /* == block:hero-motion (P4-42) == */
 @media (prefers-reduced-motion: no-preference) {
-  /* Staggered entrance; then the hero drifts up and fades as it scrolls away */
+  /* Fallback: staggered entrance on load */
   .hero__inner > * { animation: reveal var(--dur-slow) var(--ease-out) both; }
   .hero__title { animation-delay: 120ms; }
   .hero__ctas { animation-delay: 300ms; }
-  @supports (animation-timeline: view()) {
-    .hero__inner { animation: hero-out linear both; animation-timeline: view(); animation-range: exit; }
-    @keyframes hero-out { to { opacity: 0; transform: translateY(-12%) scale(.94); } }
+
+  /* Scroll-driven: the hero pins and its lines appear one by one as you scroll */
+  @supports (animation-timeline: scroll()) {
+    .hero { min-block-size: 230svh; align-content: start; padding-block: 0; }
+    .hero__inner { position: sticky; top: var(--header-h); display: grid; align-content: center; min-block-size: calc(100svh - var(--header-h)); }
+    .hero__inner > :not(.hero__hello) { animation: hero-in linear both; animation-timeline: scroll(); }
+    .hero .hero__title { animation-range: 0 45vh; }
+    .hero .hero__ctas { animation-range: 40vh 90vh; }
+    .hero .hero__ctas:focus-within { animation: none; }
+    .hero .hero__cue { display: block; position: absolute; inset: auto 0 var(--space-6); margin: 0 auto; color: var(--color-text-subtle); font: var(--fs-xs) var(--font-mono); letter-spacing: var(--tracking-label); text-transform: uppercase; animation-name: hero-cue; animation-range: 0 20vh; }
+    .hero__cue::after { content: "↓"; display: block; }
+    @keyframes hero-in { from { opacity: 0; transform: translateY(3rem); filter: blur(8px); } }
+    @keyframes hero-cue { to { opacity: 0; } }
   }
 }
 

@@ -41,6 +41,10 @@
   color: var(--color-accent);
 }
 
+.hero__cue {
+  display: none;
+}
+
 .hero__ctas {
   display: flex;
   flex-wrap: wrap;
@@ -101,13 +105,6 @@
   margin-block-start: var(--space-7);
 }
 
-.experience__edu-title {
-  margin-block: var(--space-8) var(--space-3);
-}
-
-.experience__edu dt {
-  font-weight: var(--fw-semibold);
-}
 /* == /block:experience == */
 
 /* == block:projects (P4-13) == */
@@ -127,16 +124,66 @@
 /* == block:how-built (P4-17) == */
 /* == /block:how-built == */
 
-/* == block:contact (P4-19) == */
-.contact .section__header {
-  margin-block-end: calc(var(--space-7) - var(--grid-gap));
+/* == block:education (P4-43) == */
+.education__title {
+  margin-block: 0 var(--space-5);
 }
 
-.contact__email {
-  display: inline-flex;
-  min-block-size: var(--target-min);
+.degrees {
+  display: grid;
+  gap: var(--space-6);
+  list-style: none;
+}
+
+.degree {
+  padding-inline-start: var(--space-5);
+  border-inline-start: 2px solid var(--color-accent);
+}
+
+.degree > * {
+  margin: 0;
+}
+
+.degree__name {
   font-size: var(--fs-xl);
-  overflow-wrap: anywhere;
+}
+
+/* accent-strong on bg 9.6:1, subtle on bg 5.6:1 */
+.degree__school {
+  margin-block: var(--space-2);
+  color: var(--color-accent-strong);
+}
+
+.degree__years {
+  color: var(--color-text-subtle);
+  font-size: var(--fs-sm);
+}
+
+@media (min-width: 64em) {
+  .education__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-8);
+  }
+}
+/* == /block:education == */
+
+/* == block:contact (P4-19) == */
+.contact__inner {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-6);
+  text-align: center;
+}
+
+.contact .section__header {
+  margin: 0;
+}
+
+.contact__cta {
+  min-inline-size: min(100%, 18rem);
+  padding-block: var(--space-4);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-lg);
 }
 
 /* == /block:contact == */

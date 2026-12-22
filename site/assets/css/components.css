@@ -464,25 +464,114 @@
 /* == /block:stats == */
 
 /* == block:contact-links (P4-19) == */
-.contact-links svg {
-  inline-size: var(--space-5);
+/* Logo links: 44 px targets (2.5.8); muted on bg 9.02:1 */
+.contact-links {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-4);
+  list-style: none;
 }
 
-/* == /block:contact-links == */
-
-/* == block:copy-email (P4-19) == */
-/* Keeps its space: no shift when shown (§8) */
-.copy-email[hidden] {
-  visibility: hidden;
-}
-
-/* muted on bg 9.02:1 */
-.copy-email__status {
-  align-self: center;
+.contact-links__icon {
+  display: grid;
+  place-items: center;
+  inline-size: var(--target-min);
+  block-size: var(--target-min);
   color: var(--color-text-muted);
 }
 
-/* == /block:copy-email == */
+.contact-links__icon:hover {
+  color: var(--color-text);
+}
+
+.contact-links svg {
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  fill: currentColor;
+}
+/* == /block:contact-links == */
+
+/* == block:cert (P4-43) == */
+.certs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: var(--grid-gap);
+  list-style: none;
+}
+
+.cert {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: var(--space-2);
+  text-align: center;
+}
+
+.cert > * {
+  margin: 0;
+}
+
+.cert__emblem {
+  inline-size: 7.5rem;
+  margin-block-end: var(--space-3);
+  fill: var(--color-bg);
+  stroke-width: 2;
+}
+
+.cert__emblem polygon {
+  fill: none;
+}
+
+.cert__emblem--accent {
+  --tone: var(--color-accent);
+}
+
+.cert__emblem--signal {
+  --tone: var(--color-signal);
+}
+
+.cert__emblem :is(polygon, circle, ellipse) {
+  stroke: var(--tone);
+}
+
+.cert__emblem rect {
+  fill: var(--tone);
+}
+
+.cert__emblem text {
+  text-anchor: middle;
+  font-family: var(--font-mono);
+  font-weight: var(--fw-bold);
+  stroke: none;
+}
+
+.cert__glyph {
+  fill: var(--color-text);
+  font-size: 22px;
+}
+
+.cert__ribbon {
+  fill: var(--color-on-accent);
+  font-size: 8px;
+  letter-spacing: .08em;
+}
+
+.cert__atom {
+  fill: none;
+  stroke-width: 1.5;
+}
+
+/* muted on surface-2 7.74:1 */
+.cert__name {
+  font: var(--fw-medium) var(--fs-base) var(--font-mono);
+  letter-spacing: .04em;
+}
+
+.cert__meta {
+  color: var(--color-text-muted);
+  font-size: var(--fs-sm);
+}
+/* == /block:cert == */
 
 /* == block:scroll-progress (P4-26) == */
 .scroll-progress {
