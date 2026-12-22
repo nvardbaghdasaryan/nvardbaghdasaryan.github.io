@@ -19,6 +19,11 @@
 /* == /block:nav == */
 
 /* == block:reveal (P4-23) == */
+@media (prefers-reduced-motion: no-preference) {
+  .is-reveal-pending { opacity: 0; }
+  .is-revealed { animation: reveal var(--dur-slow) var(--ease-out); }
+  @keyframes reveal { from { opacity: 0; transform: translateY(var(--reveal-distance)); } }
+}
 
 /* == /block:reveal == */
 
