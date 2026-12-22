@@ -19,6 +19,7 @@
 /* Name is 9.7em wide: .78 keeps it on one line from 320 px (AC6) */
 .hero__name {
   font-size: calc(var(--fs-3xl) * .78);
+  overflow-wrap: anywhere;
 }
 
 .hero__role {
@@ -109,6 +110,10 @@
 /* == /block:how-built == */
 
 /* == block:contact (P4-19) == */
+.contact .section__header {
+  margin-block-end: calc(var(--space-7) - var(--grid-gap));
+}
+
 .contact__email {
   display: inline-flex;
   min-block-size: var(--target-min);

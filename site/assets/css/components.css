@@ -285,6 +285,7 @@
 /* Rail decorative (AC8); subtle on surface 5.27:1 */
 .timeline {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-7);
   padding-inline-start: var(--space-5);
   border-inline-start: var(--border-width) solid var(--color-border-strong);
