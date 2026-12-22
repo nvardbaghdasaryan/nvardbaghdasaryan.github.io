@@ -46,3 +46,5 @@ Email is the single primary conversion (G1), measured by counting messages with 
 **Decision (Nvard, brief D11).** Contact shows only an "Email me" button (mailto) plus GitHub and LinkedIn logo links. The address is no longer printed as text in Contact, and the "Copy email" button and `copy-email.js` are removed. The address still appears, unobfuscated, in `mailto:` links (hero, services, contact, footer) and in the JSON-LD, so the exposure assessment above is unchanged.
 
 **Consequence.** Visitors without a mail client cannot read the address off the page except from the link target. Accepted by Nvard.
+
+**Update 2026-12-22 (P4-45, Nvard):** the address is shown again as plain text in Contact ("or write to …") under the Email me button, as a fallback for visitors whose computer has no mail app for mailto links. Still no copy button and no JS.
