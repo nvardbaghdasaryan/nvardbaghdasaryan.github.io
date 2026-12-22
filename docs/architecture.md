@@ -462,7 +462,7 @@ Six `<link rel="stylesheet">` tags in `<head>`, in this order. Do not use `@impo
 | 5 | `sections.css` | Per-section composition: `.hero`, `.about`, `.expertise`, … (grid placement, spacing variations) | New components |
 | 6 | `motion.css` | Every `transition`/`animation`/`@keyframes`, reveal states, relay sequence, scroll progress, all inside `@media (prefers-reduced-motion: no-preference)` | Static styling. One accepted exception: the relay's lit look (glow and gradient connector), §6.4 (2026-12-22, B2) |
 
-CSS budget (amended 2026-12-21, R28): ≤ 28 KB (28,672 B) total uncompressed is the target. 30 KB (30,720 B) is the hard cap. Each remaining task has a byte allowance (§8.2).
+CSS budget (amended 2026-12-21, R28): ≤ 28 KB (28,672 B) total uncompressed is the target. 34 KB (34,816 B) is the hard cap (raised from 30 KB by Nvard on 2026-12-22, wave 4a). Each remaining task has a byte allowance (§8.2).
 
 Comment rule (from the Sprint 2 cleanup on): file headers are one line. A comment is one line of at most 100 characters and holds only what a reviewer needs on the spot: a contrast ratio, a WCAG SC, a § reference or a non-obvious "why". Rationale that already lives in this document or in a review report is not copied into CSS. Block markers (`/* == block:… == */`) stay, because they define file ownership.
 
@@ -610,7 +610,7 @@ QA test widths: 320, 375, 768, 1024, 1280, 1440, 1920. Also test 200% browser zo
 | Lighthouse SEO | 100 | ≥ 95 |
 | Total page weight (transfer, first load) | ≤ 200 KB | < 500 KB |
 | HTML (`index.html`, uncompressed) | ≤ 45 KB | 60 KB |
-| CSS total (uncompressed) | ≤ 28 KB (28,672 B), per-task allowances in §8.2 (amended 2026-12-21; was 20 KB) | 30 KB (30,720 B) |
+| CSS total (uncompressed) | ≤ 28 KB (28,672 B), per-task allowances in §8.2 (amended 2026-12-21; was 20 KB) | 34 KB (34,816 B), raised 2026-12-22 by Nvard (was 30 KB) |
 | JS total (uncompressed) | ≤ 8 KB | 15 KB |
 | Fonts (2 woff2) | ≤ 110 KB | 140 KB |
 | Images loaded by the page | ≤ 10 KB (favicon only; all other graphics are inline SVG/CSS) | 30 KB |
@@ -694,6 +694,8 @@ Rules:
 - Order of preference for P4-32 trims, from cheapest in risk: the comment rule in §5.1 applied to any multi-line comments added since wave 2a; B4; then reformatting decisions on `motion.css` (wave-3a m2), which add bytes and so come last. (B9 was in this list until it was dropped by the PM on 2026-12-22.)
 
 **Note 2026-12-22, after wave 3b.** CSS total after wave 3b: **29,202 B**. That is **530 B over** the 28,672 B target and **1,518 B under** the 30,720 B cap. Under rule 3 as amended today, the overrun from P4-30/P4-31 fixes is allowed. QA records it as a RAID issue, and P4-32 trims toward the target without undoing a fix.
+
+**Note 2026-12-22, wave 4a (Nvard decision).** Nvard's page redesign (P4-42 hero, About, Experience, Projects; P4-43 Education & Certifications, Contact) brings the CSS total to **33,541 B**. Nvard raised the hard cap from 30,720 B to **34,816 B (34 KB)**. The 28,672 B target stays as a guide. Over 34,816 B: QA FAIL, no merge. Headroom after wave 4a: 1,275 B.
 
 ---
 
