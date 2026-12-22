@@ -6,8 +6,8 @@ Personal portfolio of a Technical Program Manager and Applied AI Solution Builde
 
 This repository holds **two projects in one**:
 
-1. **The product:** a single-page portfolio website for Nvard Baghdasaryan, based in Yerevan, Armenia.
-2. **The process:** a full software development life cycle (SDLC: the steps from idea to release) run by a team of 10 AI agents in Claude Code. Nvard is the accountable human owner. She set the scope, made every content and design decision, and approved every phase gate. No phase started without her sign-off.
+1. **The product:** my single-page portfolio website.
+2. **The process:** a full software development life cycle (SDLC: the steps from idea to release) run by a team of 10 AI agents in Claude Code. I set the scope, made every content and design decision, and approved every phase gate. No phase started without my sign-off.
 
 The site is the deliverable. The way it was delivered is the case study: program management applied to an AI team.
 
@@ -15,7 +15,7 @@ The site is the deliverable. The way it was delivered is the case study: program
 
 ## 1. The portfolio
 
-**What it is.** A dark, single-page site that presents Nvard as a Technical Program Manager with Microsoft-scale delivery experience and as an Applied AI Solution Builder. Its main call to action is to email her.
+**What it is.** A dark, single-page site that presents me as a Technical Program Manager and as an Applied AI Solution Builder. Its main call to action is to email me.
 
 **Sections:** Hero · About me · Expertise · Experience · Projects · AI & Automation · Work with me · How this site was built · Education & Certifications · Let's talk (contact).
 
@@ -39,7 +39,7 @@ The site is the deliverable. The way it was delivered is the case study: program
 
 ## 2. The SDLC
 
-Nvard's team structure:
+My team structure:
 
 ```text
                  Nvard Baghdasaryan
@@ -61,11 +61,11 @@ Nvard's team structure:
                     Summary Agent
 ```
 
-Nvard is the Product Owner of record. The main Claude Code session acts as the Program Manager: it hands work to the other agents and records every handoff in the [task log](docs/task-log.md).
+I’m the Product Owner of record. The main Claude Code session acts as the Program Manager: it hands work to the other agents and records every handoff in the [task log](docs/task-log.md).
 
 ### Phases and gates
 
-A **gate** is a checkpoint at the end of a phase. Work stops until Nvard approves it, and each approval is a `GATE | … | APPROVED` line in the task log.
+A **gate** is a checkpoint at the end of a phase. Work stops until I approve it, and each approval is a `GATE | … | APPROVED` line in the task log.
 
 | Phase | Gate artifact |
 |---|---|
@@ -73,7 +73,7 @@ A **gate** is a checkpoint at the end of a phase. Work stops until Nvard approve
 | 1 Architecture | [Architecture](docs/architecture.md) + [ADRs](docs/adr/) (Architecture Decision Records) |
 | 2 Requirements | [Backlog](docs/backlog/README.md): one file per task, with Given/When/Then acceptance criteria |
 | 3 Planning | [Sprint plan](docs/sprint-plan.md) + [RAID log](docs/raid-log.md) (Risks, Assumptions, Issues, Dependencies) |
-| 4–5 Build + Verify | Per sprint: all tasks DONE, then a sprint review with Nvard |
+| 4–5 Build + Verify | Per sprint: all tasks DONE, then a sprint review with me |
 | 6 Release | Live site URL ([release checklist](docs/release-checklist.md)) |
 | 7 Report | README, CHANGELOG, final status report |
 
@@ -90,7 +90,7 @@ TODO → IN PROGRESS → IN REVIEW → (CHANGES REQUESTED ↺) → DONE
 
 **Definition of Done:** every acceptance criterion met; PASS from all three gates; merged through a pull request (never committed straight to `main`); task log updated.
 
-**Human in the loop.** Agents never decide scope, content or design on their own. Those decisions go to Nvard and are logged as `DECISION` lines. Agents also never create GitHub resources, push, or change settings without her explicit OK.
+**Human in the loop.** Agents never decide scope, content or design on their own. Those decisions come to me and are logged as `DECISION` lines. Agents also never create GitHub resources, push, or change settings without my explicit OK.
 
 **Content integrity.** Every career claim on the site traces to an evidence ID in a private, gitignored evidence file. Nothing may be invented: no metrics, employers, titles, dates or testimonials. Reviewers check this, and the evidence file is never committed.
 
@@ -100,7 +100,7 @@ TODO → IN PROGRESS → IN REVIEW → (CHANGES REQUESTED ↺) → DONE
 
 | # | Agent | Phase | What it does | Owns |
 |---|---|---|---|---|
-| 1 | [Product Owner](.claude/agents/product-owner.md) | 0 Discovery | Turns Nvard's interview answers into the product brief: vision, audience, goals, metrics, scope | `docs/product-brief.md` |
+| 1 | [Product Owner](.claude/agents/product-owner.md) | 0 Discovery | Turns my interview answers into the product brief: vision, audience, goals, metrics, scope | `docs/product-brief.md` |
 | 2 | [Solution Architect](.claude/agents/solution-architect.md) | 1 Architecture | Designs the technical blueprint (structure, design tokens, budgets) and records decisions as ADRs | `docs/architecture.md`, `docs/adr/` |
 | 3 | [Business Analyst](.claude/agents/business-analyst.md) | 2 Requirements | Breaks the brief and architecture into small, testable tasks with Given/When/Then criteria | `docs/backlog/` |
 | 4 | [Program Manager](.claude/agents/program-manager.md) | 3 Planning + all | Plans sprints and dependencies, assigns work, routes it through the gates, keeps the logs | sprint plan, task log, RAID log |
@@ -121,15 +121,15 @@ TODO → IN PROGRESS → IN REVIEW → (CHANGES REQUESTED ↺) → DONE
 |---|---|
 | 2026-12-19 | Sprint 0 (setup) done. Phases 0–3 approved: brief, architecture, backlog, sprint plan. Sprint 1 started |
 | 2026-12-21 | Sprint 1 review approved, plus architecture amendments. Sprint 2 built and approved |
-| 2026-12-22 | Sprint 3 approved. Nvard's redesign (wave 4a) and release prep. First push; site live |
+| 2026-12-22 | Sprint 3 approved. My redesign (wave 4a) and release prep. First push; site live |
 
 ### Sprints and waves
 
 - **Sprint 1, Foundation:** accessible page shell, design tokens, fonts, navigation, footer and the pull-request guard. 14 of 14 tasks DONE ([report](docs/status/sprint-1.md)).
 - **Sprint 2, Content:** every section filled with evidence-backed copy, readable without JavaScript. 13 of 13 tasks DONE ([report](docs/status/sprint-2.md)).
 - **Sprint 3, Interactivity & Quality:** mobile menu, scroll effects, the Agent Relay animation, share image, then full accessibility, responsive, performance and claim audits. 12 of 12 tasks DONE, none sent back ([report](docs/status/sprint-3.md)).
-- **Wave 4a and release prep:** Nvard reviewed the page and asked for a redesign of the hero, About, Experience and Projects, a new Education & Certifications section, and a simpler contact block. Two follow-up tasks covered the share image and an email fallback. All went through the same three gates.
-- **Release:** Nvard created the repository and set up GitHub Pages and branch protection. A privacy scan of every tracked file and all commits found no private data before the first push.
+- **Wave 4a and release prep:** I reviewed the page and asked for a redesign of the hero, About, Experience and Projects, a new Education & Certifications section, and a simpler contact block. Two follow-up tasks covered the share image and an email fallback. All went through the same three gates.
+- **Release:** I created the repository and set up GitHub Pages and branch protection. A privacy scan of every tracked file and all commits found no private data before the first push.
 
 ### Build stats
 
@@ -145,7 +145,7 @@ Counted on 2026-12-22 at `main` commit `30cc4bd`, using the commands in [ADR 000
 | Logged handoffs | 283 |
 | Commits in `main` history (`git rev-list --count main`) | 121 |
 
-One task was cancelled by Nvard's decision (P4-15). The release task (P4-36) stays open until the live checks are done.
+One task was cancelled by my decision (P4-15). The release task (P4-36) stays open until the live checks are done.
 
 ### What the review loop caught
 
@@ -154,7 +154,7 @@ Six times a task went back for changes:
 - **Pull-request guard (P4-38):** code review found a narrow case where the guard could let a file through. The reviewer passed it with a recommendation; the PM chose to fix it before merge.
 - **Header and navigation (P4-07, twice):** the name link in the header could take keyboard focus while off-screen (code review fail), then a current-section marker overlapped the Contact button (QA).
 - **Hero (P4-09):** a layout ratio defect found by QA, plus a code review fix.
-- **Projects (P4-13):** wording sent to Nvard, who chose the final sentence.
+- **Projects (P4-13):** wording sent to me, and I chose the final sentence.
 - **Redesign (P4-42):** internal tool names showed on the page against a brief decision. Code review failed it; it was fixed and re-reviewed.
 
 Every merged task ended with PASS from all three gates. Minor findings were fixed or logged.
@@ -172,14 +172,14 @@ From the latest QA reports ([wave 4a](docs/qa/wave-4a.md), [P4-45](docs/qa/P4-45
 | CLS (how much the page jumps while loading) | 0 | 0.01 cap |
 | LCP (time until the largest item appears) | about 0.6 s, measured in Sprint 3 before the redesign | 2.5 s cap |
 
-The CSS cap was raised by Nvard during the redesign (ADR 0008 decision, logged 2026-12-22).
+I raised the CSS cap during the redesign (ADR 0008 decision, logged 2026-12-22).
 
 ### Known, accepted limitations
 
 - At 200% text-only zoom on very small phones, the header name causes a little sideways scroll (RAID I5). All WCAG AA cases pass.
 - With JavaScript off on small screens, a focused nav link can sit partly under the edge fade (RAID I4). AA is met.
 - Under reduced motion, the Agent Relay shows without its glow. The mobile menu closes instantly.
-- Firefox and real phones were not tested by agents. Desktop Safari is covered by Nvard's manual checklist.
+- Firefox and real phones were not tested by agents. Desktop Safari is covered by my manual checklist.
 
 ### What's next
 
@@ -231,4 +231,4 @@ Then open http://127.0.0.1:8080/ in a browser.
 
 To get in touch, use the [contact section of the site](https://nvardbaghdasaryan.github.io/#contact).
 
-The site content, career details and wording are Nvard Baghdasaryan's own.
+The site content, career details and wording are my own.
