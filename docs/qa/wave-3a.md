@@ -10,7 +10,7 @@
   - A frozen copy of the working-tree `site/`, served on port 9101. A copy of `main` (`git archive main site`) on port 9102 was used only for the byte comparison. Chrome's debugging port was 9510. Ports 8640 and 8765 were not used. Both servers and every browser were stopped at the end.
   - The repo's guard script `.github/scripts/pr-checks.sh`, run on the working tree. Result: PASS.
   - Lighthouse, the axe extension and the W3C validator were not run, because they are not approved (RAID I3). VoiceOver was not run (see P4-21 AC9). Nothing was sent to outside services, nothing was downloaded, and no external link was opened.
-- Scratch work is in `/private/tmp/claude-501/s/410462753836/scratchpad/qa-3a/`. The scripts are `t1.py` to `t10.py`, the output is in `t*.out` and the screenshots are in `shots/`.
+- Scratch work is in `<scratchpad>/qa-3a/`. The scripts are `t1.py` to `t10.py`, the output is in `t*.out` and the screenshots are in `shots/`.
 - This report is the only repo file I changed. Nothing was committed.
 
 ## Verdict

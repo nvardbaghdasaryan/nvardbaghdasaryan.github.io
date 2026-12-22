@@ -10,7 +10,7 @@
   - A WCAG contrast function.
   - Threaded local HTTP servers on ports 8823 and 8824.
   - Lighthouse was not run because it is not approved.
-- Scratch work is in `/private/tmp/claude-501/s/410462753836/scratchpad/qa-1d/`. It holds the scripts `t1.py` to `t9.py` and the screenshots in `shots/`.
+- Scratch work is in `<scratchpad>/qa-1d/`. It holds the scripts `t1.py` to `t9.py` and the screenshots in `shots/`.
 - Two frozen copies were tested:
   - **v1** (`qa-1d/site/`) is the tree as it stood when this review started.
   - **v2** (`qa-1d/site-v2/`) is the tree after the Coding Agent's fix for code-review M-07.1, which landed during this review. It changes `layout.css` lines 161-177 (a `:has()` pin) and the footer comment and token in `index.html`/`layout.css`. `components.css` is unchanged between v1 and v2. At the end of the review, v2 was byte-identical to the repo `site/`.

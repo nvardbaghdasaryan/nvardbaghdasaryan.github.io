@@ -18,7 +18,7 @@ No defects at Blocker, High or Medium severity. Four low or info observations ar
 ## Environment and method
 
 - Server: `python3 -m http.server 8731 --bind 127.0.0.1 --directory site` (port 8765 was already in use).
-- Browser: Google Chrome, headless, driven through the DevTools protocol with a stdlib Python client (no npm). Scratch files are in `/private/tmp/claude-501/s/410462753836/scratchpad/qa/`.
+- Browser: Google Chrome, headless, driven through the DevTools protocol with a stdlib Python client (no npm). Scratch files are in `<scratchpad>/qa/`.
 - Offline HTML checks: a stdlib `html.parser` script for tag balance, duplicate ids, heading outline, `aria-labelledby` targets and focus order. `xmllint --html` and `tidy` (2006) are HTML4-only. Their only errors are "Tag header/main/section/footer invalid", which are false positives for HTML5. No other errors.
 - Nothing was uploaded to any online service.
 
@@ -83,7 +83,7 @@ No defects at Blocker, High or Medium severity. Four low or info observations ar
 | 17 | AC8 no phone number in the workflow or script | PASS | No digit runs of 8 or more. `374` appears only inside the pattern and comments. |
 | 18 | AC7 evidence on real test branches, deleted afterward | DEFERRED | No GitHub remote yet (CLAUDE.md: waves merge locally until it exists). The local negative cases above are the interim evidence. Re-run on real branches after DEP-2 / P4-35. |
 
-Negative cases ran in throwaway git repos under `/private/tmp/claude-501/s/410462753836/scratchpad/neg/`. All numbers are fake.
+Negative cases ran in throwaway git repos under `<scratchpad>/neg/`. All numbers are fake.
 
 ## Observations (no task is sent back)
 

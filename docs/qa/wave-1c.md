@@ -11,7 +11,7 @@
   - A threaded local HTTP server on port 8817 with a listen backlog of 128.
   - The P4-38 fixture harness.
   - Lighthouse was not run because it is not approved.
-- Scratch work is in `/private/tmp/claude-501/s/410462753836/scratchpad/qa-1c/` (scripts, layout dumps, screenshots in `shots/`). A copy of `site/` was served from there. The throwaway demo page `qa-demo.html` exists only in that copy. No repo source files were modified, and the server and browsers were stopped at the end.
+- Scratch work is in `<scratchpad>/qa-1c/` (scripts, layout dumps, screenshots in `shots/`). A copy of `site/` was served from there. The throwaway demo page `qa-demo.html` exists only in that copy. No repo source files were modified, and the server and browsers were stopped at the end.
 
 ## Verdicts
 

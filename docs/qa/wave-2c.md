@@ -10,7 +10,7 @@
   - Two local servers, each on a frozen copy of the site. Port 8871 served **after** (a copy of the working-tree `site/`). Port 8872 served **before** (`git archive main site`). Ports 8640 and 8765 were not used. Both servers and every browser were stopped at the end.
   - The repo's guard script `.github/scripts/pr-checks.sh`, run on the working tree.
   - Lighthouse was not run because it is not approved. Nothing was sent to outside services and no external link was opened.
-- Scratch work is in `/private/tmp/claude-501/s/410462753836/scratchpad/qa-2c/`. It holds scripts `t1.py` to `t4.py`, their output in `t1.out`, `t2.out` and `t4.out`, and screenshots in `shots/`.
+- Scratch work is in `<scratchpad>/qa-2c/`. It holds scripts `t1.py` to `t4.py`, their output in `t1.out`, `t2.out` and `t4.out`, and screenshots in `shots/`.
 - The two frozen copies differ only in `index.html` and `components.css`.
 - This report is the only repo file I changed. Nothing was committed.
 

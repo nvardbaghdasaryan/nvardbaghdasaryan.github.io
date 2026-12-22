@@ -9,7 +9,7 @@
   - A Python PNG decoder for pixel reads, and a WCAG contrast function.
   - Two local servers on ports 8831 (`before`) and 8832 (`after`). Lighthouse was not run (not approved).
   - Nothing was sent to external services.
-- Scratch work is in `/private/tmp/claude-501/s/410462753836/scratchpad/qa-2a0/`: scripts `t1.py` to `t4.py`, raw output `t2.out`/`t3.out`, and screenshots in `shots/`.
+- Scratch work is in `<scratchpad>/qa-2a0/`: scripts `t1.py` to `t4.py`, raw output `t2.out`/`t3.out`, and screenshots in `shots/`.
 - Two frozen copies were tested:
   - **before** = `git archive main site`
   - **after** = a copy of the working-tree `site/`
