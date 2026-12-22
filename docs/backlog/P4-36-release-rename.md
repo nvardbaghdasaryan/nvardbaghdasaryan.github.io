@@ -1,5 +1,5 @@
 # P4-36: Release checklist, including the account and repository rename
-- Phase/Epic: 4 Build → 6 Release / E5 CI/CD | Priority (MoSCoW): Must | Estimate (S/M/L): M | Depends on: all Must tasks DONE; P4-35; **BLOCKED by DEP-2** (RAID D5: Nvard renames account `nanchik` → `nvardbaghdasaryan` and repo → `nvardbaghdasaryan.github.io`, D2/G3) | Status: TODO (BLOCKED)
+- Phase/Epic: 4 Build → 6 Release / E5 CI/CD | Priority (MoSCoW): Must | Estimate (S/M/L): M | Depends on: all Must tasks DONE; P4-35; **BLOCKED by DEP-2** (RAID D5: Nvard renames account `nanchik` → `nvardbaghdasaryan` and repo → `nvardbaghdasaryan.github.io`, D2/G3) | Status: TODO (account rename DEP-2 done 2026-12-21; now waits on D7, the repo creation and settings, see docs/release-checklist.md)
 
 ## User story
 As Nvard, I want a single, repeatable release checklist that covers the rename and verifies the live site, so that the launch URL is final and every link works on day one.
