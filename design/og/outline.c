@@ -16,6 +16,7 @@ static void apply(void *info, const CGPathElement *e){
   }
 }
 int main(int argc, char **argv){
+  if(argc<8){ fprintf(stderr,"usage: outline <fontfile> <wght> <size> <trackingEm> <x> <baselineY> <text>\n"); return 1; }
   CFURLRef url = CFURLCreateFromFileSystemRepresentation(NULL,(const UInt8*)argv[1],strlen(argv[1]),false);
   CFArrayRef descs = CTFontManagerCreateFontDescriptorsFromURL(url);
   if(!descs || CFArrayGetCount(descs)==0){ fprintf(stderr,"cannot load font\n"); return 1; }
@@ -36,7 +37,7 @@ int main(int argc, char **argv){
   CTLineRef line = CTLineCreateWithAttributedString(as);
   CFArrayRef runs = CTLineGetGlyphRuns(line);
   for(CFIndex r=0;r<CFArrayGetCount(runs);r++){
-    CTRunRef run = CFArrayGetValueAtIndex(runs,r); CFIndex n = CTRunGetGlyphCount(run);
+    CTRunRef run = CFArrayGetValueAtIndex(runs,r); CFIndex n = CTRunGetGlyphCount(run); if(n>512) n=512; /* clamp to the arrays below */
     CGGlyph g[512]; CGPoint p[512]; CTRunGetGlyphs(run,CFRangeMake(0,n),g); CTRunGetPositions(run,CFRangeMake(0,n),p);
     CTFontRef rf = CFDictionaryGetValue(CTRunGetAttributes(run),kCTFontAttributeName);
     for(CFIndex i=0;i<n;i++){ CGPathRef path = CTFontCreatePathForGlyph(rf,g[i],NULL); if(!path) continue; gx = ox+p[i].x; gy = oy; CGPathApply(path,NULL,apply); CGPathRelease(path); }
