@@ -220,3 +220,12 @@ GATE | Sprint 2 review | APPROVED | 2026-12-21 | Nvard | 13/13 tasks DONE, 39/39
 2026-12-22 | WAVE-3a | CODE REVIEW | code-reviewer | 8/8 PASS (docs/reviews/wave-3a.md). CSS 28,660 B, 16 requests, JS 8,389 B (over 8,192 target, under 15 KB cap). Minors: m1 JS over target → P4-32; m2 motion.css one-line rules → P4-32; m3 generic --i/--p names → Architect (with 2c m2); m4 relay lit look lives in motion.css (absent under reduced motion) → Architect records exception §6.4/§4.7; m5 relay deep-link check ignores 80 px padding (no fix); m6 design/og/ missing from architecture §2 tree → Architect; merge commit records method
 2026-12-22 | WAVE-3a | QA REVIEW | qa-accessibility | 8/8 PASS (docs/qa/wave-3a.md), 0 defects. 16 requests, CLS 0, 0 console/CSP errors, no overflow 320–1440 (JS on/off/reduced motion). P4-21 AC9 via accessibility tree (VoiceOver not run); Safari mask-image 15.4+ / @starting-style 17.5+ degrade safely, real Safari check → P4-30/31. O1 JS 8,389 B over 8,192 target → P4-32; O2 CSS headroom 12 B; N1–N4 cosmetic
 2026-12-22 | WAVE-3a | 3/3 GATES PASS → MERGE | program-manager | handed to cicd-integration: one commit per task, docs commit, --no-ff merge into main
+2026-12-22 | P4-25 | IN REVIEW → DONE | program-manager | 3/3 PASS; merged in 913baff (wave 3a)
+2026-12-22 | P4-41 | IN REVIEW → DONE | program-manager | 3/3 PASS; merged in 913baff (wave 3a)
+2026-12-22 | P4-29 | IN REVIEW → DONE | program-manager | 3/3 PASS; merged in 913baff (wave 3a)
+2026-12-22 | P4-23 | IN REVIEW → DONE | program-manager | 3/3 PASS; merged in 913baff (wave 3a)
+2026-12-22 | P4-24 | IN REVIEW → DONE | program-manager | 3/3 PASS; merged in 913baff (wave 3a)
+2026-12-22 | P4-21 | IN REVIEW → DONE | program-manager | 3/3 PASS; merged in 913baff (wave 3a)
+2026-12-22 | P4-22 | IN REVIEW → DONE | program-manager | 3/3 PASS; merged in 913baff (wave 3a)
+2026-12-22 | P4-26 | IN REVIEW → DONE | program-manager | 3/3 PASS; merged in 913baff (wave 3a)
+2026-12-22 | WAVE-3a | MERGED | cicd-integration | 8 task commits + docs commit 090748a, merge 913baff; pr-checks PASS; next: wave 3b (P4-30, P4-33)
