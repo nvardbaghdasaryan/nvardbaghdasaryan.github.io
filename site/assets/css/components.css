@@ -212,45 +212,6 @@
 
 /* == /block:nav-toggle == */
 
-/* == block:monogram (P4-09) == */
-
-/* §4.8; halo is a box-shadow, since a ::before halo would need a raw z-index */
-.monogram {
-  position: relative;
-  display: grid;
-  place-items: center;
-  inline-size: var(--monogram-size);
-  aspect-ratio: 1;
-  border: var(--monogram-border) solid transparent;
-  border-radius: var(--radius-lg);
-  background:
-    linear-gradient(var(--color-surface-2), var(--color-surface-2)) padding-box,
-    var(--gradient-signal) border-box;
-  box-shadow: 0 0 var(--monogram-size) var(--monogram-halo);
-  font: var(--fw-bold) var(--monogram-fs) var(--font-display);
-  letter-spacing: var(--monogram-tracking);
-}
-
-.monogram::after {
-  content: "";
-  position: absolute;
-  inset: var(--node-inset) var(--node-inset) auto auto;
-  inline-size: var(--node-size);
-  aspect-ratio: 1;
-  border-radius: var(--radius-pill);
-  background: var(--color-signal);
-  box-shadow: var(--node-glow);
-}
-
-@media (min-width: 48em) {
-  .monogram {
-    inline-size: var(--monogram-size-md);
-    font-size: var(--monogram-fs-md);
-  }
-}
-
-/* == /block:monogram == */
-
 /* == block:facts (P4-10) == */
 .facts dt {
   color: var(--color-text-muted);
@@ -304,11 +265,6 @@
 /* == /block:timeline == */
 
 /* == block:project-card (P4-13) == */
-/* muted on surface-2 7.74:1 */
-.project-card__muted {
-  color: var(--color-text-muted);
-}
-
 .project-card {
   display: flex;
   flex-flow: column;
@@ -322,8 +278,107 @@
 .project-card__links {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-3);
+  column-gap: var(--space-5);
   margin-block-start: auto;
+}
+
+/* accent-strong on surface-2 8.30:1 */
+.project-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-block-size: var(--target-min);
+  color: var(--color-accent-strong);
+  font-weight: var(--fw-semibold);
+  text-decoration-line: none;
+}
+
+.project-card__link:hover {
+  text-decoration-line: underline;
+}
+
+/* Window preview: decorative (aria-hidden), bleeds to the card edge */
+.window {
+  margin: calc(-1 * var(--space-5)) calc(-1 * var(--space-5)) 0;
+  border-block-end: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background-color: var(--color-bg);
+  color: var(--color-text-muted);
+  font: var(--fs-xs) / 1.6 var(--font-mono);
+  overflow: hidden;
+}
+
+.window p {
+  max-inline-size: none;
+  margin: 0;
+}
+
+.window__bar {
+  position: relative;
+  padding: var(--space-2) var(--space-9);
+  border-block-end: var(--border-width) solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text-subtle);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.window__bar::before {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto var(--space-4);
+  inline-size: var(--space-3);
+  aspect-ratio: 1;
+  translate: 0 -50%;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accent);
+  box-shadow: 1.25em 0 var(--color-signal), 2.5em 0 var(--color-border-strong);
+}
+
+.window__body {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+  min-block-size: 18rem;
+  padding: var(--space-4) var(--space-5);
+  overflow-wrap: anywhere;
+}
+
+.window__prompt,
+.window__ok {
+  color: var(--color-signal);
+}
+
+.window__dim {
+  color: var(--color-text-subtle);
+}
+
+.window__tree {
+  padding-inline-start: var(--space-4);
+  border-inline-start: var(--border-width) solid var(--color-border-strong);
+  color: var(--color-accent-strong);
+}
+
+.window__verdict b {
+  color: var(--color-accent);
+}
+
+/* Mono tags: accent-strong on surface-2 8.30:1; border decorative */
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  list-style: none;
+}
+
+.tag-list li {
+  padding: var(--space-1) var(--space-3);
+  border: var(--border-width) solid var(--color-border-accent);
+  border-radius: var(--radius-sm);
+  color: var(--color-accent-strong);
+  font: var(--fs-xs) var(--font-mono);
 }
 
 /* == /block:project-card == */

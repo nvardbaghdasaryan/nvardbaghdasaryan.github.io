@@ -71,3 +71,17 @@
 }
 
 /* == /block:scroll == */
+
+/* == block:hero-motion (P4-42) == */
+@media (prefers-reduced-motion: no-preference) {
+  /* Staggered entrance; then the hero drifts up and fades as it scrolls away */
+  .hero__inner > * { animation: reveal var(--dur-slow) var(--ease-out) both; }
+  .hero__title { animation-delay: 120ms; }
+  .hero__ctas { animation-delay: 300ms; }
+  @supports (animation-timeline: view()) {
+    .hero__inner { animation: hero-out linear both; animation-timeline: view(); animation-range: exit; }
+    @keyframes hero-out { to { opacity: 0; transform: translateY(-12%) scale(.94); } }
+  }
+}
+
+/* == /block:hero-motion == */
