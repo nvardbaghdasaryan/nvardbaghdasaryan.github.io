@@ -40,3 +40,22 @@ The quality bar in the brief (G5) is Lighthouse, not a request count or a byte c
 - Negative: there is little CSS headroom. 6,150 B is spread over 14 tasks plus a 350 B Reserve (RAID AR-9). Overruns are visible per task, because QA reports each task's delta.
 - Negative: the `main.js` → module import chain is a two-level request chain. If Lighthouse flags it, P4-32 may add `<link rel="modulepreload">` (no extra requests, allowed by the CSP).
 - Revisit if Lighthouse Performance (mobile) falls below 95 because of the request count, or if the CSS total passes 28,672 B before Sprint 3 ends.
+
+## Amendment 2026-12-22: accessibility fixes may exceed the CSS target, never the cap
+
+| Field | Value |
+|---|---|
+| Status | Accepted 2026-12-22 (Nvard) |
+| Related | architecture.md §8.2 (rule 3 and the 2026-12-22 note), §12 AR-11 |
+
+**Context.** After wave 3a the CSS total is 28,660 B, 12 B under the 28,672 B target. P4-26 used 446 B against its 300 B allowance, which Nvard accepted as is. Only 12 B remain of the 350 B Reserve held for the P4-30/P4-31 accessibility and QA fixes, which have not been sized yet. Under the original rule 3, any overrun of the target had to be trimmed back by P4-32, which could have put an accessibility fix in competition with bytes.
+
+**Decision.**
+1. CSS added by P4-30 and P4-31 fixes may take the total above 28,672 B.
+2. The 30,720 B hard cap is unchanged and is never exceeded. Above it: QA FAIL, no merge.
+3. QA still reports every task's delta and records any total above 28,672 B as a RAID issue. P4-32 trims toward the target where it can without undoing a fix, but reaching it again is not a merge or release condition.
+4. All other work keeps the original rule: it must fit the target or be trimmed back.
+
+**Alternatives considered.** Keep rule 3 unchanged (rejected: WCAG 2.2 AA is non-negotiable in `CLAUDE.md` §4, a byte target is a guard rail, and the brief's quality bar is Lighthouse, not bytes). Raise the target to a new number (rejected: the fixes are not sized yet, so any number would be a guess; the existing cap already bounds the risk).
+
+**Consequences.** Positive: no accessibility fix is blocked or weakened to save bytes. Negative: the shipped CSS may end slightly above the 28 KB target; at worst it reaches 30 KB uncompressed, about 7 KB gzipped, still far inside the page budget. Decision 4 of this ADR (Lighthouse decides when a budget and Lighthouse disagree) is unchanged.

@@ -6,9 +6,9 @@
 | Task | P1-01 |
 | Owner (agent) | Solution Architect |
 | Approver | Nvard Baghdasaryan |
-| Status | APPROVED 2026-12-19 by Nvard (Phase 1 gate). Amended 2026-12-21 after the Sprint 1 review (see below) |
-| Date | 2026-12-19 (amended 2026-12-21) |
-| Inputs | `CLAUDE.md`, `docs/product-brief.md` (APPROVED 2026-12-19), `docs/raid-log.md`, `docs/status/sprint-1.md`, Sprint 1 review decisions in `docs/task-log.md` (2026-12-21) |
+| Status | APPROVED 2026-12-19 by Nvard (Phase 1 gate). Amended 2026-12-21 after the Sprint 1 review, and 2026-12-22 with the wave 3a follow-ups (see below) |
+| Date | 2026-12-19 (amended 2026-12-21, 2026-12-22) |
+| Inputs | `CLAUDE.md`, `docs/product-brief.md` (APPROVED 2026-12-19), `docs/raid-log.md`, `docs/status/sprint-1.md`, Sprint 1 review decisions in `docs/task-log.md` (2026-12-21), code reviews `docs/reviews/wave-1a.md`, `wave-1b.md`, `wave-1d.md`, `wave-2a.md`, `wave-2b.md`, `wave-2c.md`, `wave-3a.md` |
 | ADRs | [0001](adr/0001-vanilla-stack-no-framework.md) · [0002](adr/0002-design-tokens-and-visual-identity.md) · [0003](adr/0003-hosting-and-deployment.md) · [0004](adr/0004-font-loading.md) · [0005](adr/0005-build-stats-data.md) · [0006](adr/0006-email-exposure-and-spam.md) · [0007](adr/0007-single-page-progressive-enhancement.md) · [0008](adr/0008-budget-revision-after-sprint-1.md) |
 
 Purpose: the Coding Agent should not have to make any design decision. If something is not covered here, the Coding Agent asks the PM before building it. It must not improvise.
@@ -30,6 +30,27 @@ Nvard approved these at the Sprint 1 review (`docs/task-log.md`, 2026-12-21). Th
 | A7 | New risks AR-9 and AR-10, and trade-offs AT-3 and AT-4 | §12 | |
 
 Implementation routing: A3, A4 and A5 are built by one **Sprint 2 cleanup task** in wave 2a (new; the PM assigns the ID). It merges before the section tasks, so they use the new tokens. A6 is built by P4-21 in Sprint 3. A1 and A2 are measured by QA at every wave and by P4-32.
+
+### Amendment 2026-12-22, wave 3a follow-ups
+
+Documentation only. **This amendment requires no change to `site/`.** It records decisions that were already made in reviews, aligns the text with what was built and accepted, and closes the open Architect follow-ups from the Sprint 1 and Sprint 2 code reviews. Items that would change CSS are marked **"later, P4-31/P4-32, only if bytes allow"**. They are optional cleanups, not requirements, because the CSS total after wave 3a is 28,660 B against the 28,672 B target (§8.2).
+
+| # | Change | Source | Sections | Changes CSS? |
+|---|---|---|---|---|
+| B1 | §2 tree lists `design/og/` (OG image generator, local only, not deployed), `tools/raster.py` and `.github/scripts/pr-checks.sh` | wave-3a m6; wave-1a (tools/, scripts/) | §2 | No |
+| B2 | Accepted exception: the relay's lit look (glow and gradient connector) lives in `motion.css`. Under reduced motion the final state is P4-17's accent border without glow (PM, 2026-12-22) | wave-3a m4 | §5.1, §6.4 | No |
+| B3 | Naming rule for component-local custom properties: `--<block>-<purpose>` (for example `--relay-i`). Renaming `--i`, `--p`, `--n` is optional | wave-3a m3; wave-2c m2 | §5.2 | Later, P4-32, only if bytes allow (about +93 B) |
+| B4 | Name-size token `--fs-name`, and removal of the dead `--monogram-halo-spread` token, as one tokens edit | wave-2a m1, m2 | §4.3, §4.8 | Later, P4-31/P4-32, only if bytes allow (net about −3 B) |
+| B5 | §4.8 halo described as built (box-shadow); §4.8/§4.9/§4.3 list the token names used in `tokens.css` | wave-2a m2; wave-1b F-02.1 | §4.3, §4.8 | No |
+| B6 | §4.9 motif described as built (conic grid plus radial overlay) | wave-2a m3 | §4.9 | No |
+| B7 | §3.3: AI row says "Skills I've gained"; evidence-comment placement and repo-process facts clarified | wave-2a m7, n3; wave-1d n-08.2 and P4-08 verdict | §3.3 | No |
+| B8 | §7: hero columns are 2fr/1fr from 48em and 7fr/5fr from 64em, as built and accepted | task log 2026-12-21 (wave 2a spec follow-ups) | §7 | No |
+| B9 | Shared row layout: the Contact reuse of `.chip-list` is accepted for v1. The optional `.cluster` cleanup is **dropped (PM 2026-12-22)**, because it changes visible gaps | wave-2b m2 | §5.2 | No (cleanup dropped) |
+| B10 | §9.1 check (4) names its exemptions (XML namespace URIs, `OFL.txt`) | wave-1a | §9.1 | No |
+| B11 | §8.2 dated note: P4-26 used 446 B of 300 B (accepted by Nvard 2026-12-22); total 28,660 B; P4-30/P4-31 fixes may exceed the 28,672 B target but never the 30,720 B cap | Nvard, 2026-12-22 | §8.2, rule 3; ADR 0008 amendment 2026-12-22 | No |
+| B12 | New risk AR-11 and trade-offs AT-5, AT-6 | this amendment | §12 | No |
+
+Nothing in B1–B12 changes an acceptance criterion that is already DONE. Reviewers and P4-30 should treat the accepted items (B2, B5, B6, B8, B9 "v1 as is", and the existing `--i`/`--p`/`--n` names) as closed and not raise them again.
 
 ---
 
@@ -60,11 +81,21 @@ Only `site/` is deployed. Docs, agent files and `private/` are never in the Page
 ├── CHANGELOG.md
 ├── .gitignore                      already ignores private/
 ├── .github/
-│   └── workflows/
-│       ├── pages.yml               deploy site/ to GitHub Pages on push to main
-│       └── checks.yml              PR guard: no private/, no phone pattern, no inline styles/scripts
+│   ├── workflows/
+│   │   ├── pages.yml               deploy site/ to GitHub Pages on push to main
+│   │   └── checks.yml              PR guard: no private/, no phone pattern, no inline styles/scripts
+│   └── scripts/
+│       └── pr-checks.sh            the checks.yml logic as a shell script, also runnable locally (§9.1)
 ├── design/                         source files, NOT deployed
-│   └── og-image.svg                source of the Open Graph image (§10.2)
+│   ├── og-image.svg                source of the Open Graph image, all text as paths (§10.2)
+│   └── og/                         OG image generator (P4-29), run locally by hand, not deployed
+│       ├── README.md               steps, inputs/outputs, content rule
+│       ├── outline.c               CoreText glyph outlines → SVG path data (compiled to a temp folder)
+│       ├── gen.py                  writes design/og-image.svg
+│       ├── png.py                  minimal PNG reader
+│       └── quant.py                256-colour quantizer → site/assets/img/og-image.png
+├── tools/                          local helper scripts, NOT deployed
+│   └── raster.py                   rasterizes the favicon.svg geometry to the PNG/ICO icons (stdlib Python)
 ├── docs/                           SDLC artifacts (public in the repo, not deployed)
 │   ├── architecture.md
 │   └── adr/0001 … 0008
@@ -101,6 +132,8 @@ Only `site/` is deployed. Docs, agent files and `private/` are never in the Page
 ```
 
 File naming: lowercase kebab-case, no spaces. There are no images of people in v1.
+
+Local tools (added 2026-12-22, B1): `design/og/` and `tools/` hold scripts that a person runs by hand to produce committed assets. They are not a build step in the sense of ADR 0001: nothing runs on deploy, and the deployed files are the reviewed, committed outputs. They use only what ships with macOS or the Xcode Command Line Tools plus a local Chrome (no npm, no downloads). They must never read `private/`, and their outputs follow the OG content rule in `design/og/README.md` (no email, no phone, no new claims).
 
 Out of scope for v1 (do not create): `404.html` (GitHub's default page is acceptable, see §12), `site.webmanifest`, service worker, a CV PDF (a Could item; the path `site/assets/docs/` is reserved for it).
 
@@ -154,14 +187,19 @@ Every section uses the same shell. Illustrative markup:
 
 Evidence comments: every block that contains a career claim has an HTML comment `<!-- evidence: E.. -->` right after it, so reviewers can audit G6. Comments contain only IDs, never private text.
 
+Evidence comments, clarified 2026-12-22 (B7):
+- **Placement.** "Right after it" means directly after the closing tag of the smallest element that holds the claim (an `li`, a `p`, a card's last element), at the same indent. One comment may cover a group of sibling items when they share the same IDs. Inside `<head>`, the comment sits directly after the tags it covers (description, OG, JSON-LD). A comment before the block is not a defect, but new work uses "after".
+- **Repo-process facts are not career claims.** Statements about this repository and how it was built (the footer build note, Projects card 2, `#how-built`, the build stats) trace to `CLAUDE.md`, `docs/task-log.md` and the git history, not to an E-ID. They need no evidence comment. If one is added, it may cite only an E-ID that is actually relevant (for example E30 for the use of Claude Code). Reviewers check these facts against the repo itself (ADR 0005), never against `private/`.
+- **Format.** IDs separated by a comma and a space (`E27, E5`). Existing comments without the space are not changed only for this.
+
 | Section | Contents and components | Heading |
 |---|---|---|
 | Hero `#top` | Eyebrow line (mono): "Yerevan, Armenia". `h1` with two spans: name (`hero__name`) and headline A1 (`hero__role`, "Applied AI Solution Builder" in the accent color). Sub-line paragraph. CTAs: primary `button--primary` "Email me" (mailto, ADR 0006) and ghost `button--ghost` "See how this site was built" → `#how-built`. Monogram (§4.8) on the right at ≥ 48em, above the text on mobile. Static background grid motif. | h1 |
 | About `#about` | 2–3 short paragraphs (≤ 120 words total). A fact list `dl.facts`: Based in / Experience / Focus / Open to (E31 wording "Open to …"). | h2 |
 | Expertise `#expertise` | 3 `card`s in a grid: Program delivery · Data & reporting · AI & automation tools. Each card has a `ul.chip-list` of skills (E27, E30). No proficiency bars or percentages. | h2, h3 per card |
 | Experience `#experience` | `ol.timeline` with 6 `li.timeline__item`s, newest first. Each item: role (h3), employer, `<time>` range, "Contract Based" tag on Microsoft. Microsoft and IDT get ≤ 4 bullets each. Digitain ×3 and Ucom get ≤ 2 bullets each. Education as a small `dl` at the end (E28). | h2, h3 per role |
-| Projects `#projects` | 2 `project-card`s: (1) Agentic Career Intelligence Platform: components and design principles, a "Private repository, walkthrough on request" note, no link (brief R5). (2) This portfolio: "10-agent AI SDLC", links to `#how-built` and to the public repo. | h2, h3 per card |
-| AI & Automation `#ai` | Two-column at ≥ 64em: left, "What I use" (Make.com, Claude Code, Copilot-based agents with E5 wording). Right, "What I studied" (course topics, E29; name/provider/date only once D5 is closed). | h2, h3 |
+| Projects `#projects` | 2 `project-card`s: (1) Agentic Career Intelligence Platform: components and design principles, plus a link to its public GitHub repository (brief D10, 2026-12-21; built by P4-40). Still no metrics and no plugin names, and nothing beyond what E32 supports. SUPERSEDED 2026-12-21 (D10): "a 'Private repository, walkthrough on request' note, no link (brief R5)". (2) This portfolio: "10-agent AI SDLC", links to `#how-built` and to the public repo. | h2, h3 per card |
+| AI & Automation `#ai` | Two-column at ≥ 64em: left, "What I use" (Make.com, Claude Code, Copilot-based agents with E5 wording; plus the E34 tools added by P4-41). Right, "Skills I've gained" (E29 skills as chips; no course name, provider or date, brief D5). Amended 2026-12-22 (B7); was "What I studied". | h2, h3 |
 | Work with me `#services` | 2 `service-card`s: AI SDLC implementation for companies · Websites and applications for businesses. Each has "What you get" (3 bullets) and a link "Email me about a project" (mailto with the project subject, ADR 0006). | h2, h3 |
 | How this site was built `#how-built` | (a) Intro of 2 sentences: 10 AI agents, Nvard approves every gate. (b) `ol.relay`: 8 phases with agent(s) and gate (§6.4, the signature effect). (c) `dl.stats`: 6 numbers plus "As of <time>" (ADR 0005). (d) Links to the repo and to `docs/task-log.md` on GitHub. | h2, h3 |
 | Contact `#contact` | Large heading, one sentence, the email address as visible text inside a mailto link, a "Copy email" button (JS only, `hidden` by default), LinkedIn and GitHub links with inline SVG icons and visible text. No phone (D1). | h2 |
@@ -184,6 +222,7 @@ html { scroll-padding-top: calc(var(--header-h) + var(--space-4)); } /* 64 + 16 
 - Result: the top edge of every anchor target lands 80 px from the top of the viewport. That is the 64 px pinned band plus a 16 px gap, at every width.
 - Below 64em the header has two rows (brand row, then nav row), but only the 64 px nav row stays pinned once the page scrolls. The brand row sticks above the viewport (P4-07 D1, accepted; kept with JS too, §6.2.1). So the pinned band is `--header-h` at every width, and one value is enough. The only time the full two-row header shows is when the brand link has focus (M-07.1 pin). Then the focused element is the brand itself, so nothing is obscured.
 - `scroll-behavior: smooth` stays in `motion.css` (§4.7). It does not change where a target lands.
+- P4-30's `html:has(.site-header :focus) { scroll-padding-top: 0 }` (added 2026-12-22) is part of this same mechanism, not a second offset. It sets the same property on the same element, and it can only lower the value to 0, only while focus is inside the header (which never needs the header offset), so the offset can never add up.
 
 ---
 
@@ -289,7 +328,8 @@ Type scale (fluid; min at 320 px, max at 1440 px):
 | `--fs-lg` | `clamp(1.125rem, 1.05rem + 0.4vw, 1.25rem)` | Lead paragraphs, hero sub-line |
 | `--fs-xl` | `clamp(1.25rem, 1.1rem + 0.8vw, 1.75rem)` | h3, `hero__role` |
 | `--fs-2xl` | `clamp(1.875rem, 1.5rem + 1.6vw, 2.75rem)` | h2 |
-| `--fs-3xl` | `clamp(2.25rem, 1.6rem + 3.4vw, 4.5rem)` | h1 name (36 px at 320 px fits "Baghdasaryan" without wrapping) |
+| `--fs-3xl` | `clamp(2.25rem, 1.6rem + 3.4vw, 4.5rem)` | Base `h1` size (`base.css`). Not used for the hero name, see `--fs-name` (amended 2026-12-22: the earlier note "36 px at 320 px fits 'Baghdasaryan'" was wrong for the full name on one line) |
+| `--fs-name` | `calc(var(--fs-3xl) * 0.78)` (≈ 28 px at 320 px, ≈ 56 px at 1440 px) | `.hero__name` (added 2026-12-22, B4). The full name is about 9.7 em wide, so 0.78 × `--fs-3xl` keeps it on one line from 320 px and inside the 2fr / 7fr hero column (P4-09 AC6, wave-2a m1). **Planned token, later, P4-31/P4-32, only if bytes allow.** Until then the same value stays inline in `sections.css` (accepted deviation) |
 | `--fs-stat` | `clamp(2rem, 1.6rem + 2vw, 3rem)` | Stats numbers |
 
 | Token | Value |
@@ -301,6 +341,11 @@ Type scale (fluid; min at 320 px, max at 1440 px):
 | `--tracking-tight` | -0.02em (display) |
 | `--tracking-label` | 0.08em (uppercase mono labels) |
 | `--measure` | 65ch (max width of prose) |
+| `--link-underline-offset` | 0.2em (documented 2026-12-22, B5; already in `tokens.css` since P4-02) |
+
+Why `--fs-name` is a `calc()` of `--fs-3xl` and not its own `clamp()`: it stays tied to the type scale, so a later change to `--fs-3xl` moves the name with it. The equivalent clamp would be `clamp(1.755rem, 1.248rem + 2.652vw, 3.51rem)`, which hides that relation and saves nothing.
+
+How to build B4 when bytes allow (one edit by the tokens owner, P4-31 or P4-32): add `--fs-name` to the 4.3 group in `tokens.css`, change `.hero__name` to `font-size: var(--fs-name)`, keep its one-line "why" comment, and in the same edit delete the dead `--monogram-halo-spread` (§4.8). Net change is about −3 B (+40 B token, −32 B dead token, −11 B in the rule). No visual change at any width; QA re-checks the name on one line at 320, 768, 1024 and 1440.
 
 Rules: body text is never below `--fs-base`. Links inside prose are underlined (`text-underline-offset: 0.2em`), so color is not the only signal (1.4.1). Use `font-variant-numeric: tabular-nums` on stats and dates.
 
@@ -358,7 +403,7 @@ On a dark UI, shadows are subtle. Depth comes mostly from surface steps.
 | `--reveal-distance` | 16px | translateY for reveal |
 
 Motion rules:
-1. Every `transition`, `animation` and `scroll-behavior: smooth` lives in `motion.css`, inside `@media (prefers-reduced-motion: no-preference)`. Under `reduce`, nothing moves, and all content and relay nodes appear in their final state.
+1. Every `transition`, `animation` and `scroll-behavior: smooth` lives in `motion.css`, inside `@media (prefers-reduced-motion: no-preference)`. Under `reduce`, nothing moves, and all content and relay nodes appear in their final state. (For the relay, that final state has no glow and no gradient connector: accepted exception, §6.4, 2026-12-22.)
 2. Animate only `opacity` and `transform` (and `background-color`/`color`/`box-shadow` for hover and lit states). Never animate layout properties.
 3. No autoplaying loops. The relay plays once. Nothing blinks or flashes more than 3 times per second.
 
@@ -372,12 +417,16 @@ Motion rules:
 | Fill | `--color-surface-2` with a 2 px gradient border (`--gradient-signal`), done with the `padding-box`/`border-box` double-background technique (no `border-image`, which ignores radius) |
 | Letters | "NB", `--font-display`, `--fw-bold`, 2.75rem / 4rem, letter-spacing -0.04em, `--color-text`, centered |
 | Node dot | 10 px circle, `--color-signal`, at top-right inset 12 px, with `box-shadow: 0 0 12px rgb(var(--signal-rgb) / 0.6)`. It echoes the agent "nodes" in the relay |
-| Halo | A radial gradient behind the tile, `rgb(var(--accent-rgb) / 0.18)` fading to transparent over 200% of tile size. Decorative |
+| Halo | Amended 2026-12-22 (B5), as built and accepted in wave 2a: a `box-shadow` on the tile, `0 0 var(--monogram-size) var(--monogram-halo)` (`--monogram-halo` = `rgb(var(--accent-rgb) / 0.18)`). Decorative, ink overflow only, so no layout or CLS effect. Why not a radial layer behind the tile: that needs a `::before` with `z-index: -1`, and §4.10 forbids raw z-index values. The blur stays 7rem at every width, so at ≥ 48em (10rem tile) the halo is about 1.7× the tile instead of 2×. **Accepted as is**: switching the blur to `--monogram-size-md` would cost bytes for a difference nobody sees. `--monogram-halo-spread` (200%) is now unused and is removed with B4 (§4.3), later, P4-31/P4-32, only if bytes allow. Was: "a radial gradient behind the tile, fading to transparent over 200% of tile size" |
 | Favicon | `img/favicon.svg`: a 32×32 viewBox, `--color-bg` rounded square (rx 7), "NB" drawn as **paths** (not `<text>`, because favicons cannot load webfonts). Geometric strokes on a 32-unit grid, stroke width 3.5, letters in the accent color, plus the signal dot at the top-right. `favicon.ico` (32×32) and `apple-touch-icon.png` (180×180, no transparency, bg color fill) are exported from the same SVG once, by hand |
+
+Token names (documented 2026-12-22, B5; in `tokens.css` group 4.8 since P4-02): `--monogram-size` 7rem, `--monogram-size-md` 10rem, `--monogram-border` 2px, `--monogram-fs` 2.75rem, `--monogram-fs-md` 4rem, `--monogram-tracking` -0.04em, `--node-size` 10px, `--node-inset` 12px, `--node-glow` `0 0 12px rgb(var(--signal-rgb) / 0.6)`, `--monogram-halo` `rgb(var(--accent-rgb) / 0.18)`. `--monogram-halo-spread` is dead (see Halo).
 
 ### 4.9 Background motif
 
-Hero only: a 48 px grid of 1 px lines in `rgb(255 255 255 / 0.04)`, made with two `linear-gradient`s, masked by a radial gradient so it fades out toward the edges. It is pure CSS, with no image request. It is static in every motion mode.
+Hero only: a 48 px grid of 1 px lines in `rgb(255 255 255 / 0.04)` that fades out toward the edges. It is pure CSS, with no image request. It is static in every motion mode.
+
+Technique (amended 2026-12-22, B6, as built and accepted in wave 2a): two background layers on `.hero`. The bottom layer is one `conic-gradient` tile of `--motif-cell` that draws a `--motif-line-width` line on two edges, so it repeats into the grid. The top layer is `radial-gradient(closest-side, transparent, var(--color-bg))`, which covers the grid toward the edges. The result is the same as the original "two `linear-gradient`s masked by a radial gradient", with one gradient fewer and no `mask-image`. Either technique is acceptable. Tokens: `--motif-cell` 48px, `--motif-line-width` 1px, `--motif-line` `rgb(255 255 255 / 0.04)`.
 
 ### 4.10 Sizing, border, focus and layer tokens (added 2026-12-21)
 
@@ -411,7 +460,7 @@ Six `<link rel="stylesheet">` tags in `<head>`, in this order. Do not use `@impo
 | 3 | `layout.css` | `.container`, `.section`, `.section__*`, `.grid` primitives, `.site-header`, `.site-nav` (layout only), `.site-footer` | Raw colors (tokens only) |
 | 4 | `components.css` | `.button`, `.card`, `.chip`, `.monogram`, `.timeline`, `.project-card`, `.service-card`, `.facts`, `.stats`, `.relay`, `.nav-toggle`, `.copy-email`, `.scroll-progress` | Transitions/animations |
 | 5 | `sections.css` | Per-section composition: `.hero`, `.about`, `.expertise`, … (grid placement, spacing variations) | New components |
-| 6 | `motion.css` | Every `transition`/`animation`/`@keyframes`, reveal states, relay sequence, scroll progress, all inside `@media (prefers-reduced-motion: no-preference)` | Static styling |
+| 6 | `motion.css` | Every `transition`/`animation`/`@keyframes`, reveal states, relay sequence, scroll progress, all inside `@media (prefers-reduced-motion: no-preference)` | Static styling. One accepted exception: the relay's lit look (glow and gradient connector), §6.4 (2026-12-22, B2) |
 
 CSS budget (amended 2026-12-21, R28): ≤ 28 KB (28,672 B) total uncompressed is the target. 30 KB (30,720 B) is the hard cap. Each remaining task has a byte allowance (§8.2).
 
@@ -433,6 +482,19 @@ Rules:
 - No IDs in selectors. No `!important` except inside `.u-visually-hidden`.
 - Keep specificity at a single class wherever possible.
 - When an ARIA attribute already expresses the state, style the ARIA attribute (`.nav-toggle[aria-expanded="true"]`) instead of adding a parallel class.
+
+**Component-local custom properties (added 2026-12-22, B3; wave-3a m3, wave-2c m2).** A custom property that is set and read inside one CSS block (not a design token) is named `--<block>-<purpose>`, kebab-case, for example `--relay-i` (step index), `--relay-play` (animation play state), `--stats-cols` (column count). Rules:
+- Never a bare one-letter or generic name (`--i`, `--p`, `--n`). Those can collide with another block's property through inheritance, and a reviewer cannot tell where they come from.
+- Never declared in `tokens.css`. Tokens are global design values (§4) and keep the `--<thing>` / `--<thing>-<property>` pattern from §4.10.
+- Set only in CSS (selectors such as `:nth-child()`, attribute states, media queries), never from HTML (§5.3, CSP).
+- Always read with a fallback when the property may be unset (`var(--relay-i, 0)`).
+
+Existing names that do not follow the rule: `--i` and `--p` (`motion.css` block `relay`, P4-24) and `--n` (`components.css` block `stats`, P4-18). **The rename is optional and not required now.** It is a P4-32 trim/cleanup item, later, only if bytes allow: it costs about +93 B (`--relay-i` about +48 B, `--relay-play` about +18 B, `--stats-cols` about +27 B), with no visual change. New code follows the rule from today.
+
+**Shared row layout (decided 2026-12-22, B9; wave-2b m2).** P4-19 uses `.chip-list` as a generic wrapping flex row in Contact (the copy-email `div` and `ul.contact-links`), and P4-17 reuses `.project-card__links` in `#how-built` (PM-accepted). Decision:
+- **v1: accepted as is.** Both borrowed classes are plain `display: flex; flex-wrap: wrap; gap` rows, so the reuse is visually correct and costs no bytes. No fix is required in P4-30 or P4-31.
+- **Dropped (PM 2026-12-22)**, because it changes visible gaps. The borrowed classes stay for v1, with no follow-up task. The text below is kept for the record only. Was: **Later, P4-32, only if bytes allow:** add one layout primitive `.cluster` to `layout.css` block `primitives` (`display: flex; flex-wrap: wrap; gap: var(--space-3)`, the same declarations as today's `.project-card__links`). Use it for the 3 `.project-card__links` rows and the 2 Contact rows, and delete the `.project-card__links` rule. `.chip-list` stays for chip lists only. CSS net is about −10 B, because the rule moves under a shorter name and none is added. Side effect: the Contact rows' gap goes from 8 px to 12 px, so QA checks Contact at 320, 768 and 1440 px. If that gap change is unwanted, skip the cleanup. Name rationale: `.cluster` is a block (§5.2), not a utility, so the "only two `.u-*` utilities" rule still holds.
+- Reviewers do not flag the two borrowed uses again. Any **new** cross-block reuse of a component class still needs PM acceptance.
 
 ### 5.3 CSP-driven CSS rules
 
@@ -507,6 +569,15 @@ A pipeline in `#how-built`: an ordered list of the 8 SDLC phases (0 Discovery to
 - Cost: about 1 KB JS. CSS ≤ 1.6 KB in total: P4-17 static ≤ 700 B, plus P4-24 motion ≤ 900 B (§8.2, amended 2026-12-21; was "about 2 KB"). It animates only `opacity`/`transform`/`box-shadow` on a handful of elements, once.
 - Anything beyond this spec (particles, loops, canvas) needs a new ADR (RAID R3).
 
+**Accepted exception: where the lit look lives (2026-12-22, B2; wave-3a m4; accepted by the PM 2026-12-22).** P4-24 put the lit look, `.relay__node { box-shadow: var(--shadow-glow) }` and the `--gradient-signal` connector on `.relay__node::before`, in `motion.css` block `relay`, inside `prefers-reduced-motion: no-preference`. Strictly, that is static styling, which §5.1 keeps out of `motion.css`. It is accepted and stays there. The final "lit" state therefore depends on the motion preference:
+
+| Mode | Final lit state |
+|---|---|
+| `no-preference` (with or without JS) | Accent border (P4-17), `--shadow-glow`, gradient connector, gate marker in `--color-signal` |
+| `reduce` (with or without JS) | P4-17's static look: 1 px `--color-accent` node border, 1 px accent connector (`border: inherit`), gate marker in `--color-signal`. No glow, no gradient |
+
+Why this is acceptable: the information (8 phases, agents, gates) is identical in both modes. The glow and gradient are decorative, and the reduced-motion look is the same complete static diagram P4-17 shipped and that passed review. Moving the two declarations into `components.css` would add bytes (the selectors would be repeated) when the reserve is nearly empty, for no user-facing gain. P4-30 does not flag it again. If the CSS is ever restructured with spare bytes, the two declarations may move to `components.css` block `relay`, so that both modes show the glow; that would be a visual change under `reduce` and needs QA.
+
 ### 6.5 Local development caveat (for the README)
 
 ES modules do not load from `file://` (the browser blocks them). Run a local static server from `site/`, for example `python3 -m http.server 8000 --directory site`, then open `http://localhost:8000`. Python ships with macOS, so nothing needs to be installed.
@@ -521,8 +592,8 @@ Mobile-first. Media queries use `em` (they respect user font size). Base styles 
 |---|---|---|
 | base | (none) 320 px+ | Single column. Header in two rows, with only the nav row pinned (§6.2.1). Nav row: a scrollable list with an edge fade plus Contact (no JS), or toggle plus Contact (JS). Monogram above the hero text. Stats 2-up. Relay vertical |
 | `sm` | `min-width: 30em` (480 px) | Hero CTAs side by side |
-| `md` | `min-width: 48em` (768 px) | Hero 2 columns (text 7fr, monogram 5fr). Expertise 2-up. Projects 2-up. Services 2-up. Stats 3-up |
-| `lg` | `min-width: 64em` (1024 px) | Inline nav (toggle hidden). Expertise 3-up. Timeline with a date column (11rem) plus content. AI & Automation 2 columns. Stats 6-up. Relay horizontal |
+| `md` | `min-width: 48em` (768 px) | Hero 2 columns (text 2fr, monogram 1fr; amended 2026-12-22, B8, as built and accepted in wave 2a, so the one-line name fits the text column). Expertise 2-up. Projects 2-up. Services 2-up. Stats 3-up |
+| `lg` | `min-width: 64em` (1024 px) | Inline nav (toggle hidden). Hero 2 columns at text 7fr, monogram 5fr. Expertise 3-up. Timeline with a date column (11rem) plus content. AI & Automation 2 columns. Stats 6-up. Relay horizontal |
 | `xl` | `min-width: 90em` (1440 px) | Container stays at 72rem, and the gutter grows. Type hits clamp maxima. No new layout |
 
 QA test widths: 320, 375, 768, 1024, 1280, 1440, 1920. Also test 200% browser zoom, text-only zoom (1.4.4), and reflow at 320 CSS px (1.4.10).
@@ -612,8 +683,17 @@ Starting point: **24,022 B** after Sprint 1 (QA wave 1d). Target: **28,672 B**.
 Rules:
 1. The reclaim comes from the comment rule in §5.1 and from shorter token references. For example, `var(--target-min)` replaces `calc(var(--space-7) - var(--space-1))` (20 B saved, about 9 times). It must not delete block markers, contrast or WCAG notes, or any rule. The cleanup task's AC is "CSS total ≤ 22,522 B, with no visual change at 320, 768 and 1440 px".
 2. A task may go up to 20% over its own allowance if the running total is still on or under its line in the table (an earlier task came in under). Beyond that, the PM may move bytes from the Reserve. If the Reserve is empty, the PM escalates to Nvard before merge.
-3. Above 28,672 B: QA raises it as a RAID issue, and P4-32 must trim back to the target. Above 30,720 B: QA FAIL, and the wave does not merge.
+3. Above 28,672 B: QA raises it as a RAID issue, and P4-32 must trim back to the target. Above 30,720 B: QA FAIL, and the wave does not merge. **Amended 2026-12-22 (Nvard):** accessibility and QA fixes made by P4-30 and P4-31 may take the total above 28,672 B. QA still records the overrun as a RAID issue, and P4-32 trims back toward the target where it can without removing a fix, but returning under 28,672 B is no longer a merge or release condition for those fixes. The 30,720 B hard cap is unchanged and is never exceeded (QA FAIL, no merge). Bytes added by anything other than a P4-30/P4-31 fix still follow the original rule.
 4. These allowances replace the "keep CSS small" guidance in individual backlog notes. P4-24 AC9 ("relay motion CSS ≤ ~2 KB") becomes ≤ 900 B.
+
+**Note 2026-12-22, after wave 3a (B11).**
+- P4-26 (scroll progress and smooth scroll) used **446 B against its 300 B allowance** (+146 B, beyond the 20% flex in rule 2). **Accepted as is by Nvard on 2026-12-22.** Together with earlier overruns, the running total ends 338 B above the P4-26 line (28,322 B), which is covered from the Reserve.
+- CSS total after wave 3a: **28,660 B** (QA figure of record). That is 12 B under the 28,672 B target and 2,060 B under the 30,720 B cap.
+- Reserve: **12 B left** of the 350 B held for P4-30/P4-31.
+- Headroom for the remaining work: P4-30/P4-31 accessibility and QA fixes may go above 28,672 B (rule 3 as amended today), up to 30,720 B. All other remaining work (P4-32 trims and the optional cleanups B3 and B4) should be byte-neutral or negative. B4 (about −3 B) qualifies. B3 (about +93 B) is done only if P4-32 frees the bytes first. B9 (`.cluster`, about −10 B) is **dropped (PM 2026-12-22)**, because it changes visible gaps.
+- Order of preference for P4-32 trims, from cheapest in risk: the comment rule in §5.1 applied to any multi-line comments added since wave 2a; B4; then reformatting decisions on `motion.css` (wave-3a m2), which add bytes and so come last. (B9 was in this list until it was dropped by the PM on 2026-12-22.)
+
+**Note 2026-12-22, after wave 3b.** CSS total after wave 3b: **29,202 B**. That is **530 B over** the 28,672 B target and **1,518 B under** the 30,720 B cap. Under rule 3 as amended today, the overrun from P4-30/P4-31 fixes is allowed. QA records it as a RAID issue, and P4-32 trims toward the target without undoing a fix.
 
 ---
 
@@ -626,7 +706,7 @@ Full rationale is in ADR 0003.
 | Workflow | Trigger | Steps |
 |---|---|---|
 | `pages.yml` | `push` to `main`, `workflow_dispatch` | checkout → configure-pages → upload-pages-artifact (`path: site`) → deploy-pages. Permissions: `contents: read`, `pages: write`, `id-token: write`. `concurrency: pages`, with `cancel-in-progress: false` |
-| `checks.yml` | `pull_request` to `main` | Shell-only guards (no npm): (1) fail if any tracked path starts with `private/`; (2) fail if `site/` contains `tel:` or the country-code pattern `\+374`; (3) fail if `site/**/*.html` contains `style="` or an inline `<script>` without `src` (except `type="application/ld+json"`); (4) fail if `site/` references `http://` |
+| `checks.yml` | `pull_request` to `main` | Shell-only guards (no npm), logic in `.github/scripts/pr-checks.sh` so it also runs locally: (1) fail if any tracked path starts with `private/`; (2) fail if `site/` contains `tel:` or the country-code pattern `\+374`; (3) fail if `site/**/*.html` contains `style="` or an inline `<script>` without `src` (except `type="application/ld+json"`); (4) fail if `site/` references `http://`. Exemptions to (4), documented 2026-12-22 (B10): exact XML namespace URIs used as the whole value of an `xmlns` / `xmlns:<prefix>` attribute (SVG, XLink, XHTML, XML, sitemap 0.9; they are identifiers, not fetched resources, and must stay `http://` by spec), and the file `site/assets/fonts/OFL.txt` (verbatim licence text) |
 
 Actions are pinned by full commit SHA, with the version in a comment (Security Reviewer checks). Repo settings: Pages source = "GitHub Actions". Branch protection on `main`: PR required, `checks.yml` must pass.
 
@@ -758,6 +838,9 @@ default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-sr
 | Risk | AR-9 (2026-12-21) | The CSS allowances (§8.2) are tight: 6,150 B for 14 tasks, and they rely on a 1,500 B reclaim. Hero, timeline and relay are the likely overruns | Per-task deltas in every QA wave report. 20% flex rule plus a 350 B Reserve. Hard cap 30 KB still leaves 2,048 B above the target. P4-32 trims if needed. Owners: QA, PM |
 | Risk | AR-10 (2026-12-21) | The §6.2.1 header change edits P4-07 code that is DONE (Contact moves out of the `ul`, and the one-row enhanced layout is removed). It could regress the M-07.1 brand-focus pin or the D1 `aria-current` bar on the CTA | P4-21 re-runs P4-07 AC7/AC8 and the M-07.1 check at 320, 768 and 1024. The PM routes write access to the `header` region and the `header-nav` block. Owner: PM |
 | Trade-off | AT-3 (2026-12-21) | The 80 px landing offset shows a 16 px strip of the previous section's background above the target section | Accepted. It is the approved "about 80 px" and keeps a visible gap under the header. The heading itself sits a further `--section-pad` lower |
+| Risk | AR-11 (2026-12-22) | The CSS Reserve is down to 12 B (total 28,660 B) before the P4-30/P4-31 accessibility fixes. Fixes will likely take the total above the 28,672 B target | Nvard allows P4-30/P4-31 fixes above the target, never above the 30,720 B cap (§8.2 rule 3, ADR 0008 amendment). 2,060 B of cap headroom remain. P4-32 trims toward the target with the byte-negative cleanup B4. (B9 `.cluster` was dropped by the PM on 2026-12-22, because it changes visible gaps.) Update after wave 3b: the total is 29,202 B, 530 B over the target and 1,518 B under the cap. Owners: QA (per-task deltas), PM |
+| Trade-off | AT-5 (2026-12-22) | The relay's glow and gradient connector live in `motion.css`, so under reduced motion the lit state has no glow (§6.4) | Accepted by the PM 2026-12-22. Same information in both modes; moving the rules would cost bytes |
+| Trade-off | AT-6 (2026-12-22) | Generic component-local names (`--i`, `--p`, `--n`) and the borrowed `.chip-list` / `.project-card__links` rows stay in v1 | The naming rule is documented (§5.2). The renames happen at P4-32 only if bytes allow. The `.cluster` cleanup was **dropped (PM 2026-12-22)**, because it changes visible gaps, so the borrowed rows stay |
 | Trade-off | AT-4 (2026-12-21) | The edge fade on the no-JS nav row is always present, even when the row is scrolled to its end | Accepted. Because of `padding-inline-end`, the fade then covers only empty padding. A scroll-state-aware fade would need a scroll-driven animation (more CSS, and motion rules) or JS (which the no-JS row cannot use) |
 
 ---
