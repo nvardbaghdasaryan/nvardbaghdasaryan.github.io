@@ -26,6 +26,6 @@ TMP="$(mktemp -d)"
 python3 design/og/quant.py "$TMP/og-raw.png" site/assets/img/og-image.png 256
 ```
 
-`quant.py` prints the palette size and the file size. Keep the PNG under 150 KB (P4-29 AC3); the current one is about 36 KB.
+`quant.py` prints the palette size and the file size. Keep the PNG under 150 KB (P4-29 AC3); the current one is about 27 KB.
 
-Content rule: the card shows only the name, headline A1 (E0, E33), the site address and the NB monogram. Never add an email, a phone number or new claims.
+Content rule: the card shows only the name, headline A1 (E0, E33), the "Hello, I’m" greeting and the site address, left-aligned (the NB monogram was removed in P4-44, 2026-12-22). Never add an email, a phone number or new claims.
