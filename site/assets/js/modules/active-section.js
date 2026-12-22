@@ -1,7 +1,4 @@
-// active-section.js: owned by P4-22 (architecture.md §6.2).
-// Marks the nav link of the section crossing the middle of the viewport
-// with aria-current="true". Sections without a nav link (hero, Expertise)
-// clear the mark. Attribute changes only, no motion (AC5).
+// active-section.js: P4-22 (§6.2). aria-current on the mid-viewport section's link; no motion (AC5).
 export function init(ctx) {
   if (!('IntersectionObserver' in window)) return; // AC3: silent no-op
 

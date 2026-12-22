@@ -1,7 +1,4 @@
-// main.js: the only JS orchestrator (P4-20, architecture.md §6.1).
-// Imports each enhancement module and calls its init(ctx) in its own
-// try/catch, so one failing module never breaks the others.
-// Content never depends on this file (ADR 0007).
+// main.js: the only orchestrator (P4-20, §6.1); one try/catch per module (ADR 0007).
 import * as nav from './modules/nav.js';
 import * as activeSection from './modules/active-section.js';
 import * as reveal from './modules/reveal.js';
