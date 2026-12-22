@@ -1,7 +1,7 @@
-"""Generate design/og-image.svg with all text outlined (P4-29). macOS only (CoreText via clang).
+"""Generate design/og-image.svg with all text outlined (P4-29, layout P4-44). macOS only (CoreText via clang).
 Usage (from the repo root): python3 design/og/gen.py
 Compiles outline.c into a temporary directory, reads the fonts from site/assets/fonts."""
-import os, subprocess, sys, tempfile
+import os, shutil, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 F = os.path.join(ROOT, "site", "assets", "fonts") + os.sep
@@ -14,15 +14,15 @@ SG, IN = F + "space-grotesk-latin-wght-normal.woff2", F + "inter-latin-wght-norm
 def path(font, w, size, track, x, y, text):
     r = subprocess.run([OUTLINE, font, str(w), str(size), str(track), str(x), str(y), text], capture_output=True, text=True, check=True)
     return r.stdout.strip()
-TX = 400
-nb = path(SG, 700, 96, -0.04, round(216 - 120.38 / 2, 2), 345.6, "NB")
-name = path(SG, 700, 64, -0.02, TX, 250, "Nvard Baghdasaryan")
-h1 = path(SG, 700, 32, -0.02, TX, 314, "Technical Program Manager &")
-h2 = path(SG, 700, 32, -0.02, TX, 356, "Applied AI Solution Builder")
-url = path(IN, 400, 24, 0, TX, 412, "nvardbaghdasaryan.github.io")
+TX = 96
+hello = path(IN, 500, 26, 0.02, TX, 232, "Hello, I’m")
+name = path(SG, 700, 84, -0.03, TX, 322, "Nvard Baghdasaryan")
+h1 = path(SG, 700, 40, -0.02, TX, 392, "Technical Program Manager &")
+h2 = path(SG, 700, 40, -0.02, TX, 444, "Applied AI Solution Builder")
+url = path(IN, 400, 24, 0, TX, 520, "nvardbaghdasaryan.github.io")
 svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <!-- P4-29 Open Graph image, architecture §10.2. Colors and sizes from §4 tokens (Option A). All text is outlined to paths
-       (Space Grotesk / Inter, OFL, from site/assets/fonts, via macOS CoreText). Content: name and headline A1 only. -->
+       (Space Grotesk / Inter, OFL, from site/assets/fonts, via macOS CoreText). Content: greeting, name, headline A1 and the site address only. -->
   <!-- evidence: E0, E33 -->
   <title>Nvard Baghdasaryan, Technical Program Manager &amp; Applied AI Solution Builder</title>
   <defs>
@@ -40,22 +40,18 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" view
       <stop offset="0" stop-color="#0B0D12" stop-opacity="0"/>
       <stop offset="1" stop-color="#0B0D12"/>
     </radialGradient>
-    <filter id="halo" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="120"/></filter>
-    <filter id="glow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="9"/></filter>
   </defs>
   <rect width="1200" height="630" fill="#0B0D12"/>
   <rect width="1200" height="630" fill="url(#grid)"/>
   <rect width="1200" height="630" fill="url(#fade)"/>
-  <!-- monogram tile (§4.8 at 1.5x: 240px, radius 24, 3px gradient border, 15px node) -->
-  <rect x="96" y="192" width="240" height="240" rx="24" fill="#9D8CFF" fill-opacity="0.18" filter="url(#halo)"/>
-  <rect x="96" y="192" width="240" height="240" rx="24" fill="url(#signal)"/>
-  <rect x="99" y="195" width="234" height="234" rx="21" fill="#1A1E27"/>
-  <path fill="#F2F4F8" d="{nb}"/>
-  <circle cx="310.5" cy="217.5" r="7.5" fill="#4FD8EB" fill-opacity="0.6" filter="url(#glow)"/>
-  <circle cx="310.5" cy="217.5" r="7.5" fill="#4FD8EB"/>
-  <!-- name: Space Grotesk Bold 64, the color-text token (17.65:1 on bg) -->
+  <!-- left-aligned layout (Nvard, 2026-12-22, P4-44; NB monogram removed with the wave 4a hero) -->
+  <!-- 64x4 gradient-signal accent line above the greeting -->
+  <rect x="{TX}" y="170" width="64" height="4" fill="url(#signal)"/>
+  <!-- greeting: Inter 500 26, the color-text-muted token (9.02:1 on bg) -->
+  <path fill="#A9B1C1" d="{hello}"/>
+  <!-- name: Space Grotesk Bold 84, the color-text token (17.65:1 on bg) -->
   <path fill="#F2F4F8" d="{name}"/>
-  <!-- headline A1: Space Grotesk Bold 32; text 17.65:1, accent 7.06:1 on bg -->
+  <!-- headline A1: Space Grotesk Bold 40; text 17.65:1, accent 7.06:1 on bg -->
   <path fill="#F2F4F8" d="{h1}"/>
   <path fill="#9D8CFF" d="{h2}"/>
   <!-- site address: Inter 24, the color-text-muted token (9.02:1 on bg) -->
@@ -66,4 +62,5 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" view
 '''
 with open(OUT, "w") as fh:
     fh.write(svg)
+shutil.rmtree(TMP, ignore_errors=True)
 print("wrote", OUT)
