@@ -8,7 +8,7 @@
 | Status | IN REVIEW, awaiting the Phase 2 gate |
 | Date | 2026-12-19 |
 | Inputs | `CLAUDE.md`; `docs/product-brief.md` (APPROVED); `docs/architecture.md` incl. "Gate outcome (2026-12-19)" (APPROVED); ADRs 0001–0007; `private/cv-evidence.md` (cited by ID only) |
-| Amended | 2026-12-21, after the Sprint 1 review and the approved architecture amendments A1–A7 (ADR 0008): new task P4-39; dated amendment notes in existing specs (see §9). Later 2026-12-21, after the wave 2a reviews and Nvard's E32 decision: new task P4-40; notes on P4-09, P4-10, P4-13 (see §10) |
+| Amended | 2026-12-21, after the Sprint 1 review and the approved architecture amendments A1–A7 (ADR 0008): new task P4-39; dated amendment notes in existing specs (see §9). Later 2026-12-21, after the wave 2a reviews and Nvard's E32 decision: new task P4-40; notes on P4-09, P4-10, P4-13 (see §10). After the Sprint 2 review: new task P4-41; Lighthouse ACs replaced by manual checks in P4-23, P4-27, P4-30, P4-32, P4-36; notes on P4-11, P4-14 (see §11) |
 
 Build task IDs use `P4-nn` because they are built in Phase 4. Contact values are not repeated here: `<EMAIL>` and the LinkedIn URL mean the approved values in product-brief.md §8.
 
@@ -56,19 +56,20 @@ Build task IDs use `P4-nn` because they are built in Phase 4. Contact values are
 | [P4-36](P4-36-release-rename.md) | Release checklist incl. account + repo rename | E5 CI/CD | Must | M | all Must; P4-35; **DEP-2** | TODO (BLOCKED) |
 | [P4-39](P4-39-sprint1-cleanup.md) | Sprint 1 CSS cleanup: §4.10 tokens, single scroll offset, chip border, comment trim (added 2026-12-21) | E1 Foundation | Must | M | P4-02, P4-04, P4-06, P4-07, P4-08 (all DONE) | TODO |
 | [P4-40](P4-40-acip-repo-link.md) | Projects card 1: link the public Agentic Career Intelligence Platform repo, drop "private" (added 2026-12-21, wave 2b) | E2 Content | Must | S | P4-13 | TODO |
+| [P4-41](P4-41-ai-tools.md) | Add n8n, Lovable, converge.ai, OpenCode to Expertise tools and AI "What I use" (added 2026-12-21, Sprint 3 wave 3a) | E2 Content | Must | S | P4-11, P4-14 (both DONE) | TODO |
 
 ## 2. Totals
 
 | Epic | Tasks | Must | Should | Could | S | M | L |
 |---|---|---|---|---|---|---|---|
 | E1 Foundation | 9 | 9 | 0 | 0 | 5 | 4 | 0 |
-| E2 Content sections | 12 | 11 | 1 | 0 | 6 | 5 | 1 |
+| E2 Content sections | 13 | 12 | 1 | 0 | 7 | 5 | 1 |
 | E3 Interactivity | 7 | 1 | 3 | 3 | 5 | 1 | 1 |
 | E4 Quality & SEO | 7 | 6 | 1 | 0 | 4 | 3 | 0 |
 | E5 CI/CD | 3 | 3 | 0 | 0 | 2 | 1 | 0 |
-| **Total** | **38** | **30** | **5** | **3** | **22** | **14** | **2** |
+| **Total** | **39** | **31** | **5** | **3** | **23** | **14** | **2** |
 
-Totals updated 2026-12-21: P4-39 added (E1, Must, M); P4-21 re-sized M → L (§6.2.1 scope). Later the same day: P4-40 added (E2, Must, S). P4-37 and P4-38 (Sprint 1 guard tasks) are not in this index or these totals; see `docs/task-log.md`.
+Totals updated 2026-12-21: P4-39 added (E1, Must, M); P4-21 re-sized M → L (§6.2.1 scope). Later the same day: P4-40 added (E2, Must, S). After the Sprint 2 review: P4-41 added (E2, Must, S). P4-37 and P4-38 (Sprint 1 guard tasks) are not in this index or these totals; see `docs/task-log.md`.
 
 MoSCoW follows product-brief.md §5. Enhancements are not listed in the brief's scope table, so they are ranked by value: the JS skeleton is Must (all enhancements need it); the relay animation, mobile menu and copy-email are Should (the content they enhance works without them); active nav, reveal and the progress bar are Could. Brief "Could" items (CV PDF, light theme) are not decomposed (architecture.md §2 reserves but excludes the CV PDF in v1).
 
@@ -173,3 +174,22 @@ Sources: `docs/task-log.md` lines for wave 2a (P4-09 QA D1, P4-13 code review M1
 | P4-10 | AC2 "completed course" wording superseded by brief D5 (skills only, no course mention) | Brief D5; PM decision |
 
 **Dependencies and parallelism (wave 2b).** P4-40 depends only on P4-13 (DONE, merged in wave 2a). It touches only card 1 in region `projects` and no CSS, so it can run in parallel with any other wave 2b task that does not edit region `projects`.
+
+## 11. Amendments after the Sprint 2 review (2026-12-21)
+
+Sources: `docs/task-log.md` gate line "GATE | Sprint 2 review | APPROVED | 2026-12-21" and the P4-41 TODO line; Nvard's decisions at the review (add four tools from E34 in both places, spelling "n8n", "Lovable", "converge.ai", "OpenCode"; keep "at Microsoft"; Lighthouse declined, manual checks only; wording approval carried into Sprint 3). Superseded ACs are kept, each with a dated note.
+
+| Spec | Change | Source |
+|---|---|---|
+| P4-41 (new) | 4 tools added to Expertise "AI & automation tools" chips and AI "What I use" list, after Claude Code; E34 evidence comments; 0 B CSS; wrap/balance checks at 320–1440; final lists go to Nvard with the open wording approval | E34; Nvard decisions |
+| P4-11 | AC4 superseded by P4-41 (n8n now allowed as a tool, E34); other E29 topics still excluded | E34 |
+| P4-14 | AC2 extended by P4-41; "at Microsoft" kept; AC7 approval open into Sprint 3 | Nvard decisions |
+| P4-27 | AC6 Lighthouse SEO score → manual SEO checklist (a)–(j) | Lighthouse declined |
+| P4-30 | AC1 Lighthouse Accessibility score → manual a11y checklist (axe only if Nvard approves the extension separately); AC13 Lighthouse SEO → re-run P4-27 AC6 checklist | Lighthouse declined |
+| P4-32 | AC1 scores → DevTools-measured LCP, CLS, long tasks, console/CSP/404 checks, SEO checklist; AC3 lever wording; AC5 evidence = manual table + DevTools screenshots | Lighthouse declined |
+| P4-36 | AC6 live Lighthouse → manual SEO, accessibility and performance checklist on the live URL | Lighthouse declined |
+| P4-23 | AC7 Lighthouse CLS → DevTools CLS measurement | Lighthouse declined |
+
+Not amended: P4-09 AC7 (Lighthouse LCP/CLS) is DONE; its LCP-is-hero-text and CLS checks are re-verified by hand under P4-32 AC1 (amended). Brief G5 still names Lighthouse targets; the PM should record the change (RAID) since this backlog cannot edit the brief. README §8 note 6 ("E29 skills appear only under Skills I've gained") now has one exception: n8n is also a tool (E34, P4-41).
+
+**Dependencies and parallelism (wave 3a).** P4-41 depends only on P4-11 and P4-14 (both DONE). It edits `site/index.html` regions `expertise` and `ai` only, with no CSS and no JS, so it can run in parallel with P4-21, P4-22, P4-23, P4-24, P4-25, P4-26 and P4-29, none of which edit those two regions. P4-23 adds no `data-reveal` to these regions (its only markup change is in `how-built`), so there is no overlap. P4-30 (accessibility pass) and P4-33 (claim audit) must run after P4-41 merges, because they check its content.

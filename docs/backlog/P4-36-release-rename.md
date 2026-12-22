@@ -21,6 +21,10 @@ History above is kept. The How-built section (P4-17) now links `docs/task-log.md
 - **AC5 (reaffirmed):** `site/sitemap.xml` currently has `<lastmod>2026-12-21</lastmod>` from P4-27. It must be updated to the actual release date (YYYY-MM-DD) in the release commit.
 - AC4 now explicitly covers the How-built repo and task-log links (P4-17), the ACIP repo link (P4-40) and the `og:image`/`twitter:image` URLs (P4-29). All must return HTTP 200.
 
+### Amendment 2026-12-21 (Sprint 2 review: Nvard declined Lighthouse, manual checks only)
+History above is kept. No Lighthouse runs on the live site.
+- **AC6 now reads:** Given the live URL, When QA repeats by hand on the live site (browser DevTools only, no extensions or external scoring services) (a) the SEO checklist of P4-27 AC6 (amended) items (a)–(j), now with canonical and `og:url` resolving to HTTP 200; (b) the accessibility spot-checks of P4-30 AC1 (amended): one `h1`, landmarks, keyboard tab order with visible focus, JS-off readability, reduced motion, 320 px reflow; (c) the performance checks of P4-32 AC1 (amended) (a)–(d): LCP ≤ 2.5 s, CLS ≤ 0.01, no long task over 150 ms, zero console errors/CSP violations/404s, all over HTTPS, Then every item passes and the checklist is saved in `docs/qa/P4-36.md`. The brief G5 Lighthouse targets are replaced by this checklist for v1 (the PM records the G5 change in the RAID log).
+
 ## Content sources
 Brief D2, G3/G4; architecture.md §9.2–9.3; ADR 0003.
 

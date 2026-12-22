@@ -13,6 +13,12 @@ As a recruiter on a slow mobile connection, I want the page to appear almost ins
 - AC4 Given any budget is above target but below cap, When reported, Then `docs/qa/P4-32.md` lists the overage and a proposed fix; any cap breach fails the task.
 - AC5 Given the results, When recorded, Then the Lighthouse JSON or screenshots are linked in the QA report.
 
+### Amendment 2026-12-21 (Sprint 2 review: Nvard declined Lighthouse, manual checks only)
+History above is kept. No Lighthouse runs, no browser extensions and no external services. Measurements use only the browser's built-in DevTools (Network and Performance panels, console) on the local server, with cache disabled, mobile emulation (e.g. 375 px) and "Fast 4G" plus 4× CPU throttling.
+- **AC1 now reads:** Given 3 fresh loads of `/` (median), When measured by hand, Then: (a) LCP ≤ 1.8 s (cap 2.5 s), read from the Performance panel "LCP" marker or a `PerformanceObserver` for `largest-contentful-paint` in the console; the LCP element is hero text (P4-09 AC7); (b) CLS = 0 (cap 0.01), from the Performance panel "Layout shifts" track or a `PerformanceObserver` for `layout-shift` summed over load plus a full scroll to the footer; (c) no long task over 50 ms in the main thread during load (cap: none over 150 ms), from the Performance panel; (d) zero console errors and warnings, zero CSP violations, zero 404s, HTTPS-only URLs, no deprecated APIs reported in the console (stands in for Best Practices); (e) the SEO checklist of P4-27 AC6 (amended) items (a)–(j) passes (stands in for the SEO score); (f) fonts use `font-display: swap` and the preloaded font files match the ones actually used; images have explicit `width`/`height`. The Performance and Best Practices scores are not required.
+- **AC3 amendment (A1) wording:** "Chrome DevTools or Lighthouse mobile" now reads "Chrome DevTools Network panel". The `modulepreload` lever applies if the Performance panel shows the `main.js` → module chain delaying LCP or adding a long task, instead of "Lighthouse Performance below 95".
+- **AC5 now reads:** Given the results, When recorded, Then `docs/qa/P4-32.md` holds the manual measurement table (3 runs and median for each metric in AC1, plus AC2/AC3 numbers) and DevTools screenshots of the Network summary and Performance panel.
+
 ## Content sources
 None.
 

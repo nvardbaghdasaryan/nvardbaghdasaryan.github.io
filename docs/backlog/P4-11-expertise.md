@@ -15,8 +15,11 @@ As a keyword-driven recruiter (P1), I want her skills grouped into three scannab
 - AC7 Given `data-reveal`, When inspected, Then the header and each card carry it.
 - AC8 Given the chip selection for "Program delivery", When the sprint review happens, Then it is shown to Nvard for approval.
 
+### Amendment 2026-12-21 (Sprint 2 review, Nvard decision, evidence E34)
+History above is kept. AC4 is superseded by P4-41: the "AI & automation tools" card now also lists "n8n", "Lovable", "converge.ai" and "OpenCode" (E34, tools Nvard uses), after "Claude Code". n8n is allowed here because E34 records it as a tool she uses, not only as a course topic (E29). The other E29 topics (RAG, vector databases, GPT/Gemini APIs) still do not appear in this card.
+
 ## Content sources
-E27, E30, E5. Boundary: no certifications (none in evidence), no PMP/SAFe.
+E27, E30, E5; E34 (from P4-41). Boundary: no certifications (none in evidence), no PMP/SAFe.
 
 ## Out of scope
 Course topics (P4-14), soft-skill claims not in E27.

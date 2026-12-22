@@ -57,6 +57,8 @@ Maintained by the Program Manager. Reviewed at every sprint boundary.
 |----|-------|--------|-------|--------|
 | I1 | Architect reported CLAUDE.md agent table still had old names | 2026-12-19 | program-manager | Closed: PM verified table already updated on 2026-12-19 (agent read a stale copy) |
 | I2 | BA found 4 architecture ambiguities (reduced-motion progress bar; Build/Verify relay node; hero evidence IDs; monogram placement) | 2026-12-19 | program-manager | Closed: PM accepted BA defaults (bar hidden under reduced motion; node 4 = 3 parallel reviews; add E6+E32; monogram in Hero) |
+| I3 | Nvard declined Lighthouse at the Sprint 2 review (2026-12-21); brief G5 still names Lighthouse targets. BA replaced every Lighthouse AC with manual/DevTools checklists (P4-23 AC7, P4-27 AC6, P4-30 AC1/AC13, P4-32 AC1/3/5, P4-36 AC6). axe extension also not approved — manual a11y checklist stands in | 2026-12-21 | Closed (backlog amended; brief G5 read as "equivalent manual checks") |
+| I4 | P4-21 found (already on main, not caused by P4-21): when the page is scrolled and keyboard focus moves to a header link or the menu toggle, Chrome scrolls the page up by about half the viewport (408 px at 800 px tall), likely html scroll-padding-top 80px plus the sticky header. Nothing is hidden, but it disorients keyboard users. Also recorded: with JS off below 64em, Chrome does not scroll a half-visible focused nav link clear of the edge fade (links stay partly visible: 2.4.11 AA met, 2.4.12 AAA not) | 2026-12-22 | program-manager | Open: routed to P4-30 accessibility pass |
 
 ## Dependencies
 | ID | Dependency | Needed for | Status |
