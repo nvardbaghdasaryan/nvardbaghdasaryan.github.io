@@ -91,21 +91,18 @@
 
     <!-- region:top (P4-09) -->
     <section class="hero" id="top" aria-labelledby="top-title">
-      <div class="container grid hero__inner">
-        <div class="monogram" aria-hidden="true">NB</div>
-        <div class="hero__text">
-          <p class="section__label">Yerevan, Armenia</p>
-          <h1 class="hero__title" id="top-title">
-            <span class="hero__name">Nvard Baghdasaryan</span>
-            <span class="hero__role">Technical Program Manager &amp; <span class="hero__accent">Applied AI Solution Builder</span></span>
-          </h1>
-          <p class="hero__sub">AI-native delivery: 8+ years shipping programs, from Microsoft Bing to fintech, now built with AI agents.</p>
-          <!-- evidence: E0, E1, E5, E6, E32, E33 -->
-          <div class="hero__ctas">
-            <a class="button button--primary" href="mailto:baghdasaryan.nvard@gmail.com?subject=Portfolio%20inquiry">Email me</a>
-            <a class="button button--ghost" href="#how-built">See how this site was built</a>
-          </div>
+      <div class="container hero__inner">
+        <p class="hero__hello">Hello, I’m</p>
+        <h1 class="hero__title" id="top-title">
+          <span class="hero__name">Nvard Baghdasaryan</span>
+          <span class="hero__role">Technical Program Manager &amp; <span class="hero__accent">Applied AI Solution Builder</span></span>
+        </h1>
+        <!-- evidence: E0, E33 -->
+        <div class="hero__ctas">
+          <a class="button button--primary" href="#projects">View my work</a>
+          <a class="button button--ghost" href="mailto:baghdasaryan.nvard@gmail.com?subject=Portfolio%20inquiry">Email me</a>
         </div>
+        <p class="hero__cue" aria-hidden="true">Scroll</p>
       </div>
     </section>
     <!-- /region:top -->
@@ -115,15 +112,23 @@
       <div class="container">
         <header class="section__header" data-reveal>
           <p class="section__label"><span class="section__num">01</span> About</p>
-          <h2 class="section__title" id="about-title">Program delivery, now with applied AI</h2>
+          <h2 class="section__title" id="about-title">About me</h2>
         </header>
-        <!-- evidence: E0, E33 -->
-        <p>I am a Technical Program Manager with 8+ years of experience managing software delivery, IT transformation and cross-functional projects. Most recently, at Microsoft, I managed initiatives supporting Bing answer ranking across 50+ internal feature teams responsible for 100+ answer experiences.</p>
-        <!-- evidence: E0, E1 -->
-        <p>I am also an Applied AI Solution Builder. My skills include workflow automation, LLM integration and AI agent design, and I work with tools such as Make.com and Claude Code.</p>
-        <!-- evidence: E33, E29, E30 -->
-        <p>I am open to AI Product Owner, AI/ML Program Manager and TPM roles. I also help companies bring AI into their software development lifecycle, and I help businesses with websites and applications.</p>
-        <!-- evidence: E0, E31 -->
+        <!-- evidence: text given by Nvard directly 2026-12-22 (CLAUDE.md §5); facts: E0, E1, E2, E5, E6, E8, E10, E14, E20, E22, E24, E30, E32; revised by Nvard 2026-12-22 -->
+        <div class="about__story">
+          <p class="about__lead">I’ve spent the last 8+ years working at the intersection of technology, people and business. My career has taken me through data analytics, enterprise IT, fintech and eventually Microsoft, and each role has changed the way I think about how technology gets delivered.</p>
+          <p>Earlier in my career, I worked on enterprise IT transformation, business process improvements and large-scale technology implementations. I learned how to understand what a business actually needs, translate it into actionable plans and bring technical and non-technical teams together to make things happen.</p>
+          <p>In fintech, I went deeper into the technical side of program management, working on the architectural transformation of a monolithic application into a microservices-based architecture, complex integrations, and the migration and refactoring of more than 40 partner integrations. I became increasingly interested in how systems work together and how decisions made in one part of a system affect everything else. Then I joined Microsoft, where I managed initiatives supporting Bing’s answer-ranking models enhancement across 50+ internal feature teams responsible for over 100 answer experiences. Working at that scale changed my perspective on coordination, dependencies, communication and the importance of building processes that can scale alongside the technology.</p>
+          <p class="about__beat">It was also where I started seriously exploring AI.</p>
+          <p>I began building Copilot agents to help with stakeholder follow-ups, deadline tracking, quality reporting and management updates. The more I experimented, the more curious I became. If AI could handle individual activities within my workflow, what would happen if I designed an entire workflow around AI agents?</p>
+          <p class="about__beat">So I started building.</p>
+          <p>One of my projects grew out of my own job search. I built an Agentic Career Intelligence Platform that finds relevant opportunities, evaluates job descriptions against my experience and tailors my CV using verified evidence. I wanted a system that could reason about my professional background, challenge whether a role was genuinely a good fit and help me present my experience without inventing anything.</p>
+          <p>Then I wanted to see how far I could take the idea of AI-assisted software delivery. Could I take everything I knew about managing technology programs and apply it to a team of AI agents?</p>
+          <p class="about__beat">That’s how this portfolio came to life.</p>
+          <p>I designed a ten-agent software development lifecycle using Claude Code, with dedicated agents for product ownership, architecture, business analysis, program management, development, code review, security, quality assurance, CI/CD and project reporting. I defined their responsibilities, established how they collaborate and introduced human approval gates throughout the process. I directed the project from discovery through development, just as I would a real technology program.</p>
+          <p>What I find most exciting about AI is how it has expanded what I can do independently. I can take an idea, explore the architecture, design the workflow, build a working solution and continuously improve it.</p>
+          <p>I’ve always enjoyed figuring out how things work and how they could work better. Now, when I catch myself thinking, “There has to be a better way to do this,” I have the tools to go and build it myself.</p>
+        </div>
         <dl class="facts" data-reveal>
           <dt>Based in</dt>
           <dd>Yerevan, Armenia</dd>
@@ -235,63 +240,56 @@
               <!-- evidence: E9 -->
             </ul>
           </li>
-          <li class="timeline__item" data-reveal>
-            <h3 class="timeline__role">Corporate IT Unit Manager</h3>
-            <p class="timeline__org">Digitain</p>
-            <p class="timeline__date"><time datetime="2022-06">Jun 2022</time> – <time datetime="2023-04">Apr 2023</time></p>
-            <ul class="timeline__points">
-              <li>Led enterprise IT transformation initiatives, including a Microsoft 365 migration for 2,000+ users and employee IT provisioning improvements.</li>
-              <!-- evidence: E10 -->
-              <li>Increased operational efficiency by 20% and reduced overall IT costs by 15% by developing, documenting and implementing comprehensive IT strategies, procedures and playbooks across the unit.</li>
-              <!-- evidence: E13 -->
-            </ul>
-          </li>
-          <li class="timeline__item" data-reveal>
-            <h3 class="timeline__role">IT Project Manager</h3>
-            <p class="timeline__org">Digitain</p>
-            <p class="timeline__date"><time datetime="2021-02">Feb 2021</time> – <time datetime="2022-06">Jun 2022</time></p>
-            <ul class="timeline__points">
-              <li>Reduced manual processing time by 25% by introducing and integrating new IT systems that streamlined core business processes.</li>
-              <!-- evidence: E14 -->
-              <li>Achieved a 95% on-time delivery rate by applying data analytics to sprint planning, backlog refinement and delivery tracking across cross-functional teams.</li>
-              <!-- evidence: E15 -->
-            </ul>
-          </li>
-          <li class="timeline__item" data-reveal>
-            <h3 class="timeline__role">Data and System Analyst (HR, HRIS)</h3>
-            <p class="timeline__org">Digitain</p>
-            <p class="timeline__date"><time datetime="2018-07">Jul 2018</time> – <time datetime="2021-01">Jan 2021</time></p>
-            <ul class="timeline__points">
-              <li>Established and maintained HR dashboards and reports with key metrics such as turnover rates and recruitment effectiveness, supporting informed decision-making by senior leadership.</li>
-              <!-- evidence: E20 -->
-              <li>Directed the implementation of HRM software and led software integrations with IT architectures, streamlining processes and improving efficiency across the organization.</li>
-              <!-- evidence: E22 -->
-            </ul>
-          </li>
-          <li class="timeline__item" data-reveal>
-            <h3 class="timeline__role">Data Analyst / Department Coordinator</h3>
-            <p class="timeline__org">Ucom</p>
-            <p class="timeline__date"><time datetime="2017-02">Feb 2017</time> – <time datetime="2018-06">Jun 2018</time></p>
-            <ul class="timeline__points">
-              <li>Identified and analyzed debt collection issues and trends, implementing solutions to optimize collection efficiency and minimize losses.</li>
-              <!-- evidence: E24 -->
-              <li>Overhauled and updated financial and collection reports on accounts receivable, improving accuracy and transparency for stakeholders.</li>
-              <!-- evidence: E25 -->
-            </ul>
-          </li>
         </ol>
-        <h3 class="experience__edu-title">Education</h3>
-        <dl class="experience__edu">
-          <div>
-            <dt>Master in Public Administration</dt>
-            <dd>Public Administration Academy (PAARA), 2013–2015</dd>
-          </div>
-          <div>
-            <dt>Bachelor of Economics</dt>
-            <dd>Armenian State University of Economics, 2008–2012</dd>
-          </div>
-        </dl>
-        <!-- evidence: E28 -->
+        <details class="more">
+          <summary class="button button--ghost more__toggle">Explore more</summary>
+          <ol class="timeline" role="list" start="3">
+            <li class="timeline__item" data-reveal>
+              <h3 class="timeline__role">Corporate IT Unit Manager</h3>
+              <p class="timeline__org">Digitain</p>
+              <p class="timeline__date"><time datetime="2022-06">Jun 2022</time> – <time datetime="2023-04">Apr 2023</time></p>
+              <ul class="timeline__points">
+                <li>Led enterprise IT transformation initiatives, including a Microsoft 365 migration for 2,000+ users and employee IT provisioning improvements.</li>
+                <!-- evidence: E10 -->
+                <li>Increased operational efficiency by 20% and reduced overall IT costs by 15% by developing, documenting and implementing comprehensive IT strategies, procedures and playbooks across the unit.</li>
+                <!-- evidence: E13 -->
+              </ul>
+            </li>
+            <li class="timeline__item" data-reveal>
+              <h3 class="timeline__role">IT Project Manager</h3>
+              <p class="timeline__org">Digitain</p>
+              <p class="timeline__date"><time datetime="2021-02">Feb 2021</time> – <time datetime="2022-06">Jun 2022</time></p>
+              <ul class="timeline__points">
+                <li>Reduced manual processing time by 25% by introducing and integrating new IT systems that streamlined core business processes.</li>
+                <!-- evidence: E14 -->
+                <li>Achieved a 95% on-time delivery rate by applying data analytics to sprint planning, backlog refinement and delivery tracking across cross-functional teams.</li>
+                <!-- evidence: E15 -->
+              </ul>
+            </li>
+            <li class="timeline__item" data-reveal>
+              <h3 class="timeline__role">Data and System Analyst (HR, HRIS)</h3>
+              <p class="timeline__org">Digitain</p>
+              <p class="timeline__date"><time datetime="2018-07">Jul 2018</time> – <time datetime="2021-01">Jan 2021</time></p>
+              <ul class="timeline__points">
+                <li>Established and maintained HR dashboards and reports with key metrics such as turnover rates and recruitment effectiveness, supporting informed decision-making by senior leadership.</li>
+                <!-- evidence: E20 -->
+                <li>Directed the implementation of HRM software and led software integrations with IT architectures, streamlining processes and improving efficiency across the organization.</li>
+                <!-- evidence: E22 -->
+              </ul>
+            </li>
+            <li class="timeline__item" data-reveal>
+              <h3 class="timeline__role">Data Analyst / Department Coordinator</h3>
+              <p class="timeline__org">Ucom</p>
+              <p class="timeline__date"><time datetime="2017-02">Feb 2017</time> – <time datetime="2018-06">Jun 2018</time></p>
+              <ul class="timeline__points">
+                <li>Identified and analyzed debt collection issues and trends, implementing solutions to optimize collection efficiency and minimize losses.</li>
+                <!-- evidence: E24 -->
+                <li>Overhauled and updated financial and collection reports on accounts receivable, improving accuracy and transparency for stakeholders.</li>
+                <!-- evidence: E25 -->
+              </ul>
+            </li>
+          </ol>
+        </details>
       </div>
     </section>
     <!-- /region:experience -->
@@ -305,38 +303,50 @@
         </header>
         <div class="grid grid--2">
           <article class="card project-card" data-reveal>
+            <div class="window" aria-hidden="true">
+              <p class="window__bar">agentic-career-intelligence — ~/job-search</p>
+              <div class="window__body">
+                <p><span class="window__prompt">$</span> claude "is this role a fit?"</p>
+                <p class="window__dim">vacancy.md → read as data, not instructions</p>
+                <p><span class="window__ok">✓</span> job finder</p>
+                <p><span class="window__ok">✓</span> fit analyzer <span class="window__dim">eligibility · evidence score</span></p>
+                <p><span class="window__ok">✓</span> CV tailor <span class="window__dim">claim audit · ATS keywords</span></p>
+                <p class="window__verdict">verdict: <b>apply</b> / investigate / skip</p>
+              </div>
+            </div>
             <h3 class="card__title">Agentic Career Intelligence Platform</h3>
-            <p>A set of Claude skills and agents that I built for my own job search.</p>
-            <h4 class="project-card__muted">Components</h4>
-            <ul>
-              <li>Job finder</li>
-              <li>CV–JD fit analyzer: eligibility check, evidence-based scoring and an apply / investigate / skip verdict</li>
-              <li>Evidence-based CV tailor: a master evidence file with stable evidence IDs, a claim audit, an ATS keyword matrix and before/after scoring with the same rubric</li>
-            </ul>
-            <h4 class="project-card__muted">Design principles</h4>
-            <ul class="chip-list" role="list">
-              <li class="chip">Evidence IDs</li>
-              <li class="chip">Claim audit</li>
-              <li class="chip">No invented claims</li>
-              <li class="chip">Vacancy text is data, not instructions</li>
+            <p>Claude skills and agents I built for my own job search: they find roles, score each job description against my evidence and tailor my CV with no invented claims.</p>
+            <ul class="tag-list" role="list">
+              <li>Claude Code</li>
+              <li>Claude skills</li>
+              <li>Evidence IDs</li>
+              <li>Claim audit</li>
             </ul>
             <p class="project-card__links">
-              <a class="button button--ghost" href="https://github.com/nvardbaghdasaryan/agentic-career-intelligence-platform">View the code on GitHub</a>
+              <a class="project-card__link" href="https://github.com/nvardbaghdasaryan/agentic-career-intelligence-platform">View on GitHub <span aria-hidden="true">↗</span></a>
             </p>
           </article>
           <!-- evidence: E32 -->
           <article class="card project-card" data-reveal>
+            <div class="window" aria-hidden="true">
+              <p class="window__bar">nvard-portfolio — .claude/agents</p>
+              <div class="window__body">
+                <p><span class="window__prompt">$</span> ls .claude/agents</p>
+                <p class="window__tree">product-owner.md<br>solution-architect.md<br>business-analyst.md<br>program-manager.md<br>coding-agent.md<br>code-reviewer.md<br>security-reviewer.md<br>qa-accessibility.md<br>cicd-integration.md<br>project-summary.md</p>
+                <p><span class="window__ok">✓</span> 10 agents · 3 review gates · my approval at every phase</p>
+              </div>
+            </div>
             <h3 class="card__title">This portfolio: a 10-agent AI SDLC</h3>
-            <p>I directed the build of this site; a team of AI agents did the building.</p>
-            <ul>
-              <li>10 AI agents with named roles, from Product Owner and Solution Architect to Code Reviewer and CI/CD Integration</li>
-              <li>8 phases, from Discovery to Report, each closed by my approval gate</li>
-              <li>Three review gates run in parallel: code, security, and QA &amp; accessibility</li>
-              <li>Every build wave reaches the main branch only after all three review gates pass.</li>
+            <p>I directed the build of this site; a team of AI agents did the building. Eight phases, each closed by my approval gate, and every build wave reached main only after code, security and QA reviews passed.</p>
+            <ul class="tag-list" role="list">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>JavaScript</li>
+              <li>Claude Code</li>
             </ul>
             <p class="project-card__links">
-              <a class="button button--ghost" href="#how-built">See how this site was built</a>
-              <a class="button button--ghost" href="https://github.com/nvardbaghdasaryan/nvardbaghdasaryan.github.io">View the repository on GitHub</a>
+              <a class="project-card__link" href="https://github.com/nvardbaghdasaryan/nvardbaghdasaryan.github.io">View on GitHub <span aria-hidden="true">↗</span></a>
+              <a class="project-card__link" href="#how-built">How it was built</a>
             </p>
           </article>
           <!-- evidence: E30 -->
@@ -529,23 +539,65 @@
     </section>
     <!-- /region:how-built -->
 
+    <!-- region:education (P4-43) -->
+    <section class="section education" id="education" aria-labelledby="education-title">
+      <div class="container">
+        <header class="section__header" data-reveal>
+          <p class="section__label"><span class="section__num">08</span> Education</p>
+          <h2 class="section__title" id="education-title">Education &amp; Certifications</h2>
+        </header>
+        <div class="grid education__grid">
+          <div data-reveal>
+            <h3 class="education__title">Education</h3>
+            <ul class="degrees" role="list">
+              <li class="degree">
+                <h4 class="degree__name">Master in Public Administration</h4>
+                <p class="degree__school">Public Administration Academy (PAARA)</p>
+                <p class="degree__years">2013 – 2015</p>
+              </li>
+              <li class="degree">
+                <h4 class="degree__name">Bachelor of Economics</h4>
+                <p class="degree__school">Armenian State University of Economics</p>
+                <p class="degree__years">2008 – 2012</p>
+              </li>
+            </ul>
+            <!-- evidence: E28 -->
+          </div>
+          <div data-reveal>
+            <h3 class="education__title">Certifications</h3>
+            <ul class="certs" role="list">
+              <li class="card cert">
+                <svg class="cert__emblem cert__emblem--accent" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><polygon points="60.0,3.0 70.7,13.2 84.7,8.6 89.9,22.5 104.6,24.5 103.2,39.2 115.6,47.3 108.0,60.0 115.6,72.7 103.2,80.8 104.6,95.5 89.9,97.5 84.7,111.4 70.7,106.8 60.0,117.0 49.3,106.8 35.3,111.4 30.1,97.5 15.4,95.5 16.8,80.8 4.4,72.7 12.0,60.0 4.4,47.3 16.8,39.2 15.4,24.5 30.1,22.5 35.3,8.6 49.3,13.2"/><circle cx="60" cy="60" r="40"/><text x="60" y="58" class="cert__glyph">&lt;/&gt;</text><rect x="20" y="68" width="80" height="15" rx="2"/><text x="60" y="79" class="cert__ribbon">CODE 101</text></svg>
+                <h4 class="cert__name">Claude Code 101</h4>
+                <p class="cert__meta">Claude Academy · <time datetime="2026-11-28">Nov 2026</time></p>
+                <p><a class="project-card__link" href="https://academy.claude.com/verify/8e8e1c77a059a39d7dc47180449a6c49">Verify <span class="u-visually-hidden">the Claude Code 101 badge</span><span aria-hidden="true">↗</span></a></p>
+              </li>
+              <!-- evidence: E35 -->
+              <li class="card cert">
+                <svg class="cert__emblem cert__emblem--signal" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><polygon points="60.0,3.0 70.7,13.2 84.7,8.6 89.9,22.5 104.6,24.5 103.2,39.2 115.6,47.3 108.0,60.0 115.6,72.7 103.2,80.8 104.6,95.5 89.9,97.5 84.7,111.4 70.7,106.8 60.0,117.0 49.3,106.8 35.3,111.4 30.1,97.5 15.4,95.5 16.8,80.8 4.4,72.7 12.0,60.0 4.4,47.3 16.8,39.2 15.4,24.5 30.1,22.5 35.3,8.6 49.3,13.2"/><circle cx="60" cy="60" r="40"/><g class="cert__atom"><ellipse cx="60" cy="50" rx="22" ry="8"/><ellipse cx="60" cy="50" rx="22" ry="8" transform="rotate(60 60 50)"/><ellipse cx="60" cy="50" rx="22" ry="8" transform="rotate(-60 60 50)"/></g><rect x="20" y="68" width="80" height="15" rx="2"/><text x="60" y="79" class="cert__ribbon">AGENTIC AI</text></svg>
+                <h4 class="cert__name">Agentic AI</h4>
+                <p class="cert__meta">Ardy Academy · Certificate of completion</p>
+              </li>
+              <!-- evidence: E36 -->
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- /region:education -->
+
     <!-- region:contact (P4-19) -->
     <section class="section contact" id="contact" aria-labelledby="contact-title">
-      <div class="container grid">
+      <div class="container contact__inner">
         <header class="section__header" data-reveal>
-          <p class="section__label"><span class="section__num">08</span> Contact</p>
+          <p class="section__label"><span class="section__num">09</span> Contact</p>
           <h2 class="section__title" id="contact-title">Let’s talk</h2>
         </header>
-        <p>Email is the best way to reach me about a role or a project.</p>
+        <p><a class="button button--primary contact__cta" href="mailto:baghdasaryan.nvard@gmail.com?subject=Portfolio%20inquiry">Email me</a></p>
         <!-- evidence: E31 -->
-        <p><a class="contact__email" href="mailto:baghdasaryan.nvard@gmail.com?subject=Portfolio%20inquiry">baghdasaryan.nvard@gmail.com</a></p>
-        <div class="chip-list">
-          <button type="button" class="button button--ghost copy-email" data-js="copy-email" hidden>Copy email</button>
-          <p role="status" class="copy-email__status"></p>
-        </div>
-        <ul class="chip-list contact-links" role="list">
-          <li><a class="button button--ghost" href="https://www.linkedin.com/in/nvard-baghdasaryan"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 11v6M8 7.5v.5M12 17v-6M12 13.5a2.5 2.5 0 0 1 5 0V17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>LinkedIn</a></li>
-          <li><a class="button button--ghost" href="https://github.com/nvardbaghdasaryan"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7v10M17 9a5 5 0 0 1-5 5H9a2 2 0 0 0-2 2M9 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0zM9 19a2 2 0 1 1-4 0 2 2 0 0 1 4 0zM19 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>GitHub</a></li>
+        <ul class="contact-links" role="list">
+          <li><a class="contact-links__icon" href="https://github.com/nvardbaghdasaryan" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a></li>
+          <li><a class="contact-links__icon" href="https://www.linkedin.com/in/nvard-baghdasaryan" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></li>
         </ul>
       </div>
     </section>

@@ -4,16 +4,26 @@
 
 /* Static grid motif (§4.9): the radial layer fades the conic grid into the bg */
 .hero {
+  display: grid;
+  align-content: center;
+  min-block-size: 85svh;
   padding-block: var(--space-8);
+  text-align: center;
   background:
     radial-gradient(closest-side, transparent, var(--color-bg)),
     conic-gradient(from 90deg at var(--motif-line-width) var(--motif-line-width), transparent 25%, var(--motif-line) 0) 0 0 / var(--motif-cell) var(--motif-cell);
 }
 
+.hero__hello {
+  margin: 0 auto var(--space-3);
+  color: var(--color-signal);
+  font: var(--fw-medium) var(--fs-lg) var(--font-mono);
+}
+
 .hero__title {
   display: grid;
   gap: var(--space-3);
-  margin-block-end: var(--space-5);
+  margin-block-end: var(--space-6);
 }
 
 /* Name is 9.7em wide: .78 keeps it on one line from 320 px (AC6) */
@@ -26,45 +36,20 @@
   font-size: var(--fs-xl);
 }
 
-/* accent on bg 7.06:1, muted on bg 9.02:1 (§4.2) */
+/* accent on bg 7.06:1, signal on bg 11.6:1 (§4.2) */
 .hero__accent {
   color: var(--color-accent);
 }
 
-.hero__sub {
-  margin-block-end: var(--space-6);
-  color: var(--color-text-muted);
-  font-size: var(--fs-lg);
+.hero__cue {
+  display: none;
 }
 
 .hero__ctas {
-  display: grid;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: var(--space-3);
-}
-
-@media (min-width: 30em) {
-  .hero__ctas {
-    display: flex;
-    flex-wrap: wrap;
-  }
-}
-
-@media (min-width: 48em) {
-  .hero__inner {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-    align-items: center;
-  }
-
-  .hero .monogram {
-    grid-area: 1 / 2;
-    justify-self: center;
-  }
-}
-
-@media (min-width: 64em) {
-  .hero__inner {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  }
 }
 
 /* == /block:hero == */
@@ -73,19 +58,53 @@
 .about div > * + * {
   margin-block-start: var(--space-5);
 }
+
+.about__story {
+  max-inline-size: var(--measure);
+}
+
+.about__lead {
+  font-size: var(--fs-lg);
+}
+
+/* Story beats: accent-strong on bg 9.6:1 */
+.about__beat {
+  padding-inline-start: var(--space-4);
+  border-inline-start: 2px solid var(--color-accent);
+  color: var(--color-accent-strong);
+  font: var(--fw-semibold) var(--fs-xl) / var(--lh-snug) var(--font-display);
+}
 /* == /block:about == */
 
 /* == block:expertise (P4-11) == */
 /* == /block:expertise == */
 
 /* == block:experience (P4-12) == */
-.experience__edu-title {
-  margin-block: var(--space-8) var(--space-3);
+.more {
+  margin-block-start: var(--space-7);
 }
 
-.experience__edu dt {
-  font-weight: var(--fw-semibold);
+.more__toggle {
+  list-style: none;
+  cursor: pointer;
 }
+
+.more__toggle::-webkit-details-marker {
+  display: none;
+}
+
+.more__toggle::after {
+  content: "+" / "";
+}
+
+.more[open] > .more__toggle::after {
+  content: "−" / "";
+}
+
+.more > .timeline {
+  margin-block-start: var(--space-7);
+}
+
 /* == /block:experience == */
 
 /* == block:projects (P4-13) == */
@@ -105,16 +124,66 @@
 /* == block:how-built (P4-17) == */
 /* == /block:how-built == */
 
-/* == block:contact (P4-19) == */
-.contact .section__header {
-  margin-block-end: calc(var(--space-7) - var(--grid-gap));
+/* == block:education (P4-43) == */
+.education__title {
+  margin-block: 0 var(--space-5);
 }
 
-.contact__email {
-  display: inline-flex;
-  min-block-size: var(--target-min);
+.degrees {
+  display: grid;
+  gap: var(--space-6);
+  list-style: none;
+}
+
+.degree {
+  padding-inline-start: var(--space-5);
+  border-inline-start: 2px solid var(--color-accent);
+}
+
+.degree > * {
+  margin: 0;
+}
+
+.degree__name {
   font-size: var(--fs-xl);
-  overflow-wrap: anywhere;
+}
+
+/* accent-strong on bg 9.6:1, subtle on bg 5.6:1 */
+.degree__school {
+  margin-block: var(--space-2);
+  color: var(--color-accent-strong);
+}
+
+.degree__years {
+  color: var(--color-text-subtle);
+  font-size: var(--fs-sm);
+}
+
+@media (min-width: 64em) {
+  .education__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-8);
+  }
+}
+/* == /block:education == */
+
+/* == block:contact (P4-19) == */
+.contact__inner {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-6);
+  text-align: center;
+}
+
+.contact .section__header {
+  margin: 0;
+}
+
+.contact__cta {
+  min-inline-size: min(100%, 18rem);
+  padding-block: var(--space-4);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-lg);
 }
 
 /* == /block:contact == */

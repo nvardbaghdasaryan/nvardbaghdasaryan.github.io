@@ -462,7 +462,7 @@ Six `<link rel="stylesheet">` tags in `<head>`, in this order. Do not use `@impo
 | 5 | `sections.css` | Per-section composition: `.hero`, `.about`, `.expertise`, … (grid placement, spacing variations) | New components |
 | 6 | `motion.css` | Every `transition`/`animation`/`@keyframes`, reveal states, relay sequence, scroll progress, all inside `@media (prefers-reduced-motion: no-preference)` | Static styling. One accepted exception: the relay's lit look (glow and gradient connector), §6.4 (2026-12-22, B2) |
 
-CSS budget (amended 2026-12-21, R28): ≤ 28 KB (28,672 B) total uncompressed is the target. 30 KB (30,720 B) is the hard cap. Each remaining task has a byte allowance (§8.2).
+CSS budget (amended 2026-12-21, R28): ≤ 28 KB (28,672 B) total uncompressed is the target. 34 KB (34,816 B) is the hard cap (raised from 30 KB by Nvard on 2026-12-22, wave 4a). Each remaining task has a byte allowance (§8.2).
 
 Comment rule (from the Sprint 2 cleanup on): file headers are one line. A comment is one line of at most 100 characters and holds only what a reviewer needs on the spot: a contrast ratio, a WCAG SC, a § reference or a non-obvious "why". Rationale that already lives in this document or in a review report is not copied into CSS. Block markers (`/* == block:… == */`) stay, because they define file ownership.
 
@@ -610,7 +610,7 @@ QA test widths: 320, 375, 768, 1024, 1280, 1440, 1920. Also test 200% browser zo
 | Lighthouse SEO | 100 | ≥ 95 |
 | Total page weight (transfer, first load) | ≤ 200 KB | < 500 KB |
 | HTML (`index.html`, uncompressed) | ≤ 45 KB | 60 KB |
-| CSS total (uncompressed) | ≤ 28 KB (28,672 B), per-task allowances in §8.2 (amended 2026-12-21; was 20 KB) | 30 KB (30,720 B) |
+| CSS total (uncompressed) | ≤ 28 KB (28,672 B), per-task allowances in §8.2 (amended 2026-12-21; was 20 KB) | 34 KB (34,816 B), raised 2026-12-22 by Nvard (was 30 KB) |
 | JS total (uncompressed) | ≤ 8 KB | 15 KB |
 | Fonts (2 woff2) | ≤ 110 KB | 140 KB |
 | Images loaded by the page | ≤ 10 KB (favicon only; all other graphics are inline SVG/CSS) | 30 KB |
@@ -695,7 +695,21 @@ Rules:
 
 **Note 2026-12-22, after wave 3b.** CSS total after wave 3b: **29,202 B**. That is **530 B over** the 28,672 B target and **1,518 B under** the 30,720 B cap. Under rule 3 as amended today, the overrun from P4-30/P4-31 fixes is allowed. QA records it as a RAID issue, and P4-32 trims toward the target without undoing a fix.
 
+**Note 2026-12-22, wave 4a (Nvard decision).** Nvard's page redesign (P4-42 hero, About, Experience, Projects; P4-43 Education & Certifications, Contact) brings the CSS total to **33,541 B**. Nvard raised the hard cap from 30,720 B to **34,816 B (34 KB)**. The 28,672 B target stays as a guide. Over 34,816 B: QA FAIL, no merge. Headroom after wave 4a: 1,275 B.
+
 ---
+
+### 8.3 Amendment 2026-12-22, wave 4a (Nvard's redesign, P4-42 and P4-43)
+
+This amendment supersedes every older line in this document that conflicts with it. The old text is left in place for history.
+
+- **Hero (§3, §6):** the NB monogram, its tokens (§4.8) and the hero subline are removed. The hero is centred with the label "Hello, I’m" and the buttons "View my work" (#projects) and "Email me". The rule that the CTA is visible on the first screen no longer holds when motion is allowed and scroll-driven animations are supported. In that case the hero pins and the title, then the buttons, appear as the user scrolls (Nvard's request). A focused CTA is always shown. Reduced motion, and browsers without support, show the whole hero at once.
+- **motion.css exception (§5.1 #6):** block `hero-motion` also holds the pinned-hero layout (`min-block-size`, `position: sticky`) and the scroll-cue styling. These must live inside the same `@supports` and motion query, because they exist only for the scroll effect.
+- **Removed:** `.monogram` (components), `copy-email.js` and `.copy-email` (Contact now has only a mailto button; ADR 0006 amendment), `.experience__edu*` (Education moved).
+- **New classes and owners:** `.window`, `.tag-list`, `.project-card__link` (block `project-card`, P4-13/P4-42); `.cert*` (block `cert`, P4-43); `.contact-links__icon` (block `contact-links`); `.about__story`, `.about__lead`, `.about__beat` (sections block `about`); `.more*` (sections block `experience`); `.education*`, `.degree*` (sections block `education`, P4-43); `.hero__hello`, `.hero__cue` (sections block `hero`).
+- **Sections:** new section 08 "Education & Certifications" (`#education`); Contact is now 09.
+- **JS (§6):** `main.js` loads four modules: nav, active-section, reveal, relay.
+- **Budget (§8):** CSS hard cap 34,816 B (see §8.2 note, ADR 0008). Wave 4a CSS total, after the review fixes, is measured by QA at merge.
 
 ## 9. Deployment
 

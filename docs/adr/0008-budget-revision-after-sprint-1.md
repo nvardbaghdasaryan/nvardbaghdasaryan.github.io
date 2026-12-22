@@ -59,3 +59,12 @@ The quality bar in the brief (G5) is Lighthouse, not a request count or a byte c
 **Alternatives considered.** Keep rule 3 unchanged (rejected: WCAG 2.2 AA is non-negotiable in `CLAUDE.md` §4, a byte target is a guard rail, and the brief's quality bar is Lighthouse, not bytes). Raise the target to a new number (rejected: the fixes are not sized yet, so any number would be a guess; the existing cap already bounds the risk).
 
 **Consequences.** Positive: no accessibility fix is blocked or weakened to save bytes. Negative: the shipped CSS may end slightly above the 28 KB target; at worst it reaches 30 KB uncompressed, about 7 KB gzipped, still far inside the page budget. Decision 4 of this ADR (Lighthouse decides when a budget and Lighthouse disagree) is unchanged.
+
+
+## Amendment 2026-12-22 (wave 4a): hard cap raised to 34 KB
+
+**Decision (Nvard).** The CSS hard cap rises from 30,720 B to 34,816 B (34 KB) uncompressed. The 28,672 B target is unchanged as a guide.
+
+**Context.** Nvard's redesign requests (P4-42, P4-43) add window-preview project cards, certificate badge cards and a scroll-driven hero, bringing the total to 33,541 B. The alternative, cutting reviewer comments or simplifying the new design, was declined.
+
+**Consequences.** About 8 KB more raw CSS than the original plan; after gzip the difference is small. QA measures against 34,816 B from wave 4a on.
