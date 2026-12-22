@@ -62,5 +62,12 @@
 /* == /block:relay == */
 
 /* == block:scroll (P4-26) == */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  @supports (animation-timeline: scroll()) {
+    .scroll-progress { animation: progress linear both; animation-timeline: scroll(); }
+    @keyframes progress { to { scale: 1; } }
+  }
+}
 
 /* == /block:scroll == */

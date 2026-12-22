@@ -414,5 +414,13 @@
 /* == /block:copy-email == */
 
 /* == block:scroll-progress (P4-26) == */
+.scroll-progress {
+  position: absolute;
+  inset: auto 0 0;
+  block-size: calc(var(--space-1) / 2);
+  background: var(--gradient-signal);
+  transform-origin: 0;
+  scale: 0 1;
+}
 
 /* == /block:scroll-progress == */
