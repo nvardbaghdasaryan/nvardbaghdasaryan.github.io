@@ -15,17 +15,59 @@
 /* == /block:hover == */
 
 /* == block:nav (P4-21) == */
+@media (prefers-reduced-motion: no-preference) {
+  /* Panel fades in on open (§6.2); close is instant */
+  .is-enhanced .site-nav__list {
+    transition: var(--dur-base) var(--ease-in-out);
+    transition-property: opacity, transform;
+  }
+
+  @starting-style {
+    .is-enhanced .site-nav__list {
+      opacity: 0;
+      transform: translateY(calc(-1 * var(--space-2)));
+    }
+  }
+}
 
 /* == /block:nav == */
 
 /* == block:reveal (P4-23) == */
+@media (prefers-reduced-motion: no-preference) {
+  .is-reveal-pending { opacity: 0; }
+  .is-revealed { animation: reveal var(--dur-slow) var(--ease-out); }
+  @keyframes reveal { from { opacity: 0; transform: translateY(var(--reveal-distance)); } }
+}
 
 /* == /block:reveal == */
 
 /* == block:relay (P4-24) == */
+@media (prefers-reduced-motion: no-preference) {
+  /* Idle = paused on the first keyframe; run plays it once (AC11) */
+  .relay > :nth-child(2) { --i: 1; }
+  .relay > :nth-child(3) { --i: 2; }
+  .relay > :nth-child(4) { --i: 3; }
+  .relay > :nth-child(5) { --i: 4; }
+  .relay > :nth-child(6) { --i: 5; }
+  .relay > :nth-child(7) { --i: 6; }
+  .relay > :nth-child(8) { --i: 7; }
+  .relay__node { box-shadow: var(--shadow-glow); }
+  .relay .relay__node::before { border-color: transparent; background: var(--gradient-signal); }
+  .relay[data-relay=idle] { --p: paused; }
+  .relay[data-relay] :is(.relay__node, .relay__gate),
+  .relay[data-relay] .relay__node::before { animation: relay var(--dur-relay-step) var(--ease-in-out) calc(var(--i, 0) * var(--dur-relay-step)) both var(--p, running); }
+  @keyframes relay { from { border-color: var(--color-border-strong); box-shadow: none; color: var(--color-text-muted); } }
+}
 
 /* == /block:relay == */
 
 /* == block:scroll (P4-26) == */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  @supports (animation-timeline: scroll()) {
+    .scroll-progress { animation: progress linear both; animation-timeline: scroll(); }
+    @keyframes progress { to { scale: 1; } }
+  }
+}
 
 /* == /block:scroll == */

@@ -12,6 +12,7 @@ As a visitor, I want sections to ease in gently as I scroll, so that the page fe
 - AC5 Given `motion.css` block `reveal`, When inspected, Then `.is-reveal-pending` styles and transitions are inside `@media (prefers-reduced-motion: no-preference)`, animate only `opacity`/`transform`, and staggering (if any) uses `:nth-child()`, not inline styles.
 - AC6 Given a deep link (e.g. `/#contact`) or an in-page jump, When the target appears, Then its content is visible immediately or within one reveal, and keyboard focus is never on an invisible element.
 - AC7 Given Lighthouse, When run, Then CLS stays 0.
+  - **Amended 2026-12-21 (Sprint 2 review: Nvard declined Lighthouse, manual checks only). AC7 now reads:** Given JS on, no reduced motion, a fresh load of `/` and a full scroll to the footer, When CLS is measured with the browser's built-in DevTools (Performance panel "Layout shifts" track, or a console `PerformanceObserver` for `layout-shift`), Then the total is 0 (reveal uses only `opacity`/`transform`, which cause no layout shift).
 
 ## Content sources
 None.

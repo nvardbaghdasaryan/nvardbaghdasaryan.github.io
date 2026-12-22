@@ -13,8 +13,11 @@ As an AI-focused hiring manager (P3), I want to see which AI tools she actually 
 - AC6 Given `data-reveal`, When inspected, Then the header and both blocks carry it.
 - AC7 Given the draft copy, When the sprint review happens, Then it is shown to Nvard for approval.
 
+### Amendment 2026-12-21 (Sprint 2 review, Nvard decisions, evidence E34)
+History above is kept. AC2 is extended by P4-41: "What I use" also lists "n8n", "Lovable", "converge.ai" and "OpenCode" (E34), after "Claude Code", each with `<!-- evidence: E34 -->`. Nvard decided to keep "at Microsoft" in the Copilot-based agents item. AC7 wording approval stays open into Sprint 3.
+
 ## Content sources
-E5, E27, E29, E30. Boundaries (brief §6): E29 = skills gained, no course reference, no deployments claimed; tools = uses Make.com and Claude Code.
+E5, E27, E29, E30; E34 (from P4-41). Boundaries (brief §6): E29 = skills gained, no course reference, no deployments claimed; tools = uses Make.com and Claude Code.
 
 ## Out of scope
 Any course name, provider or date (D5: not shown; P4-15 cancelled).

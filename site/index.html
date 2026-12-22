@@ -33,8 +33,13 @@
   <meta property="og:description" content="Technical Program Manager and Applied AI Solution Builder in Yerevan, Armenia. 8+ years of delivery, from Microsoft Bing programs to AI agents I build.">
   <!-- evidence: E0, E1, E32, E33 -->
   <meta property="og:url" content="https://nvardbaghdasaryan.github.io/">
+  <meta property="og:image" content="https://nvardbaghdasaryan.github.io/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="NB monogram beside the name Nvard Baghdasaryan and the headline Technical Program Manager &amp; Applied AI Solution Builder">
+  <!-- evidence: E0, E33 -->
   <meta name="twitter:card" content="summary_large_image">
-  <!-- og:image, og:image:alt, og:image:width, og:image:height and twitter:image are added by P4-29 (Sprint 3) with assets/img/og-image.png -->
+  <meta name="twitter:image" content="https://nvardbaghdasaryan.github.io/assets/img/og-image.png">
 
   <!-- slot:script (P4-20) -->
   <script type="module" src="assets/js/main.js"></script>
@@ -73,11 +78,12 @@
           <li><a class="site-nav__link" href="#ai">AI</a></li>
           <li><a class="site-nav__link" href="#services">Work with me</a></li>
           <li><a class="site-nav__link" href="#how-built">How it's built</a></li>
-          <li><a class="button button--primary site-nav__cta" href="#contact">Contact</a></li>
         </ul>
+        <a class="button button--primary site-nav__cta" href="#contact">Contact</a>
       </nav>
     </div>
     <!-- slot:scroll-progress (P4-26) -->
+    <div class="scroll-progress" aria-hidden="true"></div>
   </header>
   <!-- /region:header -->
 
@@ -179,9 +185,13 @@
               <li class="chip">Copilot-based agents</li>
               <li class="chip">Make.com</li>
               <li class="chip">Claude Code</li>
+              <li class="chip">n8n</li>
+              <li class="chip">Lovable</li>
+              <li class="chip">converge.ai</li>
+              <li class="chip">OpenCode</li>
             </ul>
           </article>
-          <!-- evidence: E27,E5,E30 -->
+          <!-- evidence: E27,E5,E30,E34 -->
         </div>
       </div>
     </section>
@@ -354,6 +364,14 @@
               <!-- evidence: E30 -->
               <li>Claude Code</li>
               <!-- evidence: E30 -->
+              <li>n8n</li>
+              <!-- evidence: E34 -->
+              <li>Lovable</li>
+              <!-- evidence: E34 -->
+              <li>converge.ai</li>
+              <!-- evidence: E34 -->
+              <li>OpenCode</li>
+              <!-- evidence: E34 -->
             </ul>
           </article>
           <article class="card" data-reveal>
@@ -418,7 +436,7 @@
     <!-- region:how-built (P4-17) -->
     <section class="section" id="how-built" aria-labelledby="how-built-title">
       <div class="container">
-        <header class="section__header">
+        <header class="section__header" data-reveal>
           <p class="section__label"><span class="section__num">07</span> How this site was built</p>
           <h2 class="section__title" id="how-built-title">How this site was built</h2>
         </header>
