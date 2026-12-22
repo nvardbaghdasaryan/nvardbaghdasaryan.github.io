@@ -707,6 +707,7 @@ This amendment supersedes every older line in this document that conflicts with 
 - **motion.css exception (§5.1 #6):** block `hero-motion` also holds the pinned-hero layout (`min-block-size`, `position: sticky`) and the scroll-cue styling. These must live inside the same `@supports` and motion query, because they exist only for the scroll effect.
 - **Removed:** `.monogram` (components), `copy-email.js` and `.copy-email` (Contact now has only a mailto button; ADR 0006 amendment), `.experience__edu*` (Education moved).
 - **New classes and owners:** `.window`, `.tag-list`, `.project-card__link` (block `project-card`, P4-13/P4-42); `.cert*` (block `cert`, P4-43); `.contact-links__icon` (block `contact-links`); `.about__story`, `.about__lead`, `.about__beat` (sections block `about`); `.more*` (sections block `experience`); `.education*`, `.degree*` (sections block `education`, P4-43); `.hero__hello`, `.hero__cue` (sections block `hero`).
+- **Contact (P4-45, 2026-12-22):** under the "Email me" button, `.contact__address` (sections block `contact`) shows the address as plain text ("or write to …") as a mailto fallback. No link, no copy button, no JS.
 - **Sections:** new section 08 "Education & Certifications" (`#education`); Contact is now 09.
 - **JS (§6):** `main.js` loads four modules: nav, active-section, reveal, relay.
 - **Budget (§8):** CSS hard cap 34,816 B (see §8.2 note, ADR 0008). Wave 4a CSS total, after the review fixes, is measured by QA at merge.
