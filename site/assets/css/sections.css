@@ -94,11 +94,11 @@
 }
 
 .more__toggle::after {
-  content: "+";
+  content: "+" / "";
 }
 
 .more[open] > .more__toggle::after {
-  content: "−";
+  content: "−" / "";
 }
 
 .more > .timeline {

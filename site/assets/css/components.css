@@ -278,7 +278,7 @@
 .project-card__links {
   display: flex;
   flex-wrap: wrap;
-  column-gap: var(--space-5);
+  gap: var(--space-3) var(--space-5);
   margin-block-start: auto;
 }
 
@@ -553,7 +553,7 @@
 .cert__ribbon {
   fill: var(--color-on-accent);
   font-size: 8px;
-  letter-spacing: .08em;
+  letter-spacing: var(--tracking-label);
 }
 
 .cert__atom {
