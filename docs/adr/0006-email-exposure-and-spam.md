@@ -39,3 +39,10 @@ Email is the single primary conversion (G1), measured by counting messages with 
 - Positive: maximum conversion and accessibility; zero JS dependency for the CTA; the subject makes measurement free and private.
 - Negative: the address can be harvested. This is accepted, because it is already public elsewhere and Gmail filters well (RAID AR-5 / R6 → accepted, low impact).
 - The Security Reviewer checks that only the approved address appears, that no phone number or `tel:` link exists, and that the JSON-LD carries no `telephone`.
+
+
+## Amendment 2026-12-22 (wave 4a, P4-43): no visible address, no copy button
+
+**Decision (Nvard, brief D11).** Contact shows only an "Email me" button (mailto) plus GitHub and LinkedIn logo links. The address is no longer printed as text in Contact, and the "Copy email" button and `copy-email.js` are removed. The address still appears, unobfuscated, in `mailto:` links (hero, services, contact, footer) and in the JSON-LD, so the exposure assessment above is unchanged.
+
+**Consequence.** Visitors without a mail client cannot read the address off the page except from the link target. Accepted by Nvard.

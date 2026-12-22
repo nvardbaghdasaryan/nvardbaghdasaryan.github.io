@@ -699,6 +699,18 @@ Rules:
 
 ---
 
+### 8.3 Amendment 2026-12-22, wave 4a (Nvard's redesign, P4-42 and P4-43)
+
+This amendment supersedes every older line in this document that conflicts with it. The old text is left in place for history.
+
+- **Hero (§3, §6):** the NB monogram, its tokens (§4.8) and the hero subline are removed. The hero is centred with the label "Hello, I’m" and the buttons "View my work" (#projects) and "Email me". The rule that the CTA is visible on the first screen no longer holds when motion is allowed and scroll-driven animations are supported. In that case the hero pins and the title, then the buttons, appear as the user scrolls (Nvard's request). A focused CTA is always shown. Reduced motion, and browsers without support, show the whole hero at once.
+- **motion.css exception (§5.1 #6):** block `hero-motion` also holds the pinned-hero layout (`min-block-size`, `position: sticky`) and the scroll-cue styling. These must live inside the same `@supports` and motion query, because they exist only for the scroll effect.
+- **Removed:** `.monogram` (components), `copy-email.js` and `.copy-email` (Contact now has only a mailto button; ADR 0006 amendment), `.experience__edu*` (Education moved).
+- **New classes and owners:** `.window`, `.tag-list`, `.project-card__link` (block `project-card`, P4-13/P4-42); `.cert*` (block `cert`, P4-43); `.contact-links__icon` (block `contact-links`); `.about__story`, `.about__lead`, `.about__beat` (sections block `about`); `.more*` (sections block `experience`); `.education*`, `.degree*` (sections block `education`, P4-43); `.hero__hello`, `.hero__cue` (sections block `hero`).
+- **Sections:** new section 08 "Education & Certifications" (`#education`); Contact is now 09.
+- **JS (§6):** `main.js` loads four modules: nav, active-section, reveal, relay.
+- **Budget (§8):** CSS hard cap 34,816 B (see §8.2 note, ADR 0008). Wave 4a CSS total, after the review fixes, is measured by QA at merge.
+
 ## 9. Deployment
 
 Full rationale is in ADR 0003.
