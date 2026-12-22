@@ -66,7 +66,7 @@
 /* == /block:primitives == */
 
 /* == block:header-nav (P4-07) == */
-/* Sticky header (§3.4, §6.2): below 64em only the nav row (--header-h) stays pinned */
+/* Sticky header (§3.4, §6.2, 2.4.11): below 64em only the nav row (--header-h) stays pinned */
 .site-header {
   position: sticky;
   inset-block-start: calc(-1 * var(--header-h));
@@ -102,6 +102,10 @@
 }
 
 .site-nav {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--space-1);
   min-inline-size: 0;
   block-size: 100%;
 }
@@ -155,22 +159,12 @@
       inset-block-start: 0;
     }
   }
-}
 
-/* JS-enhanced layout (nav.js, P4-21): brand and toggle on one row */
-@media (max-width: 63.99em) {
-  .site-header.is-enhanced {
-    inset-block-start: 0;
-  }
-
-  .site-header.is-enhanced .site-header__inner {
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-rows: var(--header-h);
-  }
-
-  .site-header.is-enhanced .site-nav {
-    display: flex;
-    align-items: center;
+  /* No-JS scroll cue (§6.2.1): end fade; padding lets links clear it (2.4.11) */
+  .site-header:not(.is-enhanced) .site-nav__list {
+    padding-inline-end: var(--space-6);
+    scroll-padding-inline-end: var(--space-6);
+    mask-image: linear-gradient(to left, transparent, black var(--space-6));
   }
 }
 

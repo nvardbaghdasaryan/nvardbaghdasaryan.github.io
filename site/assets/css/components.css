@@ -189,7 +189,7 @@
   }
 }
 
-/* Disclosure panel (JS only, below 64em): full-width under the header when expanded */
+/* Disclosure panel (JS only, below 64em, §6.2.1): under the header, scrolls if short */
 @media (max-width: 63.99em) {
   .is-enhanced .site-nav__list {
     display: none;
@@ -204,17 +204,15 @@
     align-items: stretch;
     gap: var(--space-1);
     block-size: auto;
+    max-block-size: calc(100dvh - 2 * var(--header-h));
     margin: 0;
     padding: var(--space-4) var(--gutter) var(--space-5);
-    overflow: visible;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-padding-block: var(--space-2); /* ring in view (2.4.11) */
     border-block-end: var(--border-width) solid var(--color-border);
     background-color: var(--color-surface-2); /* text 15.15:1, muted 7.74:1 (§4.2) */
     box-shadow: var(--shadow-2);
-  }
-
-  .is-enhanced .nav-toggle[aria-expanded="true"] + .site-nav__list .site-nav__cta {
-    margin-inline-start: 0;
-    margin-block-start: var(--space-2);
   }
 }
 
