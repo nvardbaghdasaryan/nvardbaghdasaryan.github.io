@@ -38,6 +38,11 @@ html {
   scroll-padding-top: calc(var(--header-h) + var(--space-4)); /* 80px (§3.4, 2.4.11) */
 }
 
+/* Focus in the sticky header: no offset, so no scroll jump (RAID I4) */
+html:has(.site-header :focus) {
+  scroll-padding-top: 0;
+}
+
 body {
   min-block-size: 100vh;
   background-color: var(--color-bg);
