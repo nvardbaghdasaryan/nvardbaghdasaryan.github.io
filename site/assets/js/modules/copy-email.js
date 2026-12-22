@@ -1,8 +1,4 @@
-// copy-email.js: owned by P4-25 (architecture.md §6.2, ADR 0006).
-// Shows the "Copy email" button only when the Clipboard API exists,
-// copies the fixed address from the static mailto link and reports the
-// result once, politely, in the existing role="status" element.
-// Status text is set with textContent only (S-2b-2).
+// copy-email.js: P4-25 (§6.2, ADR 0006). Status text via textContent only (S-2b-2).
 
 const CLEAR_AFTER_MS = 3000;
 const MSG_OK = 'Email copied';
@@ -20,8 +16,7 @@ export function init(ctx) {
   const status = scope.querySelector('[role="status"]');
   if (!link || !status) return;
 
-  // Fixed address from the static markup: the link's visible text,
-  // accepted only if it matches the address in its href.
+  // The link's visible text, accepted only if it matches its href.
   const fromHref = link.getAttribute('href').slice(7).split('?')[0];
   const address = link.textContent.trim();
   if (!address || address !== fromHref) return;

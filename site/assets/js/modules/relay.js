@@ -1,4 +1,4 @@
-// relay.js: owned by P4-24 (architecture.md §6.2, §6.4).
+// relay.js: P4-24 (§6.2, §6.4).
 // Sets data-relay idle → run → done; motion.css animates. No attribute = lit.
 export function init(ctx) {
   const ol = document.querySelector('[data-js="relay"]');

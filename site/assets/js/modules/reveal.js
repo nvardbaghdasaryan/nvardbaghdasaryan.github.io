@@ -1,8 +1,4 @@
-// reveal.js: owned by P4-23 (architecture.md §6.2).
-// Scroll reveal for [data-reveal] elements below the fold.
-// Content is never hidden unless this module runs: only JS adds
-// .is-reveal-pending, and only to elements entirely below the viewport
-// at init, so nothing already on screen disappears (AC1, AC4).
+// reveal.js: P4-23 (§6.2). Only hides elements fully below the fold at init (AC1, AC4).
 export function init(ctx) {
   if (ctx.reducedMotion || !('IntersectionObserver' in window)) return;
 

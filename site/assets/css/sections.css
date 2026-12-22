@@ -18,7 +18,7 @@
 
 /* Name is 9.7em wide: .78 keeps it on one line from 320 px (AC6) */
 .hero__name {
-  font-size: calc(var(--fs-3xl) * .78);
+  font-size: var(--fs-name);
   overflow-wrap: anywhere;
 }
 
@@ -76,7 +76,6 @@
 /* == /block:about == */
 
 /* == block:expertise (P4-11) == */
-
 /* == /block:expertise == */
 
 /* == block:experience (P4-12) == */
@@ -90,7 +89,6 @@
 /* == /block:experience == */
 
 /* == block:projects (P4-13) == */
-
 /* == /block:projects == */
 
 /* == block:ai (P4-14) == */
@@ -102,11 +100,9 @@
 /* == /block:ai == */
 
 /* == block:services (P4-16) == */
-
 /* == /block:services == */
 
 /* == block:how-built (P4-17) == */
-
 /* == /block:how-built == */
 
 /* == block:contact (P4-19) == */

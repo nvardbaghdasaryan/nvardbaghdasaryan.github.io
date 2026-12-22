@@ -1,7 +1,4 @@
-// nav.js: owned by P4-21 (architecture.md §6.2, §6.2.1).
-// Below 64em the 6 section links become a non-modal disclosure panel.
-// Contact stays outside the panel. No focus trap, no scroll lock.
-// DOM changes only via hidden, classList and setAttribute (§6.1).
+// nav.js: P4-21 (§6.2, §6.2.1). Non-modal panel below 64em: no focus trap, no scroll lock.
 export function init(ctx) {
   const header = document.querySelector('.site-header');
   const toggle = document.querySelector('[data-js="nav-toggle"]');

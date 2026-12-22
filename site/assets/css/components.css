@@ -22,7 +22,6 @@
   line-height: var(--lh-snug);
   text-align: center;
   text-decoration: none;
-  cursor: pointer;
 }
 
 /* on-accent on accent 7.06:1, on accent-strong 9.45:1 (§4.2) */
@@ -41,8 +40,6 @@
 /* text on bg 17.65:1; muted border on bg 9.02:1 (§4.2) */
 .button--ghost {
   border-color: var(--color-text-muted);
-  background-color: transparent;
-  color: var(--color-text);
 }
 
 /* text on surface-2 15.15:1; muted border on surface-2 7.74:1 (§4.2) */
@@ -58,7 +55,6 @@
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-lg);
   background-color: var(--color-surface-2);
-  color: var(--color-text);
   box-shadow: var(--shadow-1);
 }
 
@@ -69,11 +65,6 @@
 
 .card__title {
   margin-block: 0 var(--space-3);
-  font-family: var(--font-display);
-  font-size: var(--fs-xl);
-  font-weight: var(--fw-semibold);
-  line-height: var(--lh-snug);
-  color: var(--color-text);
 }
 
 /* Chips: static labels, text on accent-tint 15.20:1; border decorative 1.87:1 (§4.2) */
@@ -81,8 +72,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
-  margin: 0;
-  padding: 0;
   list-style: none;
 }
 
@@ -167,7 +156,6 @@
   border: var(--border-width) solid var(--color-border-strong);
   border-radius: var(--radius-md);
   background-color: transparent;
-  color: var(--color-text);
 }
 
 .nav-toggle:hover,
@@ -351,7 +339,7 @@
   margin: 0;
 }
 
-.service-card > :nth-last-child(2) {
+.service-card > ul + p {
   margin-block-start: auto;
 }
 /* == /block:service-card == */
