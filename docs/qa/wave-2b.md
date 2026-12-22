@@ -11,7 +11,7 @@
   - The repo's own guard script `.github/scripts/pr-checks.sh`, run locally.
   - Lighthouse and the Schema.org validator were **not** run (not approved). The JSON-LD was checked by hand (see P4-27).
   - Nothing was sent to external services. No external link was opened.
-- Scratch work is in `/private/tmp/claude-501/s/410462753836/scratchpad/qa-2b/`: scripts `t1.py` to `t6.py`, output `t1.out` to `t6.out`, and screenshots in `shots/`.
+- Scratch work is in `<scratchpad>/qa-2b/`: scripts `t1.py` to `t6.py`, output `t1.out` to `t6.out`, and screenshots in `shots/`.
 - Between the two frozen copies, only `index.html`, `components.css` and `sections.css` differ, plus the new `robots.txt` and `sitemap.xml`. The JS files are byte-identical.
 - No repo files were changed except this report. Nothing was committed.
 
@@ -191,4 +191,4 @@ None.
 ## Cleanup
 
 - Servers on 8861 and 8862 stopped, and every headless Chrome closed. No listeners remain on those ports.
-- Frozen copies and scripts stay in `/private/tmp/claude-501/s/410462753836/scratchpad/qa-2b/`.
+- Frozen copies and scripts stay in `<scratchpad>/qa-2b/`.

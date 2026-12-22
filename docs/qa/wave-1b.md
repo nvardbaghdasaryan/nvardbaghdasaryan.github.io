@@ -5,7 +5,7 @@
 - Date: 2026-12-19
 - Agent: QA & Accessibility
 - Tools: Python 3 (WCAG contrast script), headless Google Chrome (console log, DOM dump, screenshots), `python3 -m http.server` (request log), Ruby Psych (YAML parse), `git ls-remote` (action SHA check), bash fixture harness. Lighthouse not run (not approved).
-- Scratch work: `/private/tmp/claude-501/s/410462753836/scratchpad/qa1b/` (scripts, fixtures, screenshots). No source files were modified.
+- Scratch work: `<scratchpad>/qa1b/` (scripts, fixtures, screenshots). No source files were modified.
 
 ## Verdicts
 

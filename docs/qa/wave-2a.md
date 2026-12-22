@@ -10,7 +10,7 @@
   - Two threaded local servers: port 8851 for **after** (a frozen copy of the working-tree `site/`) and port 8852 for **before** (`git archive main site`). Port 8640 was not touched. Both servers and every browser were stopped at the end.
   - Lighthouse was not run (not approved). LCP and CLS come from local Chrome with mobile emulation instead (see Budgets).
   - Nothing was sent to external services.
-- Scratch work is in `/private/tmp/claude-501/s/410462753836/scratchpad/qa-2a/`: scripts `t1.py` to `t7.py`, raw output `t1.out` to `t4.out`, and screenshots in `shots/`.
+- Scratch work is in `<scratchpad>/qa-2a/`: scripts `t1.py` to `t7.py`, raw output `t1.out` to `t4.out`, and screenshots in `shots/`.
 - Between the two frozen copies, only `index.html`, `components.css` and `sections.css` differ. The JS files are byte-identical.
 - No repo files were changed except this report. Nothing was committed.
 

@@ -31,7 +31,7 @@ No critical or high findings.
 
 ## P4-38: guard verification
 
-I copied the guard into a scratchpad and ran it against throwaway git repos under `/private/tmp/claude-501/s/410462753836/scratchpad/sec-1c/fx/`. Each repo was a copy of the real `site/` plus one fixture. All numbers in the fixtures use only the digits 0 and 9.
+I copied the guard into a scratchpad and ran it against throwaway git repos under `<scratchpad>/sec-1c/fx/`. Each repo was a copy of the real `site/` plus one fixture. All numbers in the fixtures use only the digits 0 and 9.
 
 ### Coding agent case lists (re-run independently)
 - `p438-cases.txt`: **44/44** give the expected exit code and check name (G1 B1a–B3c, G2 B4a–B5b, L1 B6a–B7a, allowed cases A*, X1/X2).
